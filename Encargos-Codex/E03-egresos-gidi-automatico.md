@@ -5,7 +5,7 @@ Autor: Claude (arquitecto). Ejecutor: Codex. Pedido por Diego el 2026-12-08. Sig
 ## Objetivo
 
 En la regla **Egresos** de NOMBRES, quitar dos pasos que Diego hoy hace a mano en el Excel de GIDI:
-1. Borrar los comprobantes que ya trabajó (todo lo anterior al último lote).
+1. Borrar los comprobantes que ya trabajó. Ahora NOMBRES anota el último egreso trabajado y arranca desde ahí.
 2. Escribir el número de contrato en la columna A con el Relacionador CDP. Ahora sale del Prototipo
    (CDP y RP) y, para adiciones, del informe «Informe_Contratos_Extendido» de SIA Observa tal como se descarga.
 
@@ -15,7 +15,7 @@ Todo local, sin internet y sin IA. El flujo seguro de NOMBRES no cambia.
 
 - `reglas_documentales/` : versión nueva del paquete. Cambios frente a E02: archivo nuevo `gidi.py`
   y nuevas exportaciones en `__init__.py`. `nucleo.py` no cambió.
-- `pruebas/` : `test_reglas.py` (75) y `test_gidi.py` (11 nuevas). Las 86 pasan.
+- `pruebas/` : `test_reglas.py` (75) y `test_gidi.py` (14 nuevas). Las 89 pasan.
 - Medición con datos reales (Claude, solo lectura): con el Prototipo como fuente, de 1.776 egresos
   con nombre propuesto y archivo para comparar, 1.749 son idénticos al que Diego guardó; desde
   septiembre, 464 de 464. Lo dudoso sale REVISAR. Los 504 sin nombre son pagos que no son de contratos.
@@ -40,8 +40,10 @@ Todo local, sin internet y sin IA. El flujo seguro de NOMBRES no cambia.
    Prototipo, carpeta de lotes trabajados, carpeta de informes SIA y Relacionador (opcional, vacío por defecto). Valores por defecto: las rutas de arriba.
    Un botón pequeño **RUTAS GIDI** permite cambiarlas.
 3. Al exportar con la regla Egresos, en el diálogo donde hoy se elige el Excel de GIDI:
-   - Mostrar **"Desde el comprobante"** con el valor `siguiente de ultimo_procesado_en(carpeta de lotes)`
-     (p. ej. si el último es 26-02432, muestra 26-02433). Diego lo puede corregir.
+   - Punto de partida: `punto_de_partida(leer_registro(R), carpeta de lotes)`, donde
+     R = `...\Egresos en proceso\2026\registro_egresos_trabajados.json` (anotación propia de NOMBRES).
+     La primera vez no existe y se toma del nombre del último BUS en uLTIMO. Mostrar
+     **"Desde el comprobante"** con el siguiente número y de dónde salió; Diego lo puede corregir.
    - Leer filas con `leer_gidi(ruta)` (ya no exige la columna A; si Diego escribió un contrato ahí, manda).
    - Quedarse con `filtrar_nuevos(filas, ultimo)`.
    - Índice: copiar el Prototipo a un archivo temporal (puede estar abierto en Excel) y leerlo con
@@ -53,12 +55,22 @@ Todo local, sin internet y sin IA. El flujo seguro de NOMBRES no cambia.
      números y no proponer nada).
    - Resultados con `egresos_desde_gidi(filas_nuevas, indice, cfg, indice_desde_disco(cfg.raiz_expedientes))`.
      `AVISO REGLA` ya muestra de dónde salió el contrato ("contrato por RP del Prototipo", etc.).
+   - Control de seguridad: `verificar_frontera(filas_todas, resultados_todas, ultimo, existentes)`, con
+     `existentes` = nombres de PDF en las carpetas `03_Ejecucion_y_Cuentas` de los expedientes y en
+     `Egresos en proceso\2026\EN PROCESO` (Organizar y SIAO, recursivo). Para eso calcular también los
+     resultados de todas las filas. Si hay "olvidados" (egresos de contrato antes del punto de partida sin
+     PDF) o "ya hechos" (después del punto, pero con PDF), mostrarlos en una ventana de aviso y en una hoja
+     `CONTROL` del Excel. Es solo aviso: no bloquea.
    - Agregar al Excel exportado una columna informativa `COMPROBANTE GIDI` y, en la hoja CUENTAS,
      una celda con el nombre sugerido del lote: `nombre_lote(filas_nuevas)` (p. ej. "26-02433 a 26-02456"),
      para que Diego guarde su BUS con ese nombre como hace hoy.
-4. Nunca escribir en el Prototipo, en el informe de SIA, en el Relacionador ni en el Excel de GIDI.
+3b. Al terminar con éxito **EJECUTAR EXCEL VALIDADO** de una tanda de Egresos, llamar
+   `guardar_registro(R, filas_nuevas_de_esa_tanda, fecha_de_hoy)` (nunca retrocede). Guardar las filas de la
+   tanda junto al plan exportado para poder hacerlo. **DESHACER ÚLTIMO LOTE** no toca la anotación, pero
+   avisa que "Desde el comprobante" se puede corregir a mano.
+4. Nunca escribir en el Prototipo, en el informe de SIA, en el Relacionador ni en el Excel de GIDI. La única escritura nueva es la anotación R (y crear la carpeta Informes SIA).
 5. Pruebas nuevas con archivos temporales: filtro por último comprobante, Prototipo abierto/ilegible,
-   con y sin informe de SIA, conteo distinto de PDF, columna COMPROBANTE GIDI y nombre de lote en CUENTAS.
+   con y sin informe de SIA, anotación inexistente/dañada/actualizada tras ejecutar, aviso de olvidados, conteo distinto de PDF, columna COMPROBANTE GIDI y nombre de lote en CUENTAS.
 6. Correr todas las pruebas del módulo y `herramientas\auditar.py`. No compilar el .exe todavía.
 7. Actualizar README de NOMBRES (sección Reglas documentales → Egresos), `02_CURRENT_STATE.md`,
    `11_WORKING_MEMORY.md` y `10_SESSION_LOG.md`.

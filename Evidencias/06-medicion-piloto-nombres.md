@@ -40,3 +40,4 @@ lote real en NOMBRES.
 - Corrección de medición: la lista anterior omitía archivos EFINAL. Con la lista completa y Prototipo+SIA:
   1.751 idénticos de 1.762 OK (99,4 %); desde septiembre 464/464. Antes de agosto 11 distintos = nombres a mano.
 - Último lote procesado: se deduce de los nombres «26-02411 a 26-02432» en Egresos en proceso\2026\uLTIMO.
+- Último egreso trabajado: anotación propia de NOMBRES (registro_egresos_trabajados.json), se actualiza al ejecutar la tanda; el nombre del BUS solo la primera vez. Control: avisa egresos de contrato olvidados o ya hechos según los PDF en disco (decisión de Diego 2026-12-08).

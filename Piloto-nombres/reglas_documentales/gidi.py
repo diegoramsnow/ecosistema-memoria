@@ -279,3 +279,80 @@ def informe_sia_mas_reciente(carpeta: str | Path) -> Path | None:
         return None
     candidatos = [x for x in p.glob("*.xlsx") if not x.name.startswith("~$") and "extendido" in x.name.casefold()]
     return max(candidatos, key=lambda x: x.stat().st_mtime, default=None)
+
+
+# ---------------------------------------------------------------------------
+# Anotación propia del último egreso trabajado
+# ---------------------------------------------------------------------------
+
+ARCHIVO_REGISTRO = "registro_egresos_trabajados.json"
+
+
+def leer_registro(ruta: str | Path) -> dict:
+    """{'ultimo': '26-02432', 'fecha': '...', 'lote': '26-02411 a 26-02432'} o {}."""
+    import json
+
+    p = Path(ruta)
+    try:
+        datos = json.loads(p.read_text(encoding="utf-8"))
+        return datos if isinstance(datos, dict) and _clave(datos.get("ultimo")) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def guardar_registro(ruta: str | Path, filas_trabajadas: Sequence[FilaGidi], fecha: str) -> dict:
+    """Se llama SOLO después de ejecutar con éxito la tanda de Egresos.
+    Nunca retrocede: si ya hay un último mayor, lo conserva."""
+    import json
+
+    p = Path(ruta)
+    actual = leer_registro(p)
+    lote = nombre_lote(filas_trabajadas)
+    ultimo = lote.split(" a ")[-1] if lote else ""
+    if not ultimo or (actual and _clave(actual["ultimo"]) >= _clave(ultimo)):
+        return actual
+    nuevo = {"ultimo": ultimo, "fecha": fecha, "lote": lote}
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(json.dumps(nuevo, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(p)
+    return nuevo
+
+
+def punto_de_partida(registro: dict, carpeta_lotes: str | Path | None = None) -> tuple[str | None, str]:
+    """(último trabajado, de dónde salió). Manda la anotación propia; la carpeta
+    de lotes (nombres del BUS) solo se usa la primera vez."""
+    if registro.get("ultimo"):
+        return registro["ultimo"], "anotación de NOMBRES"
+    if carpeta_lotes:
+        u = ultimo_procesado_en(carpeta_lotes)
+        if u:
+            return u, "nombre del último BUS (primera vez)"
+    return None, ""
+
+
+def verificar_frontera(
+    filas: Sequence[FilaGidi], resultados: Sequence[Resultado], ultimo: str | None, existentes: set[str],
+    ventana: int = 150,
+) -> dict[str, list[str]]:
+    """Control de seguridad con los PDF que ya existen (nombres, sin ruta).
+    - 'olvidados': egresos de contrato ANTES del punto de partida sin PDF en ninguna carpeta.
+    - 'ya_hechos': egresos de contrato DESPUÉS del punto de partida que ya tienen PDF.
+    Solo mira los `ventana` comprobantes anteriores al punto de partida (lo viejo
+    se nombró a mano y daría falsas alarmas)."""
+    tope = _clave(ultimo) if ultimo else None
+    olvidados: list[str] = []
+    ya_hechos: list[str] = []
+    existentes_min = {e.casefold() for e in existentes}
+    for f, r in zip(filas, resultados):
+        if not r.nombre or f.anulado or tope is None:
+            continue
+        existe = r.nombre.casefold() in existentes_min
+        clave = _clave(f.comprobante) or (0, 0)
+        antes = clave <= tope
+        if antes and clave[0] == tope[0] and tope[1] - clave[1] >= ventana:
+            continue
+        if antes and not existe:
+            olvidados.append(f"{f.comprobante} · {r.nombre}")
+        elif not antes and existe:
+            ya_hechos.append(f"{f.comprobante} · {r.nombre}")
+    return {"olvidados": olvidados, "ya_hechos": ya_hechos}

@@ -124,3 +124,36 @@ def test_informe_sia_mas_reciente(tmp_path):
     (tmp_path / "otro.xlsx").write_bytes(b"x")
     os.utime(viejo, (1, 1)); os.utime(nuevo, (2, 2))
     assert informe_sia_mas_reciente(tmp_path) == nuevo
+
+
+def test_registro_propio(tmp_path):
+    from reglas_documentales import guardar_registro, leer_registro, punto_de_partida
+    reg = tmp_path / "registro_egresos_trabajados.json"
+    lotes = tmp_path / "uLTIMO"; lotes.mkdir(); (lotes / "26-02411 a 26-02432.htm").write_text("x")
+    assert leer_registro(reg) == {}
+    assert punto_de_partida({}, lotes) == ("26-02432", "nombre del último BUS (primera vez)")
+    filas = [FilaGidi("26-02433", "04-12-2026", "x"), FilaGidi("26-02456", "04-12-2026", "x")]
+    assert guardar_registro(reg, filas, "2026-12-08")["ultimo"] == "26-02456"
+    assert punto_de_partida(leer_registro(reg), lotes) == ("26-02456", "anotación de NOMBRES")
+    guardar_registro(reg, [FilaGidi("26-00010", "x", "x")], "2026-12-09")  # nunca retrocede
+    assert leer_registro(reg)["ultimo"] == "26-02456"
+    reg.write_text("dañado", encoding="utf-8")
+    assert leer_registro(reg) == {}
+
+
+def test_verificar_frontera():
+    from reglas_documentales import verificar_frontera
+    filas = [FilaGidi("26-00100", "01-12-2026", C.format(doc="419-2026")),
+             FilaGidi("26-00200", "02-12-2026", C.format(doc="419-2026")),
+             FilaGidi("26-00300", "03-12-2026", C.format(doc="419-2026"))]
+    res, _ = egresos_desde_gidi(filas, indice())
+    v = verificar_frontera(filas, res, "26-00200", {"419-2026 E04 12-01.pdf", "419-2026 E04 12-03.pdf"})
+    assert v["olvidados"] == ["26-00200 · 419-2026 E04 12-02.pdf"]
+    assert v["ya_hechos"] == ["26-00300 · 419-2026 E04 12-03.pdf"]
+
+
+def test_verificar_frontera_ignora_lo_viejo():
+    from reglas_documentales import verificar_frontera
+    filas = [FilaGidi("26-00001", "01-02-2026", C.format(doc="419-2026"))]
+    res, _ = egresos_desde_gidi(filas, indice())
+    assert verificar_frontera(filas, res, "26-00500", set())["olvidados"] == []
