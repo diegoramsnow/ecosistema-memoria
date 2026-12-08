@@ -104,7 +104,7 @@ estado plataforma «terminado» cuando hay egreso final y «liquidado» al cerra
 
 ## Uso de programas (dicho por Diego)
 Muy usados: ENLACES (apertura por tandas), PEGADOR, NOMBRES, RUTAS, GENERADOR, Prototipo.
-Poco o nada: «2 de MIMI-OS» [PREGUNTA: cuáles], VIGÍA Avisos (nuevo), CAUCE (sin terminar).
+Poco o nada: MINUTARIO y SECUENCIADOR [DICHO POR DIEGO 08:20], VIGÍA Avisos (nuevo), CAUCE (sin terminar).
 Fuera de casa: Adobe Acrobat (dividir y comprimir), iLovePDF (web), ChatGPT.
 
 ## Primeras lecturas de Claude [HIPÓTESIS, sin decidir]
@@ -133,3 +133,11 @@ Fuera de casa: Adobe Acrobat (dividir y comprimir), iLovePDF (web), ChatGPT.
   rutas → carpetas) es determinista y candidata fuerte a piloto: entrada = archivos que Diego ya
   descarga, salida = la misma tabla que hoy arma a mano, revisada por él antes de mover nada.
   [HIPÓTESIS, no decidido]
+
+## Respuestas de Diego (2026-12-08 08:20 UTC)
+- Volumen: 20 a 30 contratos nuevos al mes; una vez fueron 300.
+- Minutas: hoy las hace Neyla; Diego las hará después y se está preparando → más peso a §4.4.
+- La "forma puntual de copiar y pegar" es con PEGADOR.
+- Horas por proceso: sin dato todavía.
+- Firmas: pregunta si se podrán revisar. Respuesta dada: se puede detectar si el espacio de firma
+  tiene trazo en el escaneo; no autenticar la firma.

@@ -23,5 +23,7 @@ Formato: ID · fecha · estado · decisión · razón · fuente. Las sustituidas
 - P-03 (histórica) · La auditoría de Prototipo 2026 se hace sobre la estructura (hojas, fórmulas, nombres,
   validaciones, macros presentes) sin extraer valores de celdas, salvo autorización expresa.
 
+- P-04 · 2026-12-08 · Retirar SECUENCIADOR del catálogo de CENTRO (Diego: "puede desconfigurar el PC"). Propuesta de Claude: retirarlo del catálogo y dejar sus fuentes en Git/_cuarentena, sin borrar. Se ejecuta cuando Diego apruebe el encargo; no en etapa 1.
+
 ## Descartadas
 (ninguna todavía)
