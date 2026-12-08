@@ -167,3 +167,24 @@ def test_aviso_visible(tmp_path):
     assert a.name == "SIGUIENTE EGRESO A BUSCAR 26-02457.txt"
     assert [x.name for x in tmp_path.iterdir()] == [a.name]
     assert escribir_aviso_visible(tmp_path, {}) is None
+
+
+def test_plan_descarga_por_persona_de_20_en_20():
+    from reglas_documentales import plan_descarga
+    filas = [FilaGidi(f"26-0{2433 + i}", "x", "x", creado_por="CLAUDIAM" if i % 3 else "ANGIE") for i in range(50)]
+    plan = plan_descarga(filas)
+    assert [(t.responsable, t.cantidad) for t in plan] == [("ANGIE", 17), ("CLAUDIAM", 20), ("CLAUDIAM", 13)]
+    assert plan[0].desde == "26-02433" and plan[0].hasta == "26-02481"
+    assert plan[1].nombre_archivo == "02 CLAUDIAM 26-02434 a 26-02462.pdf"
+
+
+def test_descarga_y_paginas():
+    from reglas_documentales import comprobante_de_pdf, nombres_por_pagina, plan_descarga, tramo_de_archivo
+    filas = [FilaGidi(f"26-0{2433 + i}", "x", "x", creado_por="CLAUDIAM") for i in range(3)]
+    plan = plan_descarga(filas)
+    t = tramo_de_archivo("01 CLAUDIAM 26-02433 a 26-02435.pdf", plan)
+    assert t is plan[0] and tramo_de_archivo("descarga.pdf", plan) is None
+    assert nombres_por_pagina(t, 3) == (["26-02433.pdf", "26-02434.pdf", "26-02435.pdf"], "")
+    nombres, aviso = nombres_por_pagina(t, 4)
+    assert nombres == [] and "4 páginas" in aviso
+    assert comprobante_de_pdf("26-02434.pdf") == "26-02434" and comprobante_de_pdf("001.pdf") is None

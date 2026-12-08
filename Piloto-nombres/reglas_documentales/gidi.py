@@ -96,6 +96,7 @@ class FilaGidi:
     concepto: str
     contrato_a: str = ""  # lo que Diego haya escrito en la columna A, si es un contrato
     anulado: bool = False
+    creado_por: str = ""  # columna «Creado Por» (CLAUDIAM, ANGIE...): GIDI descarga por persona
 
 
 def resolver_contrato(fila: FilaGidi, indice: IndiceCdpRp, vigencia: int = 2026) -> tuple[str | None, str, str]:
@@ -175,7 +176,7 @@ def leer_gidi(ruta: str | Path) -> list[FilaGidi]:
         for fila in filas:
             nombres = [_norm(x) for x in fila]
             if "DOCUMENTO" in nombres and "CONCEPTO" in nombres and "FECHA" in nombres:
-                col = {n: nombres.index(n) for n in ("DOCUMENTO", "FECHA", "CONCEPTO", "ANULADO") if n in nombres}
+                col = {n: nombres.index(n) for n in ("DOCUMENTO", "FECHA", "CONCEPTO", "ANULADO", "CREADO POR") if n in nombres}
                 break
         if not col:
             raise ValueError("No encontré los encabezados Documento, Fecha y Concepto en el Excel de GIDI.")
@@ -191,6 +192,7 @@ def leer_gidi(ruta: str | Path) -> list[FilaGidi]:
                 concepto=str(fila[col["CONCEPTO"]] or "").strip(),
                 contrato_a=a if normalizar_contrato(a) else "",
                 anulado=anul is not None and _norm(fila[anul]) in ("S", "SI"),
+                creado_por=_norm(fila[col["CREADO POR"]]) if "CREADO POR" in col else "",
             ))
         return salida
     finally:
@@ -379,3 +381,71 @@ def verificar_frontera(
         elif not antes and existe:
             ya_hechos.append(f"{f.comprobante} · {r.nombre}")
     return {"olvidados": olvidados, "ya_hechos": ya_hechos}
+
+
+# ---------------------------------------------------------------------------
+# Plan de descarga de GIDI (20 documentos por descarga, por persona)
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class Tramo:
+    orden: int
+    responsable: str
+    desde: str
+    hasta: str
+    comprobantes: list[str]
+
+    @property
+    def cantidad(self) -> int:
+        return len(self.comprobantes)
+
+    @property
+    def nombre_archivo(self) -> str:
+        """Nombre con el que Diego guarda la descarga: «01 CLAUDIAM 26-02433 a 26-02452.pdf»."""
+        return f"{self.orden:02d} {self.responsable or 'SIN RESPONSABLE'} {self.desde} a {self.hasta}.pdf"
+
+
+def plan_descarga(filas_nuevas: Sequence[FilaGidi], tamano: int = 20) -> list[Tramo]:
+    """Rangos para descargar en GIDI: por persona (columna Creado Por, en el
+    orden en que aparece cada una) y de `tamano` en `tamano` documentos de esa
+    persona, siguiendo el consecutivo (columna Documento)."""
+    por_persona: dict[str, list[str]] = {}
+    for f in sorted(filas_nuevas, key=lambda x: _clave(x.comprobante) or (0, 0)):
+        if _clave(f.comprobante):
+            por_persona.setdefault(f.creado_por, []).append(f.comprobante)
+    tramos: list[Tramo] = []
+    for persona, lista in por_persona.items():
+        for i in range(0, len(lista), tamano):
+            parte = lista[i:i + tamano]
+            tramos.append(Tramo(len(tramos) + 1, persona, parte[0], parte[-1], parte))
+    return tramos
+
+
+_DESCARGA = re.compile(r"^(\d{2}) (.+?) (\d\d-\d{5}) a (\d\d-\d{5})\.pdf$", re.I)
+
+
+def tramo_de_archivo(nombre: str, tramos: Sequence[Tramo]) -> Tramo | None:
+    """Reconoce una descarga guardada con `Tramo.nombre_archivo`."""
+    m = _DESCARGA.match(nombre.strip())
+    if not m:
+        return None
+    for t in tramos:
+        if t.orden == int(m.group(1)) and t.desde == m.group(3) and t.hasta == m.group(4):
+            return t
+    return None
+
+
+def nombres_por_pagina(tramo: Tramo, paginas: int) -> tuple[list[str], str]:
+    """Nombre provisional de cada página al partir la descarga: «26-02433.pdf».
+    Si las páginas no son tantas como documentos del tramo, no se parte (aviso)."""
+    if paginas != tramo.cantidad:
+        return [], (f"La descarga {tramo.nombre_archivo} tiene {paginas} páginas y el tramo tiene "
+                    f"{tramo.cantidad} egresos. No se partió: revisa si algún egreso tiene más de una hoja.")
+    return [f"{c}.pdf" for c in tramo.comprobantes], ""
+
+
+def comprobante_de_pdf(nombre: str) -> str | None:
+    """«26-02433.pdf» → «26-02433» (PDF ya partido por página)."""
+    m = re.fullmatch(r"(\d\d-\d{5})\.pdf", nombre.strip(), re.I)
+    return m.group(1) if m else None
