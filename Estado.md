@@ -14,6 +14,11 @@ Etapa 1 · Frente A terminado en su primera pasada. Sigue el frente B (entrevist
 | A4 | Inventario de programas | Evidencias/02. Lo hizo Claude directamente, solo lectura, con autorización de Diego. E01 para Codex queda sin usar |
 | A5 | Auditoría estructural de Prototipo 2026 | Evidencias/03 (sobre una copia) |
 
+## Piloto 1 · Nombres y rutas sin IA (aprobado 2026-12-08)
+Código y 75 pruebas en `Piloto-nombres/`. Medición real en Evidencias/06 (contratos 86,5 % idénticos,
+egresos 97,5 % + 1,5 % marcados). Encargo `Encargos-Codex/E02` entregado a Diego como `entrada_claude.zip`.
+Siguiente: Codex integra en NOMBRES; Diego prueba un lote real; Claude revisa el informe de Codex.
+
 ## Siguiente acción
 B1 hecho en borrador: mapa de procesos A (crear y rendir), B (informes), C (egresos), D (cierre)
 en Evidencias/04. Falta que Diego lo valide y responda las preguntas. Luego: línea base de
