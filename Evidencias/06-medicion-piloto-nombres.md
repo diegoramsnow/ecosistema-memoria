@@ -26,3 +26,9 @@ Código: `Piloto-nombres/` (Python puro, 75 pruebas en verde). Encargo: `Encargo
 La regla iguala o supera la precisión de ChatGPT en lo que se puede medir, y lo dudoso queda
 marcado en vez de inventado. Meta del piloto (98 % idénticos en lotes nuevos) se medirá con el primer
 lote real en NOMBRES.
+
+## Solo egresos desde septiembre (época ChatGPT, dato de Diego)
+- 331 comparables: 320 idénticos (96,7 %), 8 REVISAR, 3 distintos.
+- Los 8 REVISAR: el concepto no trae número de cuenta ("DOC: 293-2026" sin más) o trae "PN°4".
+  Mejora posible: proponer E(n+1) mirando el último egreso del expediente, y aceptar "PN°".
+- Los 3 distintos: GIDI dice "CUENTA FINAL" y el archivo es E04/E05/E08. Pregunta abierta a Diego.
