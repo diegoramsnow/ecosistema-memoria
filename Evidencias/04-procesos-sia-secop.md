@@ -142,3 +142,8 @@ Fuera de casa: Adobe Acrobat (dividir y comprimir), iLovePDF (web), ChatGPT.
 - Firmas: pregunta si se podrán revisar. Respuesta dada: se puede detectar si el espacio de firma
   tiene trazo en el escaneo; no autenticar la firma.
 - Tiempo de una tanda de egresos: ≈1 hora (antes, todo manual, mucho más). [DICHO POR DIEGO 08:22]
+- Tiempos (08:27, mensaje algo ambiguo, lectura de Claude): tanda mensual de crear y rendir
+  3 a 5 h (lo más largo, 1 vez/mes); "contratos" en sí ≈1 h; carga en SIA (informes/egresos)
+  2 a 4 h por el renombrado; liquidar en SIA es lento por extraer a mano valor ejecutado, saldo
+  y fechas. Evita Codex para tareas repetitivas por consumo de tokens → la solución debe
+  funcionar sin IA. [DICHO POR DIEGO]
