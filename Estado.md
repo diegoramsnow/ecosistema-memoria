@@ -15,9 +15,15 @@ Etapa 1 · Frente A terminado en su primera pasada. Sigue el frente B (entrevist
 | A5 | Auditoría estructural de Prototipo 2026 | Evidencias/03 (sobre una copia) |
 
 ## Siguiente acción
-B1. Diego elige un flujo real y lo cuenta con un ejemplo. Propuesta de Claude: un período de
-informe de un contrato, desde que llega el egreso hasta que queda cargado en SECOP y SIA
-(es lo que más registra la bitácora).
+B1 hecho en borrador: mapa de procesos A (crear y rendir), B (informes), C (egresos), D (cierre)
+en Evidencias/04. Falta que Diego lo valide y responda las preguntas. Luego: línea base de
+tiempos y elección del flujo piloto.
+
+## Respaldo (2026-12-08, hecho por Codex, aprobado por Diego)
+MIMI-OS commit 7b8044c; PORTERO git init + commit 73d046b; ZIPs de MIMI-OS, PORTERO, CAUCE y
+copia de portero.db en `H:\Mi unidad\Respaldos-Codex\2026-12-08` (SHA-256 verificado por Codex).
+Claude verificó las copias que Diego subió: los 3 ZIP abren sin errores, sin .venv/dist/.git,
+MIMI-OS incluye los 8 módulos.
 
 ## Preguntas abiertas
 1. ¿Por qué hay dos carpetas "Contratos 2026" (Documentos y PORTERO_DOCUMENTOS)? (Evidencias/03 §1)
@@ -25,10 +31,6 @@ informe de un contrato, desde que llega el egreso hasta que queda cargado en SEC
 3. ¿Dónde está el código final de VIGÍA Avisos y qué fue "VIGÍA" (la app anterior)?
 4. ¿Usa MINUTARIO hoy? ¿Para qué documentos?
 
-## Riesgo urgente propuesto (requiere aprobación de Diego)
-MIMI-OS tiene 4 módulos sin guardar en Git y ningún proyecto tiene copia fuera del PC.
-Propuesta: encargo a Codex para hacer commit local y una copia comprimida a Google Drive.
-No se ejecuta sin aprobación.
 
 ## Banco de ideas (no son tareas activas)
 - Plantilla del Prototipo para el año siguiente, replicable por entidad (para fin de año).
