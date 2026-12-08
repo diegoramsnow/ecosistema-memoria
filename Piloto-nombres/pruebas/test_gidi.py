@@ -112,3 +112,15 @@ def test_leer_sia(tmp_path):
     assert i.cdp_extra["26-00811"] == {"CP-TC-023-2026"} and i.rp_extra["26-00720"] == {"CP-TC-023-2026"}
     f = FilaGidi("26-1", "01-12-2026", "CG 1, CP 26-00720, CD 26-99999, ADICION")
     assert resolver_contrato(f, i)[:2] == ("CP-TC-023-2026", "RP de SIA Observa")
+
+
+def test_informe_sia_mas_reciente(tmp_path):
+    import os
+    from reglas_documentales import informe_sia_mas_reciente
+    assert informe_sia_mas_reciente(tmp_path / "no_existe") is None
+    viejo = tmp_path / "Informe_Contratos_Extendido.xlsx"; viejo.write_bytes(b"x")
+    nuevo = tmp_path / "Informe_Contratos_Extendido (1).xlsx"; nuevo.write_bytes(b"x")
+    (tmp_path / "~$Informe_Contratos_Extendido.xlsx").write_bytes(b"x")
+    (tmp_path / "otro.xlsx").write_bytes(b"x")
+    os.utime(viejo, (1, 1)); os.utime(nuevo, (2, 2))
+    assert informe_sia_mas_reciente(tmp_path) == nuevo

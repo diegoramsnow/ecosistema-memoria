@@ -269,3 +269,13 @@ def leer_sia(ruta: str | Path, indice: IndiceCdpRp | None = None, vigencia: int 
         return indice
     finally:
         libro.close()
+
+
+def informe_sia_mas_reciente(carpeta: str | Path) -> Path | None:
+    """El «Informe_Contratos_Extendido*.xlsx» más nuevo (por fecha de modificación)
+    de la carpeta fija donde Diego los guarda. Ignora temporales de Excel (~$)."""
+    p = Path(carpeta)
+    if not p.is_dir():
+        return None
+    candidatos = [x for x in p.glob("*.xlsx") if not x.name.startswith("~$") and "extendido" in x.name.casefold()]
+    return max(candidatos, key=lambda x: x.stat().st_mtime, default=None)

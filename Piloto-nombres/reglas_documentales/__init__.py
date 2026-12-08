@@ -33,6 +33,7 @@ from .gidi import (  # noqa: F401,E402
     leer_prototipo,
     leer_relacionador,
     leer_sia,
+    informe_sia_mas_reciente,
     nombre_lote,
     resolver_contrato,
     ultimo_procesado,
