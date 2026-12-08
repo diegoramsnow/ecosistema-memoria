@@ -141,3 +141,4 @@ Fuera de casa: Adobe Acrobat (dividir y comprimir), iLovePDF (web), ChatGPT.
 - Horas por proceso: sin dato todavía.
 - Firmas: pregunta si se podrán revisar. Respuesta dada: se puede detectar si el espacio de firma
   tiene trazo en el escaneo; no autenticar la firma.
+- Tiempo de una tanda de egresos: ≈1 hora (antes, todo manual, mucho más). [DICHO POR DIEGO 08:22]
