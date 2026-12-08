@@ -32,3 +32,11 @@ lote real en NOMBRES.
 - Los 8 REVISAR: el concepto no trae número de cuenta ("DOC: 293-2026" sin más) o trae "PN°4".
   Mejora posible: proponer E(n+1) mirando el último egreso del expediente, y aceptar "PN°".
 - Los 3 distintos: GIDI dice "CUENTA FINAL" y el archivo es E04/E05/E08. Pregunta abierta a Diego.
+
+## E03 · contrato por CDP/RP y quitar lo ya procesado (2026-12-08)
+- Contrato desde Prototipo (# CDP, # RP y VF): coincide con el DOC de GIDI en 1.596 de 1.617; las 21
+  diferencias son errores de digitación en GIDI (084 por 064, 2025 por 2026); las carpetas de Diego siguen al CDP.
+- Adiciones: sus CDP/RP no están en el Prototipo (23 egresos); salen del Informe_Contratos_Extendido de SIA Observa.
+- Corrección de medición: la lista anterior omitía archivos EFINAL. Con la lista completa y Prototipo+SIA:
+  1.751 idénticos de 1.762 OK (99,4 %); desde septiembre 464/464. Antes de agosto 11 distintos = nombres a mano.
+- Último lote procesado: se deduce de los nombres «26-02411 a 26-02432» en Egresos en proceso\2026\uLTIMO.

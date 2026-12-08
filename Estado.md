@@ -28,7 +28,10 @@ Diego los resuelve con Prototipo y SECOP, no con consecutivo), 0 errores.
 4. Escanear, REGLA DOCUMENTAL → Egresos, elegir el Excel de GIDI, exportar.
 5. Comparar con ChatGPT y mandar el Excel a Claude. Si sale bien: Codex hace commit y compila el exe.
 
-### Mejoras siguientes confirmadas por Diego
+### E03 (pedido por Diego el mismo día): quitar egresos ya procesados + contrato por CDP/RP
+Código y 85 pruebas listos; encargo `Encargos-Codex/E03`; entregado como entrada_claude_E03.zip. La prueba en espera se hará ya con E02+E03.
+
+### Mejoras confirmadas por Diego (resueltas en E03)
 - Quitar solo del listado de GIDI los egresos ya procesados (hoy borra a mano hasta el último BUS).
 - Llenar solo el número de contrato en la columna A (hoy usa el relacionador de CDP).
 
