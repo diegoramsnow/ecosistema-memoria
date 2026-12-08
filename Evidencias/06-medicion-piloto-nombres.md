@@ -18,7 +18,8 @@ Código: `Piloto-nombres/` (Python puro, 75 pruebas en verde). Encargo: `Encargo
 - 1.238 idénticos (97,5 %); 19 marcados REVISAR (sin número de cuenta en el concepto, o abono sin número).
 - 13 (1,0 %) distintos sin aviso. Revisados uno por uno: en 12 el concepto de GIDI dice una cosa
   ("CUENTA N°1", "CUENTA FINAL") y el archivo de Diego otra (E02, E04...). La regla hace lo que dice GIDI;
-  la diferencia es una corrección manual de Diego. 1 caso ambiguo: "CUENTA N°07 DE JUNIO" (falta "DEL PERIODO").
+  la diferencia es una corrección manual de Diego. Diego confirmó (2026-12-08) que esos archivos son de antes
+  de usar ChatGPT para esta regla, y que ChatGPT no le ha fallado extrayendo números: no son errores de la regla. 1 caso ambiguo: "CUENTA N°07 DE JUNIO" (falta "DEL PERIODO").
 - 772 filas sin contrato en el concepto (pagos no contractuales o contrato solo por CDP): salen sin nombre.
 
 ## Lectura
