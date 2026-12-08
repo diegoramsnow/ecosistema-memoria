@@ -22,9 +22,14 @@ corregirlo antes de informar. No basta con pytest.
 1. **E03c (si no está hecho):** al elegir Egresos en el Combobox salía `KeyError: 'popdown'` en
    `componentes_industrial._draw` → `focus_get()`. Proteger todo `focus_get` de NOMBRES con
    `try/except (KeyError, tk.TclError)` y diferir el trace de `regla_documental_var` con `after_idle`.
-2. Reemplazar `apps\nombres\src\reglas_documentales` por la de `entrada_claude` y actualizar la copia de
-   `test_gidi.py`. Funciones nuevas: `plan_descarga`, `Tramo`, `tramo_de_archivo`, `nombres_por_pagina`,
-   `comprobante_de_pdf`; `FilaGidi.creado_por` y `leer_gidi` ya leen «Creado Por».
+2. **No reemplazar** `apps\nombres\src\reglas_documentales\gidi.py`: Codex ya lo mejoró en E03/E03b
+   (registro atómico, `EncabezadoGidiInvalido`, `es_informe_sia`, etc.) y esos cambios se conservan.
+   Incorporar a mano desde `entrada_claude\reglas_documentales\gidi.py` solo lo nuevo:
+   el campo `FilaGidi.creado_por`, la lectura de la columna «Creado Por» en `leer_gidi`, y la sección
+   completa "Plan de descarga de GIDI" (`Tramo`, `plan_descarga`, `tramo_de_archivo`, `nombres_por_pagina`,
+   `comprobante_de_pdf`), más sus exportaciones en `__init__.py`. `nucleo.py` no cambia.
+   Copiar las pruebas nuevas de `entrada_claude\pruebas\test_gidi.py` (`test_plan_descarga_por_persona_de_20_en_20`
+   y `test_descarga_y_paginas`) a la prueba del módulo. Informar el diff aplicado.
 3. **Carpeta fija del Excel de GIDI:** `...\Contratos 2026\Egresos en proceso\2026\GIDI` (crearla vacía si
    no existe). NOMBRES usa por defecto el .xlsx más reciente de ahí (misma idea que `informe_sia_mas_reciente`;
    escribir la función equivalente en `propuestas_documentales.py` o junto a la interfaz). Se puede
