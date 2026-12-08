@@ -36,6 +36,8 @@ from .gidi import (  # noqa: F401,E402
     informe_sia_mas_reciente,
     leer_registro,
     guardar_registro,
+    siguiente_comprobante,
+    escribir_aviso_visible,
     punto_de_partida,
     verificar_frontera,
     nombre_lote,

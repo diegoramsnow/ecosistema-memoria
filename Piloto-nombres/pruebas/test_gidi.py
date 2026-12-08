@@ -157,3 +157,13 @@ def test_verificar_frontera_ignora_lo_viejo():
     filas = [FilaGidi("26-00001", "01-02-2026", C.format(doc="419-2026"))]
     res, _ = egresos_desde_gidi(filas, indice())
     assert verificar_frontera(filas, res, "26-00500", set())["olvidados"] == []
+
+
+def test_aviso_visible(tmp_path):
+    from reglas_documentales import escribir_aviso_visible, siguiente_comprobante
+    assert siguiente_comprobante("26-02456") == "26-02457" and siguiente_comprobante(None) == ""
+    (tmp_path / "SIGUIENTE EGRESO A BUSCAR 26-02433.txt").write_text("viejo")
+    a = escribir_aviso_visible(tmp_path, {"ultimo": "26-02456", "lote": "26-02433 a 26-02456", "fecha": "2026-12-08"})
+    assert a.name == "SIGUIENTE EGRESO A BUSCAR 26-02457.txt"
+    assert [x.name for x in tmp_path.iterdir()] == [a.name]
+    assert escribir_aviso_visible(tmp_path, {}) is None

@@ -300,6 +300,29 @@ def leer_registro(ruta: str | Path) -> dict:
         return {}
 
 
+def siguiente_comprobante(ultimo: str | None) -> str:
+    """«26-02456» → «26-02457»."""
+    k = _clave(ultimo)
+    return f"{k[0]:02d}-{k[1] + 1:05d}" if k else ""
+
+
+def escribir_aviso_visible(carpeta: str | Path, registro: dict) -> Path | None:
+    """Deja en la carpeta un archivo vacío cuyo NOMBRE dice desde dónde buscar
+    en GIDI, p. ej. «SIGUIENTE EGRESO A BUSCAR 26-02457.txt». Borra los avisos viejos."""
+    p = Path(carpeta)
+    if not registro.get("ultimo") or not p.is_dir():
+        return None
+    for viejo in p.glob("SIGUIENTE EGRESO A BUSCAR *.txt"):
+        viejo.unlink()
+    aviso = p / f"SIGUIENTE EGRESO A BUSCAR {siguiente_comprobante(registro['ultimo'])}.txt"
+    aviso.write_text(
+        f"Último egreso trabajado: {registro['ultimo']} (lote {registro.get('lote', '')}, {registro.get('fecha', '')}).\n"
+        f"En GIDI busca desde el {siguiente_comprobante(registro['ultimo'])} hasta el último que aparezca.\n",
+        encoding="utf-8",
+    )
+    return aviso
+
+
 def guardar_registro(ruta: str | Path, filas_trabajadas: Sequence[FilaGidi], fecha: str) -> dict:
     """Se llama SOLO después de ejecutar con éxito la tanda de Egresos.
     Nunca retrocede: si ya hay un último mayor, lo conserva."""
