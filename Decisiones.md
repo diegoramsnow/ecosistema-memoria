@@ -1,0 +1,27 @@
+# Decisiones
+
+Formato: ID · fecha · estado · decisión · razón · fuente. Las sustituidas se tachan, no se borran.
+
+## Aprobadas
+- D-01 · 2026-12-05 · DECIDIDO · Claude no actúa en el PC de Diego; Codex sí, con encargos escritos. · Fuente: Diego, hilo VIGÍA Avisos.
+- D-02 · 2026-12-07 · DECIDIDO · Etapa 1 es solo investigación y diagnóstico; nada se instala ni modifica. · Fuente: 01_Prompt_maestro.md §1.
+- D-03 · 2026-12-07 · DECIDIDO · El catálogo de ChatGPT es semilla, no lista de dependencias. · Fuente: 02_Catalogo, encabezado.
+- D-04 · 2026-12-08 · DECIDIDO · Diego autoriza descargar artefactos, plugins y herramientas necesarias, y pedir a Codex que descargue lo que necesite. Matiza D-02: se permite instalar herramientas de análisis; sigue prohibido modificar sus programas y datos. Toda instalación queda anotada en el informe del encargo. · Fuente: Diego, mensaje 2026-12-08 04:52 UTC.
+- D-06 · 2026-12-08 · DECIDIDO · La memoria común vivirá en un repositorio privado de GitHub (`ecosistema-memoria`), solo documentación, sin datos de clientes. Hasta conectarlo, el borrador sigue en la carpeta del proyecto. Sustituye a P-01. · Fuente: Diego, tarjeta de decisión 2026-12-08 04:54 UTC.
+- D-07 · 2026-12-08 · DECIDIDO · Diego autoriza a Claude a abrir y leer lo que necesite en su PC ("puede abrir lo que necesite… sí autorizo todo"). Claude solo lee; los cambios en el PC siguen siendo trabajo de Codex con encargo. Carpetas concedidas: Documentos\Codex y …\CLINICA_GIRON\Contratos 2026. · Fuente: Diego, 2026-12-08 05:04 UTC.
+- D-08 · 2026-12-08 · DECIDIDO · Los datos del Prototipo son públicos, no personales (dicho por Diego). Aun así este repositorio guarda solo estructura. · Fuente: Diego, 05:10 UTC.
+- D-05 · 2026-12-08 · DECIDIDO · Prototipo 2026 se analiza siempre sobre una copia; Diego sigue trabajando en el original. · Fuente: ídem.
+
+## Propuestas pendientes de aprobar
+- ~~P-01 · Ubicación de la memoria común.~~ Resuelta por D-06.
+  Recomendación de Claude: repositorio privado de GitHub solo con documentación del diagnóstico
+  (sin datos de clientes). Claude y Codex leen y escriben el mismo archivo, con historial de cambios.
+  Alternativa: carpeta del proyecto en Claude, con Diego llevando los informes de Codex a mano.
+- P-02 · Codex trabaja con la carpeta del diagnóstico como espacio de trabajo y modo de permisos
+  por defecto (escribe solo ahí, sin red); las carpetas de programas quedan fuera, solo lectura.
+- ~~P-03~~ superada por D-08.
+- P-03 (histórica) · La auditoría de Prototipo 2026 se hace sobre la estructura (hojas, fórmulas, nombres,
+  validaciones, macros presentes) sin extraer valores de celdas, salvo autorización expresa.
+
+## Descartadas
+(ninguna todavía)
