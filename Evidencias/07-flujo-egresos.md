@@ -39,7 +39,15 @@ Fecha: 2026-12-08 · Claude. Documento único de referencia para egresos. Reempl
 7. Al ejecutar, NOMBRES anota el último egreso trabajado y deja el aviso en `uLTIMO`.  [E03]
 8. Pasos 7 y 8 de "hoy" siguen igual por ahora.
 
-## Lo que falta saber (preguntado a Diego el 2026-12-08)
+## Respuestas de Diego (2026-12-08)
+- P1: cada descarga de rango es UN PDF con todos los egresos del rango. Hoy combina las descargas en orden
+  de la columna E y luego divide; las hojas quedan 000001, 000002... (una por egreso).
+- P2 y P4: se descarga todo, también anulados y pagos que no son de contratos, para no descuadrar; esos
+  quedan sin nombre y los borra a mano.
+- P3: acepta la carpeta fija `Egresos en proceso\2026\GIDI`.
+- Encargo único resultante: `Encargos-Codex/E04` (incluye E03c).
+
+## Preguntas que se hicieron
 - P1. Cada descarga de GIDI ¿es un solo PDF con una hoja por egreso? ¿Hay egresos de 2 hojas?
 - P2. Los comprobantes anulados (col. A = S) ¿salen en la descarga?
 - P3. ¿Dónde guarda hoy el Excel de GIDI? ¿Sirve la carpeta fija `Egresos en proceso\2026\GIDI`?
