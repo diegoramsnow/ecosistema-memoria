@@ -17,7 +17,20 @@ Etapa 1 · Frente A terminado en su primera pasada. Sigue el frente B (entrevist
 ## Piloto 1 · Nombres y rutas sin IA (aprobado 2026-12-08)
 Código y 75 pruebas en `Piloto-nombres/`. Medición real en Evidencias/06 (contratos 86,5 % idénticos,
 egresos 97,5 % + 1,5 % marcados). Encargo `Encargos-Codex/E02` entregado a Diego como `entrada_claude.zip`.
-Siguiente: Codex integra en NOMBRES; Diego prueba un lote real; Claude revisa el informe de Codex.
+Codex integró E02 en NOMBRES (126 pruebas, sin commit ni exe). Revisado por Claude: correcto.
+Medición desde septiembre (época ChatGPT): 323/331 idénticos, 8 REVISAR (concepto sin número de cuenta;
+Diego los resuelve con Prototipo y SECOP, no con consecutivo), 0 errores.
+
+### Prueba E02 en espera (Diego la hace con su próxima tanda de egresos, desde 26-02433)
+1. Abrir NOMBRES con `MIMI-OS\apps\nombres\ejecutar.bat`.
+2. Copiar los PDF ya divididos a una carpeta de prueba (p. ej. `Organizar\PRUEBA`).
+3. Columna A del Excel de GIDI: número de contrato o vacía (no "Anulado").
+4. Escanear, REGLA DOCUMENTAL → Egresos, elegir el Excel de GIDI, exportar.
+5. Comparar con ChatGPT y mandar el Excel a Claude. Si sale bien: Codex hace commit y compila el exe.
+
+### Mejoras siguientes confirmadas por Diego
+- Quitar solo del listado de GIDI los egresos ya procesados (hoy borra a mano hasta el último BUS).
+- Llenar solo el número de contrato en la columna A (hoy usa el relacionador de CDP).
 
 ## Siguiente acción
 B1 hecho en borrador: mapa de procesos A (crear y rendir), B (informes), C (egresos), D (cierre)
