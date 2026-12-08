@@ -120,3 +120,16 @@ Fuera de casa: Adobe Acrobat (dividir y comprimir), iLovePDF (web), ChatGPT.
    jurídica sobre diferencias.
 5. El export de Datos Abiertos trae `Valor Pagado`, `Valor Facturado`, `Saldo CDP`: posible
    apoyo para egresos y liberaciones [por verificar cobertura y actualización].
+
+## Anexo · Plantillas de Excel y export de GIDI (pregunta de Diego, 08:14 UTC)
+- `BUS_02.xlsx` (GIDI, "Informe Consulta"): 6 filas de encabezado institucional y luego tabla
+  con Anulado, Clase, Formato, Documento (26-xxxxx), Fecha, Valor, Débito, Crédito, Concepto,
+  Nit/Tercero, Nombre, Creado por, Naturaleza. 2.438 conceptos. [V]
+- Prueba rápida (regex ingenua, sin validar exactitud): 1.595 conceptos con "CUENTA N…", 413 con
+  "FINAL", 430 sin patrón (incluye egresos no contractuales). [V conteo, exactitud PENDIENTE]
+- `Relacionador_CDP_Contrato_v2` (CDP → contrato) y `Plantilla_CDP_con_listado_vertical`
+  (contrato con hasta 8 CDP → listado vertical) son tablas de cruce reproducibles. [V estructura]
+- Lectura: la cadena C.1 a C.6 (export GIDI → contrato por CDP → número de cuenta → nombre →
+  rutas → carpetas) es determinista y candidata fuerte a piloto: entrada = archivos que Diego ya
+  descarga, salida = la misma tabla que hoy arma a mano, revisada por él antes de mover nada.
+  [HIPÓTESIS, no decidido]
