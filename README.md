@@ -48,6 +48,7 @@ ejecutar programas o datos de Diego.** Ver `Estado.md`.
 - `Evidencias/01-revision-catalogo.md`: revisión crítica del catálogo de ChatGPT.
 - `Evidencias/02-inventario-programas.md`: los 13 programas, riesgos y solapamientos.
 - `Evidencias/03-prototipo-2026.md`: estructura y macros del Prototipo.
+- `Evidencias/11-prototipo-diccionario-y-2027.md`: diccionario de datos, calidad y plan 2027.
 - `Encargos-Codex/`: encargos para Codex (E01 quedó sin usar).
 - Relación con MIMI Context System: MIMI-OS tiene su propia memoria en `docs/context`; esta no la reemplaza, la enlaza.
 - Antecedente: proyecto VIGÍA Avisos en `../vigia-avisos/`.
