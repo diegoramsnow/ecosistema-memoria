@@ -17,8 +17,9 @@ desarrollos hasta cerrar el piloto de egresos.
 ## Al día 2026-12-09 (hilo 3, Prototipo)
 Diagnóstico del Prototipo en `Evidencias/11`: diccionario de datos, calidad de datos, qué depende del año y plan
 2027 (inmediato vs largo plazo). Hallazgo principal: en enero, los egresos de contratos 2026 quedarían fechados
-en 2026 (el año sale del número de contrato); hay 2 egresos ya mal fechados (2028). Esperan 3 respuestas de Diego
-(§5). Nada se programa hasta cerrar el piloto de egresos.
+en 2026 (el año sale del número de contrato); hay 2 egresos ya mal fechados (2028). Diego respondió (D-12): contratos 2026 siguen en el libro 2026, columnas sin uso se quitan en 2027,
+terminados.xlsm no se toca. Siguiente: encargo único a Codex para la plantilla 2027 y la corrección del año de
+egresos, solo cuando se cierre el piloto de egresos. Nada se programa hasta cerrar el piloto de egresos.
 
 ## Fase
 Etapa 1 · Frente A terminado en su primera pasada. Sigue el frente B (entrevista de un flujo real).
@@ -65,7 +66,7 @@ MIMI-OS incluye los 8 módulos.
 
 ## Preguntas abiertas
 1. ¿Por qué hay dos carpetas "Contratos 2026"? Parcial: los expedientes están en Documentos\Contratos 2026 (LINK CARPETA); en PORTERO viven el libro y los egresos (Evidencias/11)
-2. ¿Qué es `terminados.xlsm`? Parece reporte por dependencia de informes pendientes (Evidencias/11); preguntado a Diego
+2. ¿Qué es `terminados.xlsm`? Diego no recuerda; se deja sin tocar (D-12)
 3. ¿Dónde está el código final de VIGÍA Avisos y qué fue "VIGÍA" (la app anterior)?
 4. ¿Usa MINUTARIO hoy? ¿Para qué documentos?
 

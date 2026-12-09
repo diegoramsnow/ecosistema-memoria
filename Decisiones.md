@@ -17,6 +17,8 @@ Formato: ID · fecha · estado · decisión · razón · fuente. Las sustituidas
 
 - D-11 · 2026-12-09 · DECIDIDO · Orden de hilos: 1 cerrar egresos, 2 procesos y liquidación, 3 Prototipo y plantilla 2027, 4 firmas, 5 cruces, 6 minutas, 7 portabilidad. Puerta de cierre de pilotos y 11 criterios de cierre de etapa 1 (Checklist). · Fuente: Diego, tarjeta 2026-12-09 01:27 UTC.
 
+- D-12 · 2026-12-09 · DECIDIDO · Prototipo 2027: libro nuevo para contratos 2027; los contratos 2026 se siguen manejando en el libro 2026 durante 2027 (pagos, informes, liquidaciones). Las columnas sin uso (Evidencias/11 §2.2) se quitan en la plantilla 2027. terminados.xlsm no se toca. Nada se programa antes de cerrar el piloto de egresos. · Fuente: Diego, hilo 3, 08:23 UTC.
+
 ## Propuestas pendientes de aprobar
 - ~~P-01 · Ubicación de la memoria común.~~ Resuelta por D-06.
   Recomendación de Claude: repositorio privado de GitHub solo con documentación del diagnóstico

@@ -97,7 +97,18 @@ Todo lo demás (formularios, períodos, panel, IACT, carga masiva) no depende de
 plantilla replicable por entidad (entidad, rutas y listas en Parametros); el Prototipo como fuente de datos de
 minutas (C2) y cruces (C3).
 
-## 5. Preguntas para Diego (pendientes)
+## 5. Preguntas para Diego (respondidas abajo)
 1. En enero, los contratos 2026 que aún se pagan, informan o liquidan: ¿los sigue trabajando en el libro 2026?
 2. ¿Qué es `terminados.xlsm` y lo sigue usando?
 3. Las columnas que nunca se llenan (§2.2): ¿se quitan en 2027 o piensa usarlas?
+
+### Respuestas de Diego (2026-12-09 08:23 UTC) [DICHO POR DIEGO]
+1. Los contratos 2026 que en 2027 aún se pagan, informan o liquidan **se siguen manejando en el libro 2026**.
+   Consecuencia: la corrección del año de egresos (§2.1) es necesaria en el libro 2026 antes de enero.
+2. `terminados.xlsm`: no recuerda qué es. Se deja como está, sin borrarlo ni moverlo; se trata como copia
+   antigua sin uso conocido [DECIDIDO por Claude a falta de dato; cualquier retiro requiere aprobación de Diego].
+3. Las columnas que casi nunca se llenan (§2.2) **se quitan en 2027**. Nota técnica para el encargo: las macros
+   las nombran (VALOR_EGRESO, ESTADO_EGRESO, FECHA APROBACION LIQUIDACION en 6 líneas, CDP DE ADICION,
+   RUTA_ARCHIVO, FECHA_APROBACION de períodos), así que quitarlas exige ajustar el código y probar formularios.
+Pendiente de decidir con Diego cuando se haga el encargo: los 4 contratos con vigencia futura (se asume que
+siguen en el libro 2026, por la respuesta 1).

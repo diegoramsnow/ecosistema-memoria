@@ -42,7 +42,7 @@ diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerra
 |---|---|---|---|
 | A1 | Inventario de programas (13) | ✅ | Evidencias/02 |
 | A2 | Matriz de capacidades y clasificación (conservar, coordinar...) | 🔶 | Provisional en 02; falta tabla final por programa |
-| A3 | Auditoría de Prototipo 2026 (§4.2) | ✅ estructura y calidad de datos · 🔶 3 preguntas a Diego | Evidencias/03 y 11 |
+| A3 | Auditoría de Prototipo 2026 (§4.2) | ✅ estructura, calidad de datos y respuestas de Diego (D-12) | Evidencias/03 y 11 |
 | A4 | Respaldo antes de tocar nada | ✅ | Estado.md, sección Respaldo |
 | A5 | Interfaz JSON de VIGÍA confirmada (§4.1) | ⬜ | Leer esquema real en su código |
 | A6 | Inventario de equipos (PC: CPU, RAM, disco, Windows, Office) | ⬜ | Encargo corto a Codex, solo lectura |
@@ -97,7 +97,7 @@ Cada hilo lee este checklist y Estado.md al empezar y devuelve sus hallazgos aqu
 | — | Coordinar el plan maestro del ecosistema (este) | Checklist, frentes A y D | Activo |
 | 1 | Terminar herramienta de egresos | P3-P5 con la puerta de cierre | Abierto |
 | 2 | Validar procesos de contratos, informes y liquidación | B1, B2, B4-B7 | ✅ Hecho 2026-12-09 (Evidencias/10) |
-| 3 | Prototipo 2026: diccionario de datos y plantilla 2027 | A3, A8, C3 | 🔶 Diagnóstico hecho (Evidencias/11); esperan 3 respuestas de Diego |
+| 3 | Prototipo 2026: diccionario de datos y plantilla 2027 | A3, A8, C3 | ✅ Diagnóstico hecho y respondido (Evidencias/11, D-12). Encargo a Codex para 2027 después de cerrar egresos |
 | 4 | Revisión de documentos y firmas | C1 (investigación puede ir en paralelo con ChatGPT) | Propuesto |
 | 5 | Correspondencia cruzada | C3 mapa de fuentes | Después de 3 |
 | 6 | Minutas y contratación de ESE | C2, MINUTARIO, G2 | Después de 3 |
