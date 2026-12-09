@@ -47,3 +47,24 @@ Ya resuelto en su rutina. [DICHO POR DIEGO]
 **Lectura de Claude [HIPÓTESIS]:** en B el costo no es el tiempo de cada paso sino el ir y venir entre
 Prototipo, SECOP, NOMBRES, ChatGPT, Proc_Egresos, ENLACES y SIA. Ganancia probable: menos cambios de
 ventana (reutilizar el método del piloto de nombres, P5), no rediseñar el proceso.
+
+## Ronda 3 · Proceso D, liquidación en SIA Observa (B4) · borrador por confirmar
+Relato de Diego, 2026-12-09 02:16 UTC [DICHO POR DIEGO]. Pasos escritos por Claude, pendientes de confirmar.
+1. Aunque ya tiene las actas en sus carpetas, le resulta más fácil entrar a SIA Observa y abrir con Ctrl+Tab
+   el acta de liquidación que él mismo subió al terminar cada contrato, y descargarla.
+2. De cada acta anota en un Excel: valor pendiente por ejecutar (0 si no hubo terminación anticipada) y valor
+   total del contrato. Calcula el ejecutado = total menos pendiente, porque el acta no trae el total
+   ejecutado sino el detalle mes a mes. Extrae también la fecha de liquidación.
+3. Valores ×100 por los decimales de SIA (2.000.000 → 200000000 → 2.000.000,00). Fechas en aaaa-mm-dd.
+4. Abre las pestañas de liquidar en SIA y pega con PEGADOR secuencial desde el Excel.
+5. Vuelve a cargar el acta descargada como soporte.
+Todo sale del acta de liquidación. Antes leía acta por acta y digitaba; ahora es más mecánico.
+
+**Tiempo (B5):** ≈ 30 minutos por cada 10 contratos. **Errores:** pegar mal algún dato, poco frecuente.
+**Casos excepcionales (B7):** terminaciones anticipadas: ahí hay diferencia entre valor del contrato y lo no
+ejecutado; requieren cuidado. **B6:** "no debo decidir para este proceso nada como tal" → no hay decisión
+jurídica en la carga de la liquidación; es transcripción del acta.
+
+**Lectura de Claude [HIPÓTESIS]:** el paso 2 (leer cada acta y anotar total, pendiente y fecha) es
+transcripción pura. Si las actas son PDF con texto seleccionable, un lector local sin IA podría llenar el
+Excel y marcar para revisión las de terminación anticipada (pendiente > 0). Por confirmar el formato.
