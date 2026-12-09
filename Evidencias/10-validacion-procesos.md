@@ -48,8 +48,8 @@ Ya resuelto en su rutina. [DICHO POR DIEGO]
 Prototipo, SECOP, NOMBRES, ChatGPT, Proc_Egresos, ENLACES y SIA. Ganancia probable: menos cambios de
 ventana (reutilizar el método del piloto de nombres, P5), no rediseñar el proceso.
 
-## Ronda 3 · Proceso D, liquidación en SIA Observa (B4) · borrador por confirmar
-Relato de Diego, 2026-12-09 02:16 UTC [DICHO POR DIEGO]. Pasos escritos por Claude, pendientes de confirmar.
+## Ronda 3 · Proceso D, liquidación en SIA Observa (B4)
+Relato de Diego, 2026-12-09 02:16 UTC [DICHO POR DIEGO]. Pasos escritos por Claude y **confirmados** por Diego (08:07 UTC: "sí, bien").
 1. Aunque ya tiene las actas en sus carpetas, le resulta más fácil entrar a SIA Observa y abrir con Ctrl+Tab
    el acta de liquidación que él mismo subió al terminar cada contrato, y descargarla.
 2. De cada acta anota en un Excel: valor pendiente por ejecutar (0 si no hubo terminación anticipada) y valor
@@ -65,6 +65,56 @@ Todo sale del acta de liquidación. Antes leía acta por acta y digitaba; ahora 
 ejecutado; requieren cuidado. **B6:** "no debo decidir para este proceso nada como tal" → no hay decisión
 jurídica en la carga de la liquidación; es transcripción del acta.
 
-**Lectura de Claude [HIPÓTESIS]:** el paso 2 (leer cada acta y anotar total, pendiente y fecha) es
-transcripción pura. Si las actas son PDF con texto seleccionable, un lector local sin IA podría llenar el
-Excel y marcar para revisión las de terminación anticipada (pendiente > 0). Por confirmar el formato.
+**Volumen:** 10 a 20 liquidaciones al mes; cerca de 100 a fin de año. [DICHO POR DIEGO 08:07]
+**Formato del acta descargada de SIA:** escaneo (imagen), no texto seleccionable. [DICHO POR DIEGO 08:07]
+**Cierre en SECOP y liberaciones:** más rápidos; el tiempo es sobre todo esperar documentos (certificado
+de liberación de Neyla). El marcado de pagos es "muy ágil" con su método. [DICHO POR DIEGO 08:07]
+
+**Lectura de Claude [HIPÓTESIS]:** el paso 2 es transcripción pura. Como el acta es un escaneo, leerla con
+programa exigiría OCR (frente C1, hilo 4): posible, pero con riesgo de leer mal cifras, así que siempre con
+revisión de Diego. Ahorro estimado modesto en un mes normal (≈ 30 a 60 min) y mayor a fin de año
+(≈ 100 actas, unas 5 h). Alternativa sin OCR por verificar: tomar valor total y pagado desde el Prototipo
+o los egresos ya registrados y usar el acta solo para cotejar. No se propone construir nada ahora.
+
+
+## Síntesis · línea base, casos excepcionales y lo que no se automatiza (B5, B6, B7)
+Cerrado 2026-12-09. Fuentes: rondas 1-3 de este archivo, Evidencias/04 y 07. [DICHO POR DIEGO salvo que se indique]
+
+### Línea base de tiempos y errores (B5)
+| Proceso | Frecuencia | Volumen | Tiempo | Dónde se va el tiempo | Errores / reprocesos |
+|---|---|---|---|---|---|
+| A Crear y rendir contratos | Mensual | 20-30 (pico: 300 una vez) | 2-4 h por tanda | Armar y cotejar el Excel (SECOP vs base de Neyla); cambiar de programa; firmas; comprimir PDF | Pegar un dato equivocado en SIA y recargar (poco frecuente) |
+| B Informes | Días 1, 5, 10…30 | Sin cifra | "No demora mucho" (carga en SIA 2-4 h acumulada, Ev. 04) | Cambiar de programa | Casi ninguno; informes partidos (Parte1/Parte2) ya resueltos |
+| C Egresos | Dentro de 3 días hábiles del pago | Tandas desde GIDI | ≈ 1 h por tanda (antes del piloto) | Ver Evidencias/07 | Ver Evidencias/07; piloto en curso (hilo 1) |
+| D Liquidación en SIA | Mensual | 10-20; ≈ 100 a fin de año | ≈ 30 min por cada 10 | Leer cada acta escaneada y anotar valores y fecha | Pegar mal algún dato (poco); cuidado en terminaciones anticipadas |
+| D Cierre en SECOP y liberaciones | Según contratos terminados | — | Rápido | Esperar documentos (certificado de Neyla) | Ninguno señalado |
+
+Total mensual aproximado sin egresos: 3 a 6 h, más días pico a fin de año. [HIPÓTESIS de Claude, suma de lo dicho]
+
+### Casos excepcionales (B7)
+- Terminación anticipada: se trabaja contrato por contrato; cambia la fecha en el Prototipo (informes) y en la
+  liquidación aparece saldo por ejecutar (> 0). Es el caso que pide más cuidado.
+- Vigencias futuras: se trabajan de forma individual.
+- Prórrogas: las hace Neyla.
+- Informe dividido por tamaño: Parte1 / Parte2.
+- CDP mayor que RP: liberación con certificado de Neyla.
+- Adiciones sin CDP registrado en el Prototipo (Evidencias/04, egresos).
+Ninguno es frecuente; Diego prefiere tratarlos a mano fuera de la tanda. Un programa solo debería
+**detectarlos y apartarlos**, no resolverlos. [PROPUESTA]
+
+### Lo que no conviene automatizar (B6)
+1. Carga en SIA Observa (crear, rendir, informes, liquidar): ya mecanizada con ENLACES y PEGADOR y a Diego
+   le gusta así. Además es un portal con sesión (riesgo y términos de uso).
+2. Marcado de pagos y cierre en SECOP: ágil con su método.
+3. Revisión de firmas: la decide Diego. Se admite ayuda para señalar espacios de firma vacíos (C1, hilo 4).
+4. Qué hacer cuando SECOP y la base de Neyla no coinciden: decisión de Diego.
+5. Casos excepcionales: tratamiento individual.
+La liquidación en SIA no implica decisión jurídica (dicho por Diego): es transcripción del acta.
+
+### Dónde está el ahorro, en orden [HIPÓTESIS de Claude, para el diagnóstico D1]
+1. Armar y cotejar el Excel de contratos nuevos (A pasos 1-4): lo que más tiempo toma; determinista.
+2. Menos cambios de programa en A y B (reutilizar el método del piloto de nombres, P5).
+3. Revisión de firmas (C1).
+4. Compresión de PDF por debajo de 4.000 KB.
+5. Lectura de actas de liquidación a fin de año (OCR con revisión, o cruce con egresos).
+Nada de esto se abre antes de cerrar el piloto de egresos (puerta de cierre).
