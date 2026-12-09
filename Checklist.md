@@ -87,6 +87,7 @@ diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerra
 | P1 | 4 reglas de ChatGPT en código, con pruebas | ✅ | Piloto-nombres/, Evidencias/06 |
 | P2 | Integración en NOMBRES (E02, E03, E03b, E04) | ✅ | Informes de Codex 2026-12-08/09; rama `e03-egresos-gidi` |
 | P3 | Prueba real con la próxima tanda de egresos | ⬜ | Diego, instructivo del 2026-12-09 |
+| P3a | Acceso aparte «NOMBRES · PRUEBA EGRESOS» en el Centro (E05) | 🔶 | Encargo E05 entregado a Diego 2026-12-09; espera informe de Codex |
 | P4 | Commit en MIMI-OS y .exe nuevo | ⬜ | Tras P3 aprobado |
 | P5 | Mismo método para contratos e informes en uso real | ⬜ | Tras P3 |
 
