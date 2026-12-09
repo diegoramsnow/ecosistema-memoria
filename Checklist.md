@@ -90,7 +90,7 @@ diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerra
 | P4 | Commit en MIMI-OS y .exe nuevo | ⬜ | Tras P3 aprobado |
 | P5 | Mismo método para contratos e informes en uso real | ⬜ | Tras P3 |
 
-## Reparto en hilos (orden revisado 2026-12-09 con aporte de ChatGPT; pendiente de visto bueno de Diego)
+## Reparto en hilos (orden aprobado por Diego, D-11, 2026-12-09)
 Cada hilo lee este checklist y Estado.md al empezar y devuelve sus hallazgos aquí y en Evidencias.
 | Orden | Hilo | Cubre | Estado |
 |---|---|---|---|

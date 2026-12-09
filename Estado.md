@@ -4,7 +4,7 @@ Actualizado: 2026-12-08 · por Claude
 
 ## Al día 2026-12-09
 Mapa completo del encargo en `Checklist.md`. ChatGPT respondió G0 y G1 (Evidencias/09): se adoptan la puerta de
-cierre de pilotos y los 11 criterios de cierre de la etapa 1; orden de hilos revisado, pendiente del sí de Diego.
+cierre de pilotos y los 11 criterios de cierre de la etapa 1; orden de hilos aprobado (D-11); se abre el hilo de validar procesos.
 Regla: no abrir otro desarrollo hasta cerrar el piloto de egresos.
 
 ## Fase
