@@ -1,0 +1,32 @@
+# 10 · Validación de procesos con Diego: contratos, informes, liquidación (B1, B2, B4-B7)
+
+Inicio: 2026-12-09 · Claude, hilo 2 "Validar procesos de contratos, informes y liquidación" (D-11).
+Base: mapas en borrador de Evidencias/04. Modelo: Evidencias/07. Solo diagnóstico, sin programar.
+
+## Ronda 1 · Proceso A, crear y rendir contratos (B1)
+Resumen presentado a Diego en 10 pasos (equivale a los 15 de Evidencias/04 §A).
+
+**Validación:** "por ahora todo bien" → mapa A **validado** sin cambios. [DICHO POR DIEGO, 2026-12-09 01:37 UTC]
+
+**Tiempo (B5):** una tanda de 20 a 30 contratos toma **2 a 4 horas** en total, con revisiones. [DICHO POR DIEGO]
+(Evidencias/04 decía 3 a 5 h; prevalece este dato, más reciente.)
+
+**Dónde se va el tiempo, en orden de peso según Diego:**
+1. Organizar el Excel de trabajo y comparar que todo esté bien (SECOP contra base de Neyla). Lo que más tiempo lleva.
+2. Pasos manuales y "tanta abridera y cambiadera de programa".
+3. Revisión de firmas ("de lo más tedioso").
+4. Reducir el tamaño de los PDF.
+
+**Errores y reprocesos (B5):** el más frecuente es pegar un dato equivocado en SIA Observa (un valor de otro
+contrato, una fecha de CDP) y tener que retroceder y volver a cargar. Poco frecuente. [DICHO POR DIEGO]
+
+**Casos excepcionales (B7):** no suelen pasar. Terminaciones anticipadas, vigencias futuras y similares se
+trabajan contrato por contrato, fuera de la tanda. Las prórrogas las hace Neyla. [DICHO POR DIEGO]
+
+**Qué no conviene automatizar (B6):** la carga en SIA Observa la tiene "muy automatizada" con ENLACES y
+PEGADOR y le gusta así: no se toca. Firmas: la revisión la sigue haciendo él; acepta ayuda si se puede
+mejorar (enlaza con C1, hilo 4). [DICHO POR DIEGO]
+
+**Lectura de Claude [HIPÓTESIS]:** el mayor ahorro en A está en armar y cotejar el Excel de trabajo
+(pasos 1 a 4: depurar Datos Abiertos, cruzar con base de Neyla, uniformar números). Es determinista y
+sin portal con sesión. Un cotejo previo de valores y fechas también reduciría el error de pegado en SIA.
