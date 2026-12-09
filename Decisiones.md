@@ -12,6 +12,9 @@ Formato: ID · fecha · estado · decisión · razón · fuente. Las sustituidas
 - D-08 · 2026-12-08 · DECIDIDO · Los datos del Prototipo son públicos, no personales (dicho por Diego). Aun así este repositorio guarda solo estructura. · Fuente: Diego, 05:10 UTC.
 - D-05 · 2026-12-08 · DECIDIDO · Prototipo 2026 se analiza siempre sobre una copia; Diego sigue trabajando en el original. · Fuente: ídem.
 
+- D-09 · 2026-12-09 · DECIDIDO · ChatGPT clásico cumple dos roles: ayudante de Claude para consultas puntuales (GitHub, internet, normas, comparaciones) y revisor independiente. Claude prepara los encargos (G1, G2...), Diego los pega en un chat fijo "Ayudante de Claude" y trae la respuesta; Claude verifica y registra. No es aprobación obligatoria. · Fuente: Diego, 2026-12-09 01:08 UTC.
+- D-10 · 2026-12-09 · DECIDIDO · Trabajo repartido en hilos; este hilo coordina el checklist. · Fuente: Diego, 01:04 UTC.
+
 ## Propuestas pendientes de aprobar
 - ~~P-01 · Ubicación de la memoria común.~~ Resuelta por D-06.
   Recomendación de Claude: repositorio privado de GitHub solo con documentación del diagnóstico

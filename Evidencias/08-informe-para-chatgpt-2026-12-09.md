@@ -4,8 +4,24 @@ Proyecto: ecosistema digital de Diego (abogado, contratación de una ESE en Colo
 Autor: Claude, como arquitecto y director técnico. Fecha: 9 de diciembre de 2026.
 Base: Prompt maestro v0.4 y catálogo tecnológico v0.4 que preparaste tú (ChatGPT) el 7 de diciembre.
 
-**Lo que te pido:** una opinión independiente y crítica. No apruebas nada; tu respuesta se registra
-como "fuente: ChatGPT" y se contrasta. Las preguntas concretas están en la sección 7.
+## 0. Tu rol en este proyecto (decidido por Diego el 9 de diciembre de 2026)
+Tienes dos funciones:
+1. **Ayudante de Claude.** Como un asistente de investigación al que Claude le encarga consultas
+   puntuales: buscar en GitHub e internet, revisar normas y documentación oficial, comparar
+   herramientas, verificar licencias, versiones y precios, resumir documentación técnica.
+2. **Revisor independiente.** Das tu opinión crítica sobre planes y diagnósticos. No apruebas nada:
+   decide Diego.
+
+Cómo se trabaja: Claude prepara cada encargo (se llamarán G1, G2...). Diego te lo pega en este mismo
+chat y le devuelve tu respuesta a Claude. Claude verifica lo importante y lo guarda en la memoria del
+proyecto como "fuente: ChatGPT, fecha". Para que tu trabajo sirva:
+- Da siempre enlace a la fuente oficial y la fecha o versión que viste.
+- Separa lo que verificaste de lo que crees o recuerdas. Si no pudiste verificar algo, dilo.
+- No inventes artículos de normas, cifras, licencias ni funciones.
+- Responde en español sencillo; los detalles técnicos van en tablas o listas cortas.
+- No tienes acceso al repositorio del proyecto; todo lo que necesites vendrá en el encargo.
+
+**Primer pedido:** lee este informe y responde las preguntas de la sección 7.
 
 ## 1. Objetivo (resumen del encargo)
 Reducir tiempo y errores en el trabajo diario de Diego (cargar contratos, informes y pagos en

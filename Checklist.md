@@ -84,9 +84,20 @@ Cada hilo lee este checklist y Estado.md al empezar y devuelve sus hallazgos aqu
 - Plantilla del Prototipo para el año siguiente, replicable por entidad (fin de año).
 - Preguntas abiertas de Estado.md (dos carpetas "Contratos 2026", terminados.xlsm, MINUTARIO).
 
-## Uso de ChatGPT clásico (revisión independiente, §2)
-ChatGPT no ve este repositorio. Diego pega el encargo y devuelve la respuesta; Claude la contrasta y
-la registra en Evidencias con la etiqueta "fuente: ChatGPT, fecha". No es aprobación obligatoria.
+## Uso de ChatGPT clásico: ayudante de Claude y revisor independiente (D-09)
+Dos roles: (1) ayudante para consultas puntuales (GitHub, internet, normas, licencias, comparaciones);
+(2) revisor independiente de planes y diagnóstico. Flujo: Claude escribe el encargo Gn aquí → Diego lo
+pega en el chat "Ayudante de Claude" de ChatGPT → Diego trae la respuesta → Claude verifica y registra en
+Evidencias como "fuente: ChatGPT, fecha". No es aprobación obligatoria. Presentación de contexto para
+ChatGPT: Evidencias/08 (se renueva cuando cambie mucho el proyecto).
+
+| Encargo | Tema | Estado |
+|---|---|---|
+| G0 | Informe de avance y preguntas (Evidencias/08) | Enviado a Diego 2026-12-09 |
+| G1 | Base documental y firmas | Listo para pegar |
+| G2 | ESE y minutas Word | Listo, después de G1 |
+| G3 | SECOP II | Listo, aplazado |
+| G4 | Revisión del diagnóstico | Al final |
 
 ### G1 · Base documental y detección de firmas (para C1)
 ```
