@@ -4,7 +4,7 @@ Versión 0.2 · 2026-12-08 · Repositorio privado `diegoramsnow/ecosistema-memor
 
 ## Para qué existe
 Memoria común del proyecto. Cualquier persona o agente (Claude, Codex, ChatGPT) que retome el trabajo
-lee primero este archivo, luego `Estado.md`, y solo después las evidencias que necesite.
+lee primero este archivo, luego `Checklist.md` (mapa de todo el encargo, empezar aquí) · `Estado.md`, y solo después las evidencias que necesite.
 
 ## Objetivo del proyecto
 Reducir el tiempo y los errores del trabajo diario de Diego: menos ventanas, menos copiar y pegar,
