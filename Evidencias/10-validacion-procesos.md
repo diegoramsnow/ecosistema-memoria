@@ -30,3 +30,20 @@ mejorar (enlaza con C1, hilo 4). [DICHO POR DIEGO]
 **Lectura de Claude [HIPÓTESIS]:** el mayor ahorro en A está en armar y cotejar el Excel de trabajo
 (pasos 1 a 4: depurar Datos Abiertos, cruzar con base de Neyla, uniformar números). Es determinista y
 sin portal con sesión. Un cotejo previo de valores y fechas también reduciría el error de pegado en SIA.
+
+## Ronda 2 · Proceso B, informes de actividades (B2)
+Resumen presentado en 9 pasos (Evidencias/04 §B).
+
+**Validación:** "por ahora está bien" → mapa B **validado** sin cambios. [DICHO POR DIEGO, 2026-12-09 01:55 UTC]
+
+**Tiempo (B5):** "no demora mucho"; sin cifra. Lo tedioso es cambiar de programa. [DICHO POR DIEGO]
+(Evidencias/04: carga en SIA de informes/egresos 2 a 4 h por el renombrado; dato anterior, se conserva.)
+
+**Errores y reprocesos (B5):** casi ninguno. [DICHO POR DIEGO]
+
+**Casos excepcionales (B7):** informe que se divide en dos (por tamaño) → nombre con "Parte1" y "Parte2".
+Ya resuelto en su rutina. [DICHO POR DIEGO]
+
+**Lectura de Claude [HIPÓTESIS]:** en B el costo no es el tiempo de cada paso sino el ir y venir entre
+Prototipo, SECOP, NOMBRES, ChatGPT, Proc_Egresos, ENLACES y SIA. Ganancia probable: menos cambios de
+ventana (reutilizar el método del piloto de nombres, P5), no rediseñar el proceso.
