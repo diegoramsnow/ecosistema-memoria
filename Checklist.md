@@ -11,6 +11,25 @@ adelantar un piloto (D: tarjeta 2026-12-08 "Sí, empecemos la prueba") porque el
 Ese piloto (nombres y rutas sin IA, egresos de GIDI) es ⏩ etapa 3. No cierra la etapa 1: el
 diagnóstico sigue abierto en los frentes B, C y D de abajo.
 
+## Puerta de cierre de pilotos (adoptada 2026-12-09, propuesta de ChatGPT, Evidencias/09)
+Ningún piloto se da por cerrado sin: 1) procedimiento real confirmado por Diego · 2) versión identificable
+entregada por Codex · 3) prueba técnica en ventana real con casos normales y excepcionales · 4) prueba de
+Diego en una tanda real · 5) medición de tiempo y errores antes/después · 6) cierre documentado y vuelta al
+diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerrar.**
+
+## Criterios de cierre de la etapa 1 (0 de 11)
+- [ ] Inventario de programas validado por Diego
+- [ ] Matriz de capacidades y redundancias terminada (A2)
+- [ ] Procesos cotidianos validados por Diego (B1, B2)
+- [ ] Liquidación documentada (B4)
+- [ ] Prototipo 2026 comprendido funcional y técnicamente (A3 + diccionario de datos)
+- [ ] Piloto de egresos probado y cerrado con la puerta de cierre (P3-P5)
+- [ ] Alternativas documentales investigadas y comparadas (C1)
+- [ ] Seguridad, portabilidad y restauración documentadas (C4, C6)
+- [ ] Necesidades priorizadas
+- [ ] Decisiones pendientes y riesgos identificados
+- [ ] Informe de diagnóstico revisado y aprobado por Diego (D1-D4)
+
 ## §3 Memoria mínima
 | # | Punto | Estado | Evidencia / siguiente acción |
 |---|---|---|---|
@@ -26,6 +45,10 @@ diagnóstico sigue abierto en los frentes B, C y D de abajo.
 | A3 | Auditoría de Prototipo 2026 (§4.2) | ✅ estructura · ⬜ fiabilidad de datos con Diego | Evidencias/03 |
 | A4 | Respaldo antes de tocar nada | ✅ | Estado.md, sección Respaldo |
 | A5 | Interfaz JSON de VIGÍA confirmada (§4.1) | ⬜ | Leer esquema real en su código |
+| A6 | Inventario de equipos (PC: CPU, RAM, disco, Windows, Office) | ⬜ | Encargo corto a Codex, solo lectura |
+| A7 | Registro de versiones instaladas (qué .exe es el vigente) | ⬜ | Evita abrir versiones viejas |
+| A8 | Diccionario de datos del Prototipo (qué es cada columna, de dónde sale) | ⬜ | Con Diego, hilo Prototipo |
+| A9 | Dependencias y licencias de lo que ya usamos | ⬜ | Incluye pypdf (BSD) agregado en E04 |
 
 ## Etapa 1 · Frente B · Procesos reales
 | # | Punto | Estado | Evidencia / siguiente acción |
@@ -36,14 +59,15 @@ diagnóstico sigue abierto en los frentes B, C y D de abajo.
 | B4 | Mapa D cierre y liquidación | ⬜ | Diego: "lo otro en que más demoro es liquidando" |
 | B5 | Línea base de tiempos | 🔶 | Evidencias/04 (egresos ~1 h, informes 3-5 h, SIA 2-4 h); faltan errores y reprocesos |
 | B6 | Qué NO conviene automatizar (revisión jurídica) | ⬜ | Revisión de firmas, decisiones de liquidación |
+| B7 | Casos excepcionales por proceso | ⬜ | Terminación anticipada, adiciones, abonos, anulados |
 
 ## Etapa 1 · Frente C · Investigación tecnológica (§4.3 a §4.9)
 | # | Línea | Estado | Evidencia / siguiente acción |
 |---|---|---|---|
 | C0 | Revisión crítica del catálogo de ChatGPT | ✅ 1.ª pasada | Evidencias/01 |
-| C1 | §4.3 Base documental, OCR, detección de firmas | ⬜ | Prioridad 1 (Diego pidió revisar firmas). Encargo ChatGPT G1 abajo |
+| C1 | §4.3 Base documental, OCR, detección de firmas | 🔶 | G1 respondido (Evidencias/09): evaluar Windows Search → Recoll+Tesseract → módulo propio. Índice = dato sensible |
 | C2 | §4.4 Contratación ESE y minutas DOCX | ⬜ | Prioridad 2 (Diego hará minutas). Encargo ChatGPT G2 abajo |
-| C3 | §4.5 Correspondencia cruzada (Prototipo, SECOP, Neyla, SIA) | 🔶 | Parte resuelta en piloto (CDP/RP). Falta mapa de fuentes por dato |
+| C3 | §4.5 Correspondencia cruzada (Prototipo, SECOP, Neyla, SIA) | 🔶 | Parte resuelta en piloto (CDP/RP). Falta **mapa de fuentes por dato** (qué fuente prevalece, con Diego) |
 | C4 | §4.6 Contextos y seguridad, normativa de datos | ⬜ | Después de C1-C2 |
 | C5 | §4.7 Pantallas y tablet Lenovo | ⏸ | Banco de ideas; no bloquea |
 | C6 | §4.8 Portabilidad, costos, restauración | 🔶 | Respaldo hecho; falta plan de restauración en PC limpio |
@@ -66,17 +90,18 @@ diagnóstico sigue abierto en los frentes B, C y D de abajo.
 | P4 | Commit en MIMI-OS y .exe nuevo | ⬜ | Tras P3 aprobado |
 | P5 | Mismo método para contratos e informes en uso real | ⬜ | Tras P3 |
 
-## Reparto en hilos (propuesta 2026-12-09, Diego pidió separar)
+## Reparto en hilos (orden revisado 2026-12-09 con aporte de ChatGPT; pendiente de visto bueno de Diego)
 Cada hilo lee este checklist y Estado.md al empezar y devuelve sus hallazgos aquí y en Evidencias.
 | Orden | Hilo | Cubre | Estado |
 |---|---|---|---|
-| — | Diagnosticar el ecosistema digital de Diego (este) | Coordinación, checklist, frente A, frente D | Activo |
-| — | Terminar herramienta de egresos | P3-P5: prueba real, commit, .exe | Abierto 2026-12-09 |
-| 1 | Validar procesos de contratos, informes y liquidación | B1, B2, B4, B5, B6 (entrevista corta y mapas) | Propuesto |
-| 2 | Revisión de documentos y firmas | C1 (§4.3) con encargo G1 de ChatGPT | Propuesto |
-| 3 | Minutas y contratación de ESE | C2 (§4.4) con encargo G2; MINUTARIO | Propuesto |
-| 4 | Prototipo 2026: fiabilidad de datos y plantilla del año siguiente | A3 parte 2, C3 (§4.5), plantilla | Propuesto |
-| 5 | Portabilidad y restauración | C6 (§4.8) | Más adelante |
+| — | Coordinar el plan maestro del ecosistema (este) | Checklist, frentes A y D | Activo |
+| 1 | Terminar herramienta de egresos | P3-P5 con la puerta de cierre | Abierto |
+| 2 | Validar procesos de contratos, informes y liquidación | B1, B2, B4-B7 | Propuesto |
+| 3 | Prototipo 2026: diccionario de datos y plantilla 2027 | A3, A8, C3 | Propuesto |
+| 4 | Revisión de documentos y firmas | C1 (investigación puede ir en paralelo con ChatGPT) | Propuesto |
+| 5 | Correspondencia cruzada | C3 mapa de fuentes | Después de 3 |
+| 6 | Minutas y contratación de ESE | C2, MINUTARIO, G2 | Después de 3 |
+| 7 | Portabilidad y restauración | C6, prueba de restauración | Más adelante |
 | — | SECOP, tablet, finanzas | C5, C7 | Aplazado (banco de ideas) |
 
 ## Otros pendientes registrados
@@ -93,8 +118,8 @@ ChatGPT: Evidencias/08 (se renueva cuando cambie mucho el proyecto).
 
 | Encargo | Tema | Estado |
 |---|---|---|
-| G0 | Informe de avance y preguntas (Evidencias/08) | Enviado a Diego 2026-12-09 |
-| G1 | Base documental y firmas | Listo para pegar |
+| G0 | Informe de avance y preguntas (Evidencias/08) | ✅ Respondido, Evidencias/09 |
+| G1 | Base documental y firmas | ✅ Respondido, Evidencias/09 |
 | G2 | ESE y minutas Word | Listo, después de G1 |
 | G3 | SECOP II | Listo, aplazado |
 | G4 | Revisión del diagnóstico | Al final |
