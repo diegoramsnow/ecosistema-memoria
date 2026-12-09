@@ -7,6 +7,13 @@ Mapa completo del encargo en `Checklist.md`. ChatGPT respondió G0 y G1 (Evidenc
 cierre de pilotos y los 11 criterios de cierre de la etapa 1; orden de hilos aprobado (D-11); se abre el hilo de validar procesos.
 Regla: no abrir otro desarrollo hasta cerrar el piloto de egresos.
 
+## Al día 2026-12-09 (hilo 2, procesos)
+Frente B cerrado: mapas de contratos (A) e informes (B) validados por Diego sin cambios; liquidación y
+cierre documentados y confirmados; línea base de tiempos y errores, casos excepcionales y lo que no se
+automatiza en `Evidencias/10`. Mayor consumo de tiempo: armar y cotejar el Excel de contratos nuevos.
+Siguiente: hilo 3 (Prototipo 2026: diccionario de datos y plantilla 2027). Sigue la regla de no abrir
+desarrollos hasta cerrar el piloto de egresos.
+
 ## Fase
 Etapa 1 · Frente A terminado en su primera pasada. Sigue el frente B (entrevista de un flujo real).
 
@@ -41,9 +48,8 @@ Código y 85 pruebas listos; encargo `Encargos-Codex/E03`; entregado como entrad
 - Llenar solo el número de contrato en la columna A (hoy usa el relacionador de CDP).
 
 ## Siguiente acción
-B1 hecho en borrador: mapa de procesos A (crear y rendir), B (informes), C (egresos), D (cierre)
-en Evidencias/04. Falta que Diego lo valide y responda las preguntas. Luego: línea base de
-tiempos y elección del flujo piloto.
+Frente B completo (Evidencias/04 validado + Evidencias/10). Siguiente: hilo 3, Prototipo 2026
+(A3, A8, C3). Piloto de egresos: prueba real de Diego pendiente (hilo 1).
 
 ## Respaldo (2026-12-08, hecho por Codex, aprobado por Diego)
 MIMI-OS commit 7b8044c; PORTERO git init + commit 73d046b; ZIPs de MIMI-OS, PORTERO, CAUCE y
