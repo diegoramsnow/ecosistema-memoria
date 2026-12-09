@@ -66,6 +66,19 @@ diagnóstico sigue abierto en los frentes B, C y D de abajo.
 | P4 | Commit en MIMI-OS y .exe nuevo | ⬜ | Tras P3 aprobado |
 | P5 | Mismo método para contratos e informes en uso real | ⬜ | Tras P3 |
 
+## Reparto en hilos (propuesta 2026-12-09, Diego pidió separar)
+Cada hilo lee este checklist y Estado.md al empezar y devuelve sus hallazgos aquí y en Evidencias.
+| Orden | Hilo | Cubre | Estado |
+|---|---|---|---|
+| — | Diagnosticar el ecosistema digital de Diego (este) | Coordinación, checklist, frente A, frente D | Activo |
+| — | Terminar herramienta de egresos | P3-P5: prueba real, commit, .exe | Abierto 2026-12-09 |
+| 1 | Validar procesos de contratos, informes y liquidación | B1, B2, B4, B5, B6 (entrevista corta y mapas) | Propuesto |
+| 2 | Revisión de documentos y firmas | C1 (§4.3) con encargo G1 de ChatGPT | Propuesto |
+| 3 | Minutas y contratación de ESE | C2 (§4.4) con encargo G2; MINUTARIO | Propuesto |
+| 4 | Prototipo 2026: fiabilidad de datos y plantilla del año siguiente | A3 parte 2, C3 (§4.5), plantilla | Propuesto |
+| 5 | Portabilidad y restauración | C6 (§4.8) | Más adelante |
+| — | SECOP, tablet, finanzas | C5, C7 | Aplazado (banco de ideas) |
+
 ## Otros pendientes registrados
 - P-04 Retirar SECUENCIADOR (propuesta, sin ejecutar).
 - Plantilla del Prototipo para el año siguiente, replicable por entidad (fin de año).
