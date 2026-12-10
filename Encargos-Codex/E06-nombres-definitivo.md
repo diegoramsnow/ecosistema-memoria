@@ -1,0 +1,78 @@
+# Encargo E06 para Codex · PARTIR con PDF unido y NOMBRES 2.3.0 definitivo
+
+Autor: Claude. Aprobado por Diego el 2026-12-10 (al pegar este encargo).
+Referencia: repo ecosistema-memoria, `Encargos-Codex/E04`, `E05`, `Evidencias/07-flujo-egresos.md`.
+
+## Resultado de la prueba real (2026-12-10)
+Diego usó NOMBRES 2.3.0-prueba con su tanda real 26-02433 a 26-02456: 24 de 24 con nombre correcto,
+0 REVISAR, CONTROL sin incidencias. Ejecutó el lote. Lo único que falló fue **PARTIR DESCARGAS**:
+Diego no guarda cada descarga con el nombre del plan; une todas las descargas de GIDI en **un solo PDF**
+(con cualquier nombre, por ejemplo «000.pdf»), y las hojas quedan **en orden de consecutivo**, una hoja
+por egreso. PARTIR no reconoció ese PDF y Diego lo partió a mano.
+
+## Regla obligatoria de este encargo
+Antes de informar, abrir el Centro Documental como lo abre Diego (acceso anclado), pulsar la tarjeta
+NOMBRES y recorrer la "Prueba real en ventana" (paso 7) con datos ficticios y capturas. No basta con pytest.
+
+## Pasos
+0. Leer `AGENTS.md`. **Respaldo** en `docs\archive\respaldo_antes_E06\`: ZIP de `apps\nombres` y
+   `apps\centro` (sin `.venv`), copia de `catalogo_apps.json` de la entrega, de los exe de NOMBRES 2.2.0
+   y NOMBRES_PRUEBA_EGRESOS, y copia de `%LOCALAPPDATA%\MIMI-OS\Nombres Prueba Egresos` y de la
+   configuración de NOMBRES de siempre. Trabajar en la rama `e03-egresos-gidi`.
+1. **PARTIR DESCARGAS acepta un PDF unido.** Mantener lo de E04 (archivos con el nombre del plan) y
+   agregar este caso:
+   - En la carpeta de trabajo, si no hay descargas con nombre de plan, buscar los PDF que NO tengan
+     nombre de comprobante («26-02433.pdf»), que no estén en `_descargas_originales` y que tengan más
+     de una hoja.
+   - Si hay **exactamente uno**: los comprobantes esperados son las filas nuevas del GIDI más reciente
+     desde «Próximo egreso a buscar», **todas** (también anuladas y pagos sin contrato), ordenadas por
+     consecutivo. Mostrar una confirmación: «Voy a partir 000.pdf (24 hojas) en 24 archivos, del 26-02457
+     al 26-02480. ¿Seguir?». Al aceptar: una hoja por archivo con nombre «26-02457.pdf», sin sobrescribir,
+     y mover el PDF unido a `_descargas_originales\`. Nada se borra.
+   - Si el número de hojas no coincide con el de comprobantes: no partir y avisar con los dos números y
+     el primer y último comprobante esperado, en lenguaje sencillo («El PDF tiene 23 hojas y en GIDI hay
+     24 egresos nuevos, del 26-02457 al 26-02480. Revisa si falta o sobra una hoja.»).
+   - Si hay más de un PDF candidato: no partir y avisar «Une las descargas en un solo PDF, en orden de
+     consecutivo, y vuelve a pulsar PARTIR DESCARGAS».
+   - Escribir la lógica como funciones puras en `reglas_documentales\gidi.py` (junto a
+     `nombres_por_pagina`), con sus pruebas.
+2. **Pruebas automáticas nuevas** (PDF ficticios con pypdf): unido con hojas exactas, con una hoja de más,
+   con una de menos, dos candidatos, destino ya existente, y que el modo por nombre de plan siga igual.
+3. **Versión definitiva.** Quitar la etiqueta PRUEBA y el sufijo: versión `2.3.0`, título
+   «NOMBRES 2.3.0». Hacer commit en `e03-egresos-gidi` y luego merge a `main` con la etiqueta git
+   `nombres-v2.3.0`.
+4. **Conservar los datos de la prueba.** La versión definitiva debe heredar lo que guardó la versión de
+   prueba: preferencias y rutas (GIDI, Prototipo, Informes SIA, lotes), la anotación del último egreso
+   trabajado (debe mostrar «Próximo egreso a buscar en GIDI: 26-02457») y el diario de DESHACER del
+   último lote. Copiar (no mover) desde `%LOCALAPPDATA%\MIMI-OS\Nombres Prueba Egresos` y
+   `.mimi_os_nombres\prueba_egresos` a las ubicaciones de la versión definitiva, solo si allí no hay un
+   dato más reciente. Informar qué se copió.
+5. **Barra «Procesando».** En 2.2.0 la barra seguía diciendo «Procesando» tras exportar. Comprobar si
+   pasa en 2.3.0 y corregirlo si pasa.
+6. **Compilar y publicar.** Compilar NOMBRES 2.3.0 y ponerlo en el lugar del exe de NOMBRES de siempre
+   dentro de `entrega\Centro Documental Pixel` (el 2.2.0 ya está respaldado). En `catalogo_apps.json`,
+   la tarjeta NOMBRES abre 2.3.0 y se **retira la tarjeta NOMBRES · PRUEBA EGRESOS**. La carpeta
+   `apps\nombres_prueba_egresos` se mueve a `docs\archive\nombres_prueba_egresos\` (no se borra).
+7. **Prueba real en ventana** (datos ficticios en carpeta temporal, nunca en carpetas de Diego, salvo
+   leer su anotación para comprobar el paso 4): abrir el Centro desde el acceso anclado; comprobar que
+   solo hay una tarjeta NOMBRES; abrirla y ver «NOMBRES 2.3.0» sin etiqueta PRUEBA; con los datos reales
+   de Diego, solo mirar que «Próximo egreso a buscar» diga 26-02457 (no exportar ni ejecutar nada ahí).
+   Luego, con una configuración temporal y un GIDI ficticio de 24 filas nuevas: crear «000.pdf» unido de
+   24 hojas; PARTIR DESCARGAS (debe pedir confirmación y crear 24 archivos); repetir con 23 hojas (debe
+   avisar y no partir); ESCANEAR; EXPORTAR (comprobar que la barra no queda en «Procesando»); IMPORTAR +
+   VALIDAR; EJECUTAR; DESHACER. Captura de cada paso. Volver a dejar la configuración real de Diego.
+8. Correr todas las pruebas de NOMBRES y del Centro y `herramientas\auditar.py`. Actualizar README de
+   NOMBRES (Egresos paso a paso: «une las descargas en un solo PDF, en orden, y pulsa PARTIR»),
+   `02_CURRENT_STATE.md`, `11_WORKING_MEMORY.md`, `10_SESSION_LOG.md`.
+
+## Prohibido
+Escribir, renombrar o ejecutar en carpetas reales de Diego, en el Prototipo 2026 o en sus originales.
+Borrar archivos. Cambiar el formato de importación. Internet o IA.
+
+## Informe final (en español sencillo)
+1. Qué cambió en PARTIR y número de pruebas.
+2. Commit, merge a main y etiqueta.
+3. Qué datos de la prueba se copiaron a la versión definitiva.
+4. Dónde quedó el exe y cómo se ve el Centro (captura).
+5. Capturas de la prueba real (paso 7) y problemas corregidos.
+6. Cómo volver atrás (qué restaurar del respaldo).
