@@ -77,6 +77,9 @@ NOMBRES y recorrer la "Prueba real en ventana" (paso 7) con datos ficticios y ca
    (hoja `Contratos`, encabezados en la fila 2: «ID CONTRATO», «LINK  SECOP» con dos espacios, «LINK SIAO»;
    leer el hipervínculo de la celda o su texto si empieza por http). Solo lectura del Prototipo. Si un
    contrato no tiene enlace, dejar la celda vacía sin error. La importación ignora estas columnas.
+   Ordenar las filas de OPERACIONES así (pedido de Diego, para cargar en SECOP): primero por número de cuenta
+   del egreso (E01, E02, ... E11, y EFINAL al final), luego por número de contrato (primero los numéricos,
+   «007-2026», «012-2026»..., después los CP-TC). Filas sin nombre propuesto, al final.
 5c. **Que sea intuitivo.** En el recuadro de Egresos, poner los botones en el orden del trabajo y numerados:
    «1 PLAN DE DESCARGA», «2 PARTIR DESCARGAS», y debajo una línea de guía: «3 ESCANEAR y EXPORTAR · 4 revisar
    el Excel, IMPORTAR + VALIDAR y EJECUTAR · 5 ORGANIZAR Y ARCHIVAR». El botón «5 ORGANIZAR Y ARCHIVAR» queda
