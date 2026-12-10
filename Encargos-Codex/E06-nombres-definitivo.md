@@ -49,6 +49,12 @@ NOMBRES y recorrer la "Prueba real en ventana" (paso 7) con datos ficticios y ca
    dato más reciente. Informar qué se copió.
 5. **Barra «Procesando».** En 2.2.0 la barra seguía diciendo «Procesando» tras exportar. Comprobar si
    pasa en 2.3.0 y corregirlo si pasa.
+5b. **Excel para RUTAS después de ejecutar.** Diego usa el Excel exportado para mover luego los PDF,
+   pero su RUTA ACTUAL queda con el nombre viejo. Al terminar EJECUTAR EXCEL VALIDADO con regla Egresos,
+   guardar en la carpeta de trabajo `RUTAS egresos <primer> a <último>.xlsx` en el formato de RUTAS
+   (`RUTA ORIGEN`, `RUTA DESTINO`, `NOMBRE FINAL (OPCIONAL)`, `TIPO`) con dos hojas: «A ORGANIZAR POR
+   CUENTA» (destino = DESTINO 1) y «A EXPEDIENTE» (destino = DESTINO 2). RUTA ORIGEN = ruta real después
+   del renombrado. Solo filas renombradas. Comprobar en la prueba real que RUTAS lo abre y valida.
 6. **Compilar y publicar.** Compilar NOMBRES 2.3.0 y ponerlo en el lugar del exe de NOMBRES de siempre
    dentro de `entrega\Centro Documental Pixel` (el 2.2.0 ya está respaldado). En `catalogo_apps.json`,
    la tarjeta NOMBRES abre 2.3.0 y se **retira la tarjeta NOMBRES · PRUEBA EGRESOS**. La carpeta
