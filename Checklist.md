@@ -87,9 +87,10 @@ diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerra
 | P1 | 4 reglas de ChatGPT en código, con pruebas | ✅ | Piloto-nombres/, Evidencias/06 |
 | P2 | Integración en NOMBRES (E02, E03, E03b, E04) | ✅ | Informes de Codex 2026-12-08/09; rama `e03-egresos-gidi` |
 | P3 | Prueba real con la próxima tanda de egresos | ✅ | 2026-12-10: tanda real 26-02433 a 26-02456 con 2.3.0-prueba, 24/24 bien, ejecutada por Diego. PARTIR no se usó (nombres largos incómodos) → E06. |
-| P3b | Encargo E06: NOMBRES 2.3.0 definitivo de punta a punta (D-13) | ✅ | 2026-12-10 Codex: publicado en el Centro (una tarjeta, próximo 26-02457), 204+28 pruebas, prueba en ventana con capturas en MIMI-OS docs/images/nombres_e06. Revisado OK por Claude. Falta solo commit+merge+etiqueta (Diego autoriza a Codex) |
+| P3b | Encargo E06: NOMBRES 2.3.0 definitivo de punta a punta (D-13) | ✅ | 2026-12-10: publicado en el Centro, 204+28 pruebas, prueba en ventana, revisado OK. |
 | P3a | Acceso aparte «NOMBRES · PRUEBA EGRESOS» en el Centro (E05) | ✅ | Codex 2026-12-09: exe aparte `entrega\Centro Documental Pixel\apps\nombres_prueba_egresos`, tarjeta en catalogo_apps.json, commit 28bc66f en e03-egresos-gidi, 181+28 pruebas, prueba real 45 egresos. Revisado OK por Claude. Respaldo en docs\archive\respaldo_antes_E05. Detalle menor: en 2.2.0 la barra queda en «Procesando» tras exportar (ya existía). |
-| P4 | Commit en MIMI-OS y .exe nuevo | ⬜ | Tras P3 aprobado |
+| P4 | Commit en MIMI-OS y .exe nuevo | ✅ | 2026-12-10: commit 73f899e, merge a main b4ea5e5, etiqueta nombres-v2.3.0 (local, sin push); exe 2.3.0 en entrega\Centro Documental Pixel |
+| P4b | Medir la próxima tanda real con el flujo completo (tiempo vs ≈1 h, tropiezos) y cerrar el piloto | ⬜ | Siguiente acción de Diego |
 | P5 | Mismo método para contratos e informes en uso real | ⬜ | Tras P3 |
 
 ## Reparto en hilos (orden aprobado por Diego, D-11, 2026-12-09)

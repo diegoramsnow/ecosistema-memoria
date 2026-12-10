@@ -2,6 +2,15 @@
 
 Actualizado: 2026-12-08 · por Claude
 
+## Al día 2026-12-10, cierre E06 (hilo egresos)
+NOMBRES 2.3.0 definitivo publicado en el Centro Documental (una sola tarjeta). Codex: 204+28 pruebas, prueba en
+ventana con capturas (MIMI-OS docs/images/nombres_e06), revisado OK por Claude. Git MIMI-OS: commit 73f899e en
+e03-egresos-gidi, merge a main b4ea5e5, etiqueta local nombres-v2.3.0; sin push; respaldos y capturas quedan sin
+versionar a propósito. Restaurar: MIMI-OS docs/archive/respaldo_antes_E06/RESTAURAR.md.
+**Siguiente acción:** Diego hace su próxima tanda real con el flujo completo (1 plan, 2 partir, exportar, ejecutar,
+ENLACES, 5 organizar y archivar) y anota cuánto tardó (antes ≈1 h) y cualquier tropiezo. Con eso se cierra el
+piloto (puerta de cierre: medir y cerrar).
+
 ## Al día 2026-12-10 (hilo egresos)
 E05 hecho: tarjeta «NOMBRES · PRUEBA EGRESOS» (2.3.0-prueba) en el Centro, revisada OK. Primera tanda real
 26-02433 a 26-02456 con esa versión: 24/24 bien, ejecutada. PARTIR falló porque Diego no usó los nombres largos
