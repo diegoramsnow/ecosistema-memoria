@@ -17,11 +17,11 @@ entregada por Codex · 3) prueba técnica en ventana real con casos normales y e
 Diego en una tanda real · 5) medición de tiempo y errores antes/después · 6) cierre documentado y vuelta al
 diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerrar.**
 
-## Criterios de cierre de la etapa 1 (0 de 11)
+## Criterios de cierre de la etapa 1 (2 de 11)
 - [ ] Inventario de programas validado por Diego
 - [ ] Matriz de capacidades y redundancias terminada (A2)
-- [ ] Procesos cotidianos validados por Diego (B1, B2)
-- [ ] Liquidación documentada (B4)
+- [x] Procesos cotidianos validados por Diego (B1, B2)
+- [x] Liquidación documentada (B4)
 - [ ] Prototipo 2026 comprendido funcional y técnicamente (A3 + diccionario de datos)
 - [ ] Piloto de egresos probado y cerrado con la puerta de cierre (P3-P5)
 - [ ] Alternativas documentales investigadas y comparadas (C1)
@@ -53,13 +53,13 @@ diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerra
 ## Etapa 1 · Frente B · Procesos reales
 | # | Punto | Estado | Evidencia / siguiente acción |
 |---|---|---|---|
-| B1 | Mapa A crear/rendir contratos | 🔶 | Evidencias/04; Diego debe validarlo |
-| B2 | Mapa B informes | 🔶 | Evidencias/04; validar |
+| B1 | Mapa A crear/rendir contratos | ✅ | Validado por Diego 2026-12-09 (Evidencias/10, ronda 1) |
+| B2 | Mapa B informes | ✅ | Validado por Diego 2026-12-09 (Evidencias/10, ronda 2) |
 | B3 | Mapa C egresos | ✅ | Evidencias/07 (validado con Diego) |
-| B4 | Mapa D cierre y liquidación | ⬜ | Diego: "lo otro en que más demoro es liquidando" |
-| B5 | Línea base de tiempos | 🔶 | Evidencias/04 (egresos ~1 h, informes 3-5 h, SIA 2-4 h); faltan errores y reprocesos |
-| B6 | Qué NO conviene automatizar (revisión jurídica) | ⬜ | Revisión de firmas, decisiones de liquidación |
-| B7 | Casos excepcionales por proceso | ⬜ | Terminación anticipada, adiciones, abonos, anulados |
+| B4 | Mapa D cierre y liquidación | ✅ | Documentado y confirmado (Evidencias/10, ronda 3): ≈30 min/10 contratos, actas escaneadas |
+| B5 | Línea base de tiempos | ✅ | Tabla en Evidencias/10 §Síntesis (tiempos, volúmenes, errores, reprocesos) |
+| B6 | Qué NO conviene automatizar (revisión jurídica) | ✅ | Evidencias/10 §Síntesis: SIA, SECOP, firmas, discrepancias, casos raros |
+| B7 | Casos excepcionales por proceso | ✅ | Evidencias/10 §Síntesis; se tratan a mano, un programa solo los apartaría |
 
 ## Etapa 1 · Frente C · Investigación tecnológica (§4.3 a §4.9)
 | # | Línea | Estado | Evidencia / siguiente acción |
@@ -97,7 +97,7 @@ Cada hilo lee este checklist y Estado.md al empezar y devuelve sus hallazgos aqu
 |---|---|---|---|
 | — | Coordinar el plan maestro del ecosistema (este) | Checklist, frentes A y D | Activo |
 | 1 | Terminar herramienta de egresos | P3-P5 con la puerta de cierre | Abierto |
-| 2 | Validar procesos de contratos, informes y liquidación | B1, B2, B4-B7 | Propuesto |
+| 2 | Validar procesos de contratos, informes y liquidación | B1, B2, B4-B7 | ✅ Hecho 2026-12-09 (Evidencias/10) |
 | 3 | Prototipo 2026: diccionario de datos y plantilla 2027 | A3, A8, C3 | Propuesto |
 | 4 | Revisión de documentos y firmas | C1 (investigación puede ir en paralelo con ChatGPT) | Propuesto |
 | 5 | Correspondencia cruzada | C3 mapa de fuentes | Después de 3 |
