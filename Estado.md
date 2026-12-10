@@ -2,6 +2,13 @@
 
 Actualizado: 2026-12-08 · por Claude
 
+## Al día 2026-12-10 (hilo egresos)
+E05 hecho: tarjeta «NOMBRES · PRUEBA EGRESOS» (2.3.0-prueba) en el Centro, revisada OK. Primera tanda real
+26-02433 a 26-02456 con esa versión: 24/24 bien, ejecutada. PARTIR falló porque Diego no usó los nombres largos
+del plan. Encargo final `Encargos-Codex/E06` (pendiente de que Diego lo pegue en Codex): PARTIR con descargas
+numeradas 1, 2, 3; hoja PARA SECOP con enlaces; botón ABRIR SECOP EN ENLACES; botón ORGANIZAR Y ARCHIVAR;
+NOMBRES 2.3.0 definitivo. Próximo egreso a buscar: 26-02457.
+
 ## Al día 2026-12-09
 Mapa completo del encargo en `Checklist.md`. ChatGPT respondió G0 y G1 (Evidencias/09): se adoptan la puerta de
 cierre de pilotos y los 11 criterios de cierre de la etapa 1; orden de hilos aprobado (D-11); se abre el hilo de validar procesos.

@@ -57,3 +57,16 @@ Fecha: 2026-12-08 · Claude. Documento único de referencia para egresos. Reempl
 - E02 y E03 integrados por Codex en rama `e03-egresos-gidi` (sin commit, sin exe).
 - E03c (arreglo lista desplegable) entregado como texto a Diego; pendiente su informe.
 - Funciones del plan de descarga ya escritas y probadas en `Piloto-nombres/` (92 pruebas). E04 se arma cuando Diego responda P1-P4.
+
+## Flujo definitivo acordado (2026-12-10, encargo E06)
+1. NOMBRES (Centro Documental), regla Egresos: «Próximo egreso a buscar» y **1 PLAN DE DESCARGA**.
+2. GIDI: bajar cada tramo y guardarlo como `1.pdf`, `2.pdf`... en Organizar. **2 PARTIR DESCARGAS**: una hoja por
+   egreso («26-02457.pdf»); descargas a la Papelera. Si sobran hojas (egreso de 2 hojas), aviso y no parte.
+3. **3 ESCANEAR y EXPORTAR**: Excel en orden de GIDI + hoja PARA SECOP (por cuenta E01..EFINAL y luego contrato,
+   con LINK SECOP y LINK SIAO tomados de la hoja Contratos del Prototipo, solo lectura).
+4. **4 IMPORTAR + VALIDAR y EJECUTAR** (anota el último egreso).
+5. **ABRIR SECOP EN ENLACES**: ENLACES se abre con el lote cargado (`--archivo`).
+6. **5 ORGANIZAR Y ARCHIVAR**: crea Organizar\<cuenta>, copia ahí cada PDF y mueve el original a
+   `Documentos\Contratos 2026\<contrato>\03_Ejecucion_y_Cuentas` (misma ruta que Proc_Egresos col. O).
+DESHACER revierte primero el paso 6 y luego el renombrado.
+Primera tanda real (26-02433 a 26-02456, 2026-12-10): 24/24 correctos con 2.3.0-prueba.

@@ -86,7 +86,9 @@ diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerra
 |---|---|---|---|
 | P1 | 4 reglas de ChatGPT en código, con pruebas | ✅ | Piloto-nombres/, Evidencias/06 |
 | P2 | Integración en NOMBRES (E02, E03, E03b, E04) | ✅ | Informes de Codex 2026-12-08/09; rama `e03-egresos-gidi` |
-| P3 | Prueba real con la próxima tanda de egresos | ⬜ | Diego, instructivo del 2026-12-09 |
+| P3 | Prueba real con la próxima tanda de egresos | ✅ | 2026-12-10: tanda real 26-02433 a 26-02456 con 2.3.0-prueba, 24/24 bien, ejecutada por Diego. PARTIR no se usó (nombres largos incómodos) → E06. |
+| P3b | Encargo E06: NOMBRES 2.3.0 definitivo de punta a punta (D-13) | 🔶 | Redactado 2026-12-10; espera que Diego lo pegue en Codex y traiga el informe |
+| P3a | Acceso aparte «NOMBRES · PRUEBA EGRESOS» en el Centro (E05) | ✅ | Codex 2026-12-09: exe aparte `entrega\Centro Documental Pixel\apps\nombres_prueba_egresos`, tarjeta en catalogo_apps.json, commit 28bc66f en e03-egresos-gidi, 181+28 pruebas, prueba real 45 egresos. Revisado OK por Claude. Respaldo en docs\archive\respaldo_antes_E05. Detalle menor: en 2.2.0 la barra queda en «Procesando» tras exportar (ya existía). |
 | P4 | Commit en MIMI-OS y .exe nuevo | ⬜ | Tras P3 aprobado |
 | P5 | Mismo método para contratos e informes en uso real | ⬜ | Tras P3 |
 
