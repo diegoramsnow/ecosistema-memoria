@@ -22,8 +22,9 @@ NOMBRES y recorrer la "Prueba real en ventana" (paso 7) con datos ficticios y ca
 1. **PARTIR DESCARGAS acepta un PDF unido.** Mantener lo de E04 (archivos con el nombre del plan) y
    agregar este caso:
    - En la carpeta de trabajo, si no hay descargas con nombre de plan, buscar los PDF que NO tengan
-     nombre de comprobante («26-02433.pdf»), que no estén en `_descargas_originales` y que tengan más
-     de una hoja.
+     nombre de comprobante («26-02433.pdf») ni nombre de egreso ya renombrado («472-2026 E02 12-04.pdf»),
+     que estén en la raíz de la carpeta (no en subcarpetas como `Organizar\2` o `_descargas_originales`)
+     y que tengan más de una hoja.
    - Si hay **exactamente uno**: los comprobantes esperados son las filas nuevas del GIDI más reciente
      desde «Próximo egreso a buscar», **todas** (también anuladas y pagos sin contrato), ordenadas por
      consecutivo. Mostrar una confirmación: «Voy a partir 000.pdf (24 hojas) en 24 archivos, del 26-02457
@@ -40,7 +41,7 @@ NOMBRES y recorrer la "Prueba real en ventana" (paso 7) con datos ficticios y ca
    con una de menos, dos candidatos, destino ya existente, y que el modo por nombre de plan siga igual.
 3. **Versión definitiva.** Quitar la etiqueta PRUEBA y el sufijo: versión `2.3.0`, título
    «NOMBRES 2.3.0». Hacer commit en `e03-egresos-gidi` y luego merge a `main` con la etiqueta git
-   `nombres-v2.3.0`.
+   `nombres-v2.3.0`. Si el merge tiene conflictos, no forzar: detenerse e informar.
 4. **Conservar los datos de la prueba.** La versión definitiva debe heredar lo que guardó la versión de
    prueba: preferencias y rutas (GIDI, Prototipo, Informes SIA, lotes), la anotación del último egreso
    trabajado (debe mostrar «Próximo egreso a buscar en GIDI: 26-02457») y el diario de DESHACER del
@@ -49,6 +50,9 @@ NOMBRES y recorrer la "Prueba real en ventana" (paso 7) con datos ficticios y ca
    dato más reciente. Informar qué se copió.
 5. **Barra «Procesando».** En 2.2.0 la barra seguía diciendo «Procesando» tras exportar. Comprobar si
    pasa en 2.3.0 y corregirlo si pasa.
+5a. **Solo la raíz.** Con regla Egresos, PARTIR, el emparejamiento y ORGANIZAR Y ARCHIVAR solo usan los PDF
+   de la raíz de la carpeta de trabajo. Los de subcarpetas (carpetas de cuenta de tandas anteriores,
+   `_descargas_originales`) se ignoran, para que una tanda nueva no tome copias de la anterior.
 5b. **Botón ORGANIZAR Y ARCHIVAR** (regla Egresos, activo después de EJECUTAR EXCEL VALIDADO, junto a
    PLAN DE DESCARGA y PARTIR DESCARGAS). Reemplaza lo que Diego hacía con GENERADOR + Prototipo
    (hoja Proc_Egresos) + RUTAS. Para cada PDF renombrado de la tanda, en este orden:
@@ -62,10 +66,17 @@ NOMBRES y recorrer la "Prueba real en ventana" (paso 7) con datos ficticios y ca
    PDF se copian y cuántos se mueven, y la lista de avisos. Reglas: nunca sobrescribir (si el destino ya
    existe, no tocar ese PDF y avisar); si falta la carpeta del contrato o su `03_Ejecucion_y_Cuentas`, no
    crearla, dejar ese PDF en Organizar y avisar; PDF sin contrato o sin cuenta se quedan donde están.
-   Guardar un diario para que **DESHACER ÚLTIMO LOTE** revierta también esto (devolver los movidos, quitar
-   las copias, y quitar las carpetas de cuenta solo si quedaron vacías). Al final, resumen: carpetas
+   Guardar un diario para que **DESHACER ÚLTIMO LOTE** revierta también esto: la primera pulsación deshace
+   ORGANIZAR Y ARCHIVAR (devuelve los movidos a Organizar, quita solo las copias que el propio programa
+   creó y quita las carpetas de cuenta solo si quedaron vacías); una segunda pulsación deshace el
+   renombrado, como hoy. El botón dice en su aviso qué va a deshacer. Al final, resumen: carpetas
    creadas, copiados, movidos, avisos. Lógica en funciones puras con pruebas (archivos temporales):
    caso normal, destino existente, falta la carpeta del contrato, deshacer completo.
+5c. **Que sea intuitivo.** En el recuadro de Egresos, poner los botones en el orden del trabajo y numerados:
+   «1 PLAN DE DESCARGA», «2 PARTIR DESCARGAS», y debajo una línea de guía: «3 ESCANEAR y EXPORTAR · 4 revisar
+   el Excel, IMPORTAR + VALIDAR y EJECUTAR · 5 ORGANIZAR Y ARCHIVAR». El botón «5 ORGANIZAR Y ARCHIVAR» queda
+   desactivado hasta que se ejecute la tanda, con un texto que diga por qué. Todos los avisos en español
+   sencillo, diciendo qué pasó y qué hacer, sin términos técnicos. Mismo estilo pastel pixel de MIMI-OS.
 6. **Compilar y publicar.** Compilar NOMBRES 2.3.0 y ponerlo en el lugar del exe de NOMBRES de siempre
    dentro de `entrega\Centro Documental Pixel` (el 2.2.0 ya está respaldado). En `catalogo_apps.json`,
    la tarjeta NOMBRES abre 2.3.0 y se **retira la tarjeta NOMBRES · PRUEBA EGRESOS**. La carpeta
@@ -86,7 +97,8 @@ NOMBRES y recorrer la "Prueba real en ventana" (paso 7) con datos ficticios y ca
 ## Prohibido
 Escribir, renombrar, mover o ejecutar en carpetas reales de Diego, en el Prototipo 2026 o en sus originales
 (durante la prueba; el botón ORGANIZAR Y ARCHIVAR lo usa Diego después).
-Borrar archivos. Cambiar el formato de importación. Internet o IA.
+Borrar archivos (la única excepción es que DESHACER quite las copias que el propio programa creó).
+Cambiar el formato de importación. Internet o IA.
 
 ## Informe final (en español sencillo)
 1. Qué cambió en PARTIR y en ORGANIZAR Y ARCHIVAR, y número de pruebas.
