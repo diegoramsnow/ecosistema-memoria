@@ -1,4 +1,4 @@
-# Encargo E06 para Codex · PARTIR con PDF unido y NOMBRES 2.3.0 definitivo
+# Encargo E06 para Codex · PARTIR con PDF unido, ORGANIZAR Y ARCHIVAR y NOMBRES 2.3.0 definitivo
 
 Autor: Claude. Aprobado por Diego el 2026-12-10 (al pegar este encargo).
 Referencia: repo ecosistema-memoria, `Encargos-Codex/E04`, `E05`, `Evidencias/07-flujo-egresos.md`.
@@ -49,12 +49,23 @@ NOMBRES y recorrer la "Prueba real en ventana" (paso 7) con datos ficticios y ca
    dato más reciente. Informar qué se copió.
 5. **Barra «Procesando».** En 2.2.0 la barra seguía diciendo «Procesando» tras exportar. Comprobar si
    pasa en 2.3.0 y corregirlo si pasa.
-5b. **Excel para RUTAS después de ejecutar.** Diego usa el Excel exportado para mover luego los PDF,
-   pero su RUTA ACTUAL queda con el nombre viejo. Al terminar EJECUTAR EXCEL VALIDADO con regla Egresos,
-   guardar en la carpeta de trabajo `RUTAS egresos <primer> a <último>.xlsx` en el formato de RUTAS
-   (`RUTA ORIGEN`, `RUTA DESTINO`, `NOMBRE FINAL (OPCIONAL)`, `TIPO`) con dos hojas: «A ORGANIZAR POR
-   CUENTA» (destino = DESTINO 1) y «A EXPEDIENTE» (destino = DESTINO 2). RUTA ORIGEN = ruta real después
-   del renombrado. Solo filas renombradas. Comprobar en la prueba real que RUTAS lo abre y valida.
+5b. **Botón ORGANIZAR Y ARCHIVAR** (regla Egresos, activo después de EJECUTAR EXCEL VALIDADO, junto a
+   PLAN DE DESCARGA y PARTIR DESCARGAS). Reemplaza lo que Diego hacía con GENERADOR + Prototipo
+   (hoja Proc_Egresos) + RUTAS. Para cada PDF renombrado de la tanda, en este orden:
+   a) Crear la carpeta de su cuenta dentro de Organizar (`Organizar\1`, `\2`, ... `\FINAL`), que es
+      DESTINO 1. Si ya existe, usarla.
+   b) **Copiar** el PDF a esa carpeta de cuenta.
+   c) **Mover** el PDF original a la carpeta `03_Ejecucion_y_Cuentas` de su contrato (DESTINO 2). Es la
+      misma ruta que calcula el Prototipo en Proc_Egresos, columna O («Ruta destino interno» =
+      LINK CARPETA & «\03_Ejecucion_y_Cuentas»), con la carpeta del contrato en `Documentos\Contratos 2026`.
+   Antes de hacer nada, mostrar un resumen para confirmar: cuántas carpetas de cuenta se crean, cuántos
+   PDF se copian y cuántos se mueven, y la lista de avisos. Reglas: nunca sobrescribir (si el destino ya
+   existe, no tocar ese PDF y avisar); si falta la carpeta del contrato o su `03_Ejecucion_y_Cuentas`, no
+   crearla, dejar ese PDF en Organizar y avisar; PDF sin contrato o sin cuenta se quedan donde están.
+   Guardar un diario para que **DESHACER ÚLTIMO LOTE** revierta también esto (devolver los movidos, quitar
+   las copias, y quitar las carpetas de cuenta solo si quedaron vacías). Al final, resumen: carpetas
+   creadas, copiados, movidos, avisos. Lógica en funciones puras con pruebas (archivos temporales):
+   caso normal, destino existente, falta la carpeta del contrato, deshacer completo.
 6. **Compilar y publicar.** Compilar NOMBRES 2.3.0 y ponerlo en el lugar del exe de NOMBRES de siempre
    dentro de `entrega\Centro Documental Pixel` (el 2.2.0 ya está respaldado). En `catalogo_apps.json`,
    la tarjeta NOMBRES abre 2.3.0 y se **retira la tarjeta NOMBRES · PRUEBA EGRESOS**. La carpeta
@@ -66,17 +77,19 @@ NOMBRES y recorrer la "Prueba real en ventana" (paso 7) con datos ficticios y ca
    Luego, con una configuración temporal y un GIDI ficticio de 24 filas nuevas: crear «000.pdf» unido de
    24 hojas; PARTIR DESCARGAS (debe pedir confirmación y crear 24 archivos); repetir con 23 hojas (debe
    avisar y no partir); ESCANEAR; EXPORTAR (comprobar que la barra no queda en «Procesando»); IMPORTAR +
-   VALIDAR; EJECUTAR; DESHACER. Captura de cada paso. Volver a dejar la configuración real de Diego.
+   VALIDAR; EJECUTAR; ORGANIZAR Y ARCHIVAR (con carpetas de contrato ficticias, una sin
+   `03_Ejecucion_y_Cuentas` para ver el aviso); DESHACER (todo vuelve a como estaba). Captura de cada paso. Volver a dejar la configuración real de Diego.
 8. Correr todas las pruebas de NOMBRES y del Centro y `herramientas\auditar.py`. Actualizar README de
    NOMBRES (Egresos paso a paso: «une las descargas en un solo PDF, en orden, y pulsa PARTIR»),
    `02_CURRENT_STATE.md`, `11_WORKING_MEMORY.md`, `10_SESSION_LOG.md`.
 
 ## Prohibido
-Escribir, renombrar o ejecutar en carpetas reales de Diego, en el Prototipo 2026 o en sus originales.
+Escribir, renombrar, mover o ejecutar en carpetas reales de Diego, en el Prototipo 2026 o en sus originales
+(durante la prueba; el botón ORGANIZAR Y ARCHIVAR lo usa Diego después).
 Borrar archivos. Cambiar el formato de importación. Internet o IA.
 
 ## Informe final (en español sencillo)
-1. Qué cambió en PARTIR y número de pruebas.
+1. Qué cambió en PARTIR y en ORGANIZAR Y ARCHIVAR, y número de pruebas.
 2. Commit, merge a main y etiqueta.
 3. Qué datos de la prueba se copiaron a la versión definitiva.
 4. Dónde quedó el exe y cómo se ve el Centro (captura).
