@@ -81,6 +81,13 @@ NOMBRES y recorrer la "Prueba real en ventana" (paso 7) con datos ficticios y ca
    de OPERACIONES, con COMPROBANTE GIDI, NOMBRE PROPUESTO, RUTA ACTUAL, DESTINO 2, LINK SECOP y LINK SIAO,
    ordenada primero por número de cuenta (E01, E02, ... E11, y EFINAL al final) y luego por número de
    contrato (primero los numéricos, después los CP-TC). Solo filas con nombre. La importación la ignora.
+5e. **Abrir SECOP por tandas sin copiar y pegar.** Botón **ABRIR SECOP EN ENLACES** (activo después de exportar).
+   NOMBRES crea en la carpeta de trabajo `ENLACES SECOP <primer> a <último>.xlsx` en el formato del módulo
+   ENLACES (hoja `ENLACES` con ENLACE, TITULO, GRUPO, ESTADO, TANDA, FECHA APERTURA, VECES, DETALLE; hoja
+   `CONFIG`), en el mismo orden de la hoja PARA SECOP: ENLACE = link SECOP, TITULO = «contrato cuenta ·
+   comprobante», GRUPO = cuenta, ESTADO = PENDIENTE. Luego abre el exe de ENLACES de la entrega con
+   `--archivo "<ruta>"` (ENLACES ya acepta ese argumento y no abre nada al arrancar). No modificar ENLACES.
+   Si ENLACES no se encuentra, aviso claro con la ruta del Excel creado. Probarlo en la prueba real.
 5c. **Que sea intuitivo.** En el recuadro de Egresos, poner los botones en el orden del trabajo y numerados:
    «1 PLAN DE DESCARGA», «2 PARTIR DESCARGAS», y debajo una línea de guía: «3 ESCANEAR y EXPORTAR · 4 revisar
    el Excel, IMPORTAR + VALIDAR y EJECUTAR · 5 ORGANIZAR Y ARCHIVAR». El botón «5 ORGANIZAR Y ARCHIVAR» queda
@@ -97,7 +104,8 @@ NOMBRES y recorrer la "Prueba real en ventana" (paso 7) con datos ficticios y ca
    Luego, con una configuración temporal y un GIDI ficticio de 24 filas nuevas: crear «000.pdf» unido de
    24 hojas; PARTIR DESCARGAS (debe pedir confirmación y crear 24 archivos); repetir con 23 hojas (debe
    avisar y no partir); ESCANEAR; EXPORTAR (comprobar que la barra no queda en «Procesando»); IMPORTAR +
-   VALIDAR; EJECUTAR; ORGANIZAR Y ARCHIVAR (con carpetas de contrato ficticias, una sin
+   VALIDAR; EJECUTAR; ABRIR SECOP EN ENLACES (ENLACES debe abrir con el lote cargado; no
+   pulsar abrir enlaces); ORGANIZAR Y ARCHIVAR (con carpetas de contrato ficticias, una sin
    `03_Ejecucion_y_Cuentas` para ver el aviso); DESHACER (todo vuelve a como estaba). Captura de cada paso. Volver a dejar la configuración real de Diego.
 8. Correr todas las pruebas de NOMBRES y del Centro y `herramientas\auditar.py`. Actualizar README de
    NOMBRES (Egresos paso a paso: «une las descargas en un solo PDF, en orden, y pulsa PARTIR»),
