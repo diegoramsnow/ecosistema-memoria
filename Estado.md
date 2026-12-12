@@ -2,6 +2,11 @@
 
 Actualizado: 2026-12-08 · por Claude
 
+## Al día 2026-12-12 (hilo egresos)
+NOMBRES 2.3.1 (E07) y 2.3.2 (E08, papelera segura: nunca borrado permanente) publicados y revisados OK.
+MIMI-OS main 67fb7af, etiqueta nombres-v2.3.2. **Siguiente acción:** Diego usa 2.3.2 en su próxima tanda real;
+si no hay incidencias, el piloto de egresos queda cerrado y se puede pasar al siguiente hilo (D-11).
+
 ## Al día 2026-12-11 (hilo egresos)
 Segunda tanda real con NOMBRES 2.3.0: ≈30 min o menos (antes ≈1 h), «bastante ágil» según Diego. Cuatro
 ajustes pedidos van en `Encargos-Codex/E07` (NOMBRES 2.3.1), entregado a Diego para pegar en Codex.

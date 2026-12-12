@@ -92,7 +92,8 @@ diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerra
 | P4 | Commit en MIMI-OS y .exe nuevo | ✅ | 2026-12-10: commit 73f899e, merge a main b4ea5e5, etiqueta nombres-v2.3.0 (local, sin push); exe 2.3.0 en entrega\Centro Documental Pixel |
 | P4b | Medir la próxima tanda real con el flujo completo y cerrar el piloto | ✅ | 2026-12-11: segunda tanda real hecha, Diego: «bastante ágil», ≈30 min o menos (antes ≈1 h: ahorro ≈50 %). 4 ajustes → E07 |
 | P4c | Encargo E07: lista de chequeo del plan, ENLACES con nombres finales, aviso de PDF abierto, PARTE 2 (NOMBRES 2.3.1) | ✅ | 2026-12-11 Codex: NOMBRES 2.3.1 publicado, 224+28 pruebas, prueba en ventana (29 capturas), main ca7a732, etiqueta nombres-v2.3.1. Revisado OK |
-| P4d | Encargo E08: papelera segura en PARTIR (nunca borrado permanente) y Excel que no abre (2.3.2) | 🔶 | Entregado a Diego 2026-12-11 |
+| P4d | Encargo E08: papelera segura en PARTIR (nunca borrado permanente) y Excel que no abre (2.3.2) | ✅ | 2026-12-12 Codex: NOMBRES 2.3.2, sin FOF_WANTNUKEWARNING y con PreDeleteItem que cancela todo borrado no reciclable (verificado en el código por Claude); 4a y 4b probados desde el Centro; 262 pruebas; main 67fb7af, etiqueta nombres-v2.3.2. Revisado OK |
+| P4e | Usar 2.3.2 en la próxima tanda real y cerrar el piloto de egresos | ⬜ | Diego; si no hay incidencias, piloto cerrado |
 | P5 | Mismo método para contratos e informes en uso real | ⬜ | Tras P3 |
 
 ## Reparto en hilos (orden aprobado por Diego, D-11, 2026-12-09)
