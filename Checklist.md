@@ -1,6 +1,6 @@
 # Checklist maestro del ecosistema (sigue el Prompt maestro v0.4)
 
-Actualizado: 2026-12-09 · Claude. Este es el mapa de TODO el proyecto. `Estado.md` dice qué se hace hoy;
+Actualizado: 2026-12-09 (hilo 3) · Claude. Este es el mapa de TODO el proyecto. `Estado.md` dice qué se hace hoy;
 este archivo dice dónde estamos frente al encargo completo. Se actualiza al cerrar cada tarea.
 
 Leyenda: ✅ hecho (con evidencia) · 🔶 en curso · ⬜ pendiente · ⏸ aplazado por decisión · ⏩ adelantado de una etapa posterior
@@ -42,12 +42,12 @@ diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerra
 |---|---|---|---|
 | A1 | Inventario de programas (13) | ✅ | Evidencias/02 |
 | A2 | Matriz de capacidades y clasificación (conservar, coordinar...) | 🔶 | Provisional en 02; falta tabla final por programa |
-| A3 | Auditoría de Prototipo 2026 (§4.2) | ✅ estructura · ⬜ fiabilidad de datos con Diego | Evidencias/03 |
+| A3 | Auditoría de Prototipo 2026 (§4.2) | ✅ estructura, calidad de datos y respuestas de Diego (D-12) | Evidencias/03 y 11 |
 | A4 | Respaldo antes de tocar nada | ✅ | Estado.md, sección Respaldo |
 | A5 | Interfaz JSON de VIGÍA confirmada (§4.1) | ⬜ | Leer esquema real en su código |
 | A6 | Inventario de equipos (PC: CPU, RAM, disco, Windows, Office) | ⬜ | Encargo corto a Codex, solo lectura |
 | A7 | Registro de versiones instaladas (qué .exe es el vigente) | ⬜ | Evita abrir versiones viejas |
-| A8 | Diccionario de datos del Prototipo (qué es cada columna, de dónde sale) | ⬜ | Con Diego, hilo Prototipo |
+| A8 | Diccionario de datos del Prototipo (qué es cada columna, de dónde sale) | 🔶 | Borrador en Evidencias/11 §1; significados [I] por confirmar con Diego |
 | A9 | Dependencias y licencias de lo que ya usamos | ⬜ | Incluye pypdf (BSD) agregado en E04 |
 
 ## Etapa 1 · Frente B · Procesos reales
@@ -103,7 +103,7 @@ Cada hilo lee este checklist y Estado.md al empezar y devuelve sus hallazgos aqu
 | — | Coordinar el plan maestro del ecosistema (este) | Checklist, frentes A y D | Activo |
 | 1 | Terminar herramienta de egresos | P3-P5 con la puerta de cierre | Abierto |
 | 2 | Validar procesos de contratos, informes y liquidación | B1, B2, B4-B7 | ✅ Hecho 2026-12-09 (Evidencias/10) |
-| 3 | Prototipo 2026: diccionario de datos y plantilla 2027 | A3, A8, C3 | Propuesto |
+| 3 | Prototipo 2026: diccionario de datos y plantilla 2027 | A3, A8, C3 | ✅ Diagnóstico hecho y respondido (Evidencias/11, D-12). Encargo a Codex para 2027 después de cerrar egresos |
 | 4 | Revisión de documentos y firmas | C1 (investigación puede ir en paralelo con ChatGPT) | Propuesto |
 | 5 | Correspondencia cruzada | C3 mapa de fuentes | Después de 3 |
 | 6 | Minutas y contratación de ESE | C2, MINUTARIO, G2 | Después de 3 |
@@ -112,7 +112,8 @@ Cada hilo lee este checklist y Estado.md al empezar y devuelve sus hallazgos aqu
 
 ## Otros pendientes registrados
 - P-04 Retirar SECUENCIADOR (propuesta, sin ejecutar).
-- Plantilla del Prototipo para el año siguiente, replicable por entidad (fin de año).
+- Plantilla del Prototipo 2027: plan en Evidencias/11 §4 (copia vacía + 4 ajustes; encargo a Codex después de cerrar egresos). Replicable por entidad: largo plazo.
+- Corregir año de egresos en enero (Evidencias/11 §2.1): afecta libro 2026 y 2027.
 - Preguntas abiertas de Estado.md (dos carpetas "Contratos 2026", terminados.xlsm, MINUTARIO).
 
 ## Uso de ChatGPT clásico: ayudante de Claude y revisor independiente (D-09)
