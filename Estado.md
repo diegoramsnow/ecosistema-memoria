@@ -2,6 +2,13 @@
 
 Actualizado: 2026-12-08 · por Claude
 
+## Al día 2026-12-13 (tarde) · Diagnóstico casi listo
+Hechos: matriz final de los 13 programas (Evidencias/13), seguridad, portabilidad y restauración (14), prioridades,
+riesgos y decisiones pendientes (15). Criterios de cierre de etapa 1: 6 de 11. Hallazgo: ningún programa tiene copia
+remota y el respaldo de Drive (2026-12-08) no incluye NOMBRES 2.3.x.
+**Siguiente acción (Diego):** pegar `Encargos-Codex/E09` en Codex (inventario de solo lectura + respaldo al día).
+**Luego (Claude):** leer el informe de E09 en el PC, redactar el diagnóstico D1 y el encargo G4 para ChatGPT.
+
 ## Al día 2026-12-13 · G2 de ChatGPT registrado
 Respuesta de ChatGPT a G2 (normas ESE y minutas Word) llegó completa y quedó en `Evidencias/12`. C2 pasa a 🔶.
 Novedades: Res. 5185/2013 modificada por Res. 1440/2024 y 2053/2025; pywin32 + Word como candidato de minutas.

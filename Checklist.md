@@ -17,17 +17,17 @@ entregada por Codex · 3) prueba técnica en ventana real con casos normales y e
 Diego en una tanda real · 5) medición de tiempo y errores antes/después · 6) cierre documentado y vuelta al
 diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerrar.**
 
-## Criterios de cierre de la etapa 1 (2 de 11)
+## Criterios de cierre de la etapa 1 (6 de 11; borradores listos para D1)
 - [ ] Inventario de programas validado por Diego
-- [ ] Matriz de capacidades y redundancias terminada (A2)
+- [x] Matriz de capacidades y redundancias terminada (A2, Evidencias/13; 2 usos por confirmar con Diego en D1)
 - [x] Procesos cotidianos validados por Diego (B1, B2)
 - [x] Liquidación documentada (B4)
 - [ ] Prototipo 2026 comprendido funcional y técnicamente (A3 + diccionario de datos)
 - [x] Piloto de egresos probado y cerrado con la puerta de cierre (cerrado 2026-12-13; P5 sigue para contratos e informes)
 - [ ] Alternativas documentales investigadas y comparadas (C1)
-- [ ] Seguridad, portabilidad y restauración documentadas (C4, C6)
-- [ ] Necesidades priorizadas
-- [ ] Decisiones pendientes y riesgos identificados
+- [x] Seguridad, portabilidad y restauración documentadas (C4, C6, Evidencias/14; restauración se prueba en hilo 7)
+- [x] Necesidades priorizadas (Evidencias/15, propuesta para D1)
+- [x] Decisiones pendientes y riesgos identificados (Evidencias/15)
 - [ ] Informe de diagnóstico revisado y aprobado por Diego (D1-D4)
 
 ## §3 Memoria mínima
@@ -41,14 +41,14 @@ diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerra
 | # | Punto | Estado | Evidencia / siguiente acción |
 |---|---|---|---|
 | A1 | Inventario de programas (13) | ✅ | Evidencias/02 |
-| A2 | Matriz de capacidades y clasificación (conservar, coordinar...) | 🔶 | Provisional en 02; falta tabla final por programa |
+| A2 | Matriz de capacidades y clasificación (conservar, coordinar...) | ✅ | Evidencias/13 (tabla final). Confirmar uso de MINUTARIO, GENERADOR y RUTAS en D1 |
 | A3 | Auditoría de Prototipo 2026 (§4.2) | ✅ estructura, calidad de datos y respuestas de Diego (D-12) | Evidencias/03 y 11 |
 | A4 | Respaldo antes de tocar nada | ✅ | Estado.md, sección Respaldo |
-| A5 | Interfaz JSON de VIGÍA confirmada (§4.1) | ⬜ | Leer esquema real en su código |
-| A6 | Inventario de equipos (PC: CPU, RAM, disco, Windows, Office) | ⬜ | Encargo corto a Codex, solo lectura |
-| A7 | Registro de versiones instaladas (qué .exe es el vigente) | ⬜ | Evita abrir versiones viejas |
+| A5 | Interfaz JSON de VIGÍA confirmada (§4.1) | 🔶 | En encargo E09 paso 3 |
+| A6 | Inventario de equipos (PC: CPU, RAM, disco, Windows, Office) | 🔶 | En encargo E09 paso 1 |
+| A7 | Registro de versiones instaladas (qué .exe es el vigente) | 🔶 | En E09 paso 2. Versiones de manifiestos verificadas hoy (Evidencias/13) |
 | A8 | Diccionario de datos del Prototipo (qué es cada columna, de dónde sale) | 🔶 | Borrador en Evidencias/11 §1; significados [I] por confirmar con Diego |
-| A9 | Dependencias y licencias de lo que ya usamos | ⬜ | Incluye pypdf (BSD) agregado en E04 |
+| A9 | Dependencias y licencias de lo que ya usamos | 🔶 | En E09 paso 4 |
 
 ## Etapa 1 · Frente B · Procesos reales
 | # | Punto | Estado | Evidencia / siguiente acción |
@@ -68,15 +68,15 @@ diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerra
 | C1 | §4.3 Base documental, OCR, detección de firmas | 🔶 | G1 respondido (Evidencias/09): evaluar Windows Search → Recoll+Tesseract → módulo propio. Índice = dato sensible |
 | C2 | §4.4 Contratación ESE y minutas DOCX | 🔶 | G2 respondido (Evidencias/12). Falta: manual de la ESE, revisar MINUTARIO, prueba con minutas reales (hilo 6) |
 | C3 | §4.5 Correspondencia cruzada (Prototipo, SECOP, Neyla, SIA) | 🔶 | Parte resuelta en piloto (CDP/RP). Falta **mapa de fuentes por dato** (qué fuente prevalece, con Diego) |
-| C4 | §4.6 Contextos y seguridad, normativa de datos | ⬜ | Después de C1-C2 |
+| C4 | §4.6 Contextos y seguridad, normativa de datos | ✅ | Evidencias/14 §1: todo local, nada de terceros a IA ni GitHub |
 | C5 | §4.7 Pantallas y tablet Lenovo | ⏸ | Banco de ideas; no bloquea |
-| C6 | §4.8 Portabilidad, costos, restauración | 🔶 | Respaldo hecho; falta plan de restauración en PC limpio |
+| C6 | §4.8 Portabilidad, costos, restauración | 🔶 | Plan de restauración en Evidencias/14 §4; respaldo al día en E09 paso 5; prueba real en hilo 7 |
 | C7 | §4.9 Buscador SECOP II / Datos Abiertos | ⏸ | Investigación breve en G3; construcción después |
 
 ## Etapa 1 · Frente D · Consolidación
 | # | Punto | Estado | Evidencia / siguiente acción |
 |---|---|---|---|
-| D1 | Diagnóstico breve para Diego + documentación técnica | ⬜ | Cuando B y C1-C2 estén |
+| D1 | Diagnóstico breve para Diego + documentación técnica | 🔶 | Insumos listos (Evidencias/13-15). Se redacta al recibir el informe de E09 |
 | D2 | Alternativas comparadas (coordinar, integrar, sustituir) | ⬜ | |
 | D3 | Revisión independiente del diagnóstico por ChatGPT | ⬜ | Encargo G4, al final |
 | D4 | Aprobación de Diego para cerrar etapa 1 | ⬜ | |
