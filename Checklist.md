@@ -66,7 +66,7 @@ diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerra
 |---|---|---|---|
 | C0 | Revisión crítica del catálogo de ChatGPT | ✅ 1.ª pasada | Evidencias/01 |
 | C1 | §4.3 Base documental, OCR, detección de firmas | 🔶 | G1 respondido (Evidencias/09): evaluar Windows Search → Recoll+Tesseract → módulo propio. Índice = dato sensible |
-| C2 | §4.4 Contratación ESE y minutas DOCX | ⬜ | Prioridad 2 (Diego hará minutas). Encargo ChatGPT G2 abajo |
+| C2 | §4.4 Contratación ESE y minutas DOCX | 🔶 | G2 respondido (Evidencias/12). Falta: manual de la ESE, revisar MINUTARIO, prueba con minutas reales (hilo 6) |
 | C3 | §4.5 Correspondencia cruzada (Prototipo, SECOP, Neyla, SIA) | 🔶 | Parte resuelta en piloto (CDP/RP). Falta **mapa de fuentes por dato** (qué fuente prevalece, con Diego) |
 | C4 | §4.6 Contextos y seguridad, normativa de datos | ⬜ | Después de C1-C2 |
 | C5 | §4.7 Pantallas y tablet Lenovo | ⏸ | Banco de ideas; no bloquea |
@@ -127,7 +127,7 @@ ChatGPT: Evidencias/08 (se renueva cuando cambie mucho el proyecto).
 |---|---|---|
 | G0 | Informe de avance y preguntas (Evidencias/08) | ✅ Respondido, Evidencias/09 |
 | G1 | Base documental y firmas | ✅ Respondido, Evidencias/09 |
-| G2 | ESE y minutas Word | Listo, después de G1 |
+| G2 | ESE y minutas Word | ✅ Respondido 2026-12-13 (Evidencias/12) |
 | G3 | SECOP II | Listo, aplazado |
 | G4 | Revisión del diagnóstico | Al final |
 

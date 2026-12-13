@@ -2,6 +2,12 @@
 
 Actualizado: 2026-12-08 · por Claude
 
+## Al día 2026-12-13 · G2 de ChatGPT registrado
+Respuesta de ChatGPT a G2 (normas ESE y minutas Word) llegó completa y quedó en `Evidencias/12`. C2 pasa a 🔶.
+Novedades: Res. 5185/2013 modificada por Res. 1440/2024 y 2053/2025; pywin32 + Word como candidato de minutas.
+**Siguiente acción (Claude):** A2 matriz de capacidades, C4/C6 seguridad y restauración, y un solo encargo de
+solo lectura a Codex (A6, A7, A9). Nada pendiente de Diego por ahora.
+
 ## Al día 2026-12-13 · Piloto de egresos CERRADO
 Diego usó NOMBRES 2.3.2 en una tanda real: «todo perfecto, sin problemas». Resultado: tanda de egresos de ≈1 h a
 ≈30 min o menos, sin ChatGPT, Generador, Proc_Egresos ni RUTAS para egresos. Instructivo: `Instructivos/`.
