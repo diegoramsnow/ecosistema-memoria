@@ -21,5 +21,5 @@ Codex se detuvo una vez por límite de uso y luego retomó. **Resultado de la re
 1. Diego corrige a mano las fechas de las filas 82 y 315 de Egresos, mirando el PDF (probablemente 26 de enero de 2026,
    con día y mes invertidos en el nombre) [HIPÓTESIS].
 2. Primera tanda real de egresos con el libro corregido: comprobar las fechas y la columna RESULTADO.
-3. En enero, poner el libro 2027 en su carpeta definitiva (va en E11).
+3. En enero, poner el libro 2027 en su carpeta definitiva (va en E12).
 4. El archivo `~$Prototipo 2026.xlsm` del 2 de enero de 2026 es un bloqueo viejo de Excel. No molesta y no se toca.

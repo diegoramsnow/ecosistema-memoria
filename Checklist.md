@@ -115,7 +115,8 @@ Cada hilo lee este checklist y Estado.md al empezar y devuelve sus hallazgos aqu
 - Plantilla del Prototipo 2027: ✅ hecha en E10. Replicable por entidad: largo plazo.
 - ✅ Año de egresos corregido en el libro 2026 y libro 2027 listo (E10, 2026-12-13, Evidencias/18). Falta: Diego corrige las filas 82 y 315 y prueba en la próxima tanda real.
 - ✅ Respaldo temporal de `Documentos\Contratos 2026` en Drive (E10 parte C). PORTERO_DOCUMENTOS espera el disco de 1 TB.
-- ⬜ E11: retirar SECUENCIADOR, quitar accesos viejos, reubicar PORTERO, ubicar libro 2027 (D-15).
+- 🔶 E11: respaldo de expedientes en disco de 1 TB y borrar el temporal de Drive (pedido de Diego 2026-12-13).
+- ⬜ E12: retirar SECUENCIADOR, quitar accesos viejos, reubicar PORTERO, ubicar libro 2027 (D-15).
 - Preguntas abiertas de Estado.md (dos carpetas "Contratos 2026", terminados.xlsm, MINUTARIO).
 
 ## Uso de ChatGPT clásico: ayudante de Claude y revisor independiente (D-09)

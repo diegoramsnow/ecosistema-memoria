@@ -7,7 +7,7 @@ Libro 2026 corregido (solo modEgresos; hash verificado por Claude), libro 2027 l
 expedientes copiados a `H:\Mi unidad\Respaldo-temporal-expedientes` (solo falta desktop.ini, normal). Evidencias/18.
 **Siguiente acción (Diego):** corregir a mano las fechas de Egresos filas 82 y 315; en la próxima tanda de egresos,
 mirar que las fechas salgan bien; pegar G4 en ChatGPT con el diagnóstico D1. **Luego (Claude):** contrastar G4,
-cerrar la etapa 1 y redactar E11.
+cerrar la etapa 1 y redactar E12 (limpieza del Centro). E11 = respaldo en disco de 1 TB, entregado el mismo día.
 
 ## Al día 2026-12-13 (noche, 2) · Diego respondió D1 y aprobó E10
 Decisiones D-14 y D-15. E10 final (año de egresos en libro 2026, libro 2027, aviso de RP repetido, respaldo temporal
