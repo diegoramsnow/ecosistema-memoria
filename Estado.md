@@ -163,3 +163,5 @@ MIMI-OS incluye los 8 módulos.
 - Tablet Lenovo como pantalla auxiliar.
 
 - 2026-12-13 23:10 UTC · CRUCE: núcleo 0.2.0 probado con las muestras reales (Ev/23: 430/435 datos iguales; valor del contrato desde Neyla; aviso de dependencia fuera de la lista). E13 entregado (zip en project-files/piloto-cruce/entrada_cruce.zip). Al recibir «E13 listo»: revisar informe en ecosistema-informes\E13, luego manual paso a paso para Diego.
+
+- 2026-12-13 23:55 UTC · E13 revisado OK (Ev/24). CRUCE 1.0.0 publicado en el Centro (7 tarjetas). Etapa CRUCE terminada; manual entregado (Instructivos/MANUAL_CRUCE_contratos_nuevos.md). El 478-2026 no se crea con valor 0: correcto, falta el dato real. Siguiente: medir tiempo en la próxima tanda real.
