@@ -17,8 +17,8 @@ entregada por Codex · 3) prueba técnica en ventana real con casos normales y e
 Diego en una tanda real · 5) medición de tiempo y errores antes/después · 6) cierre documentado y vuelta al
 diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerrar.**
 
-## Criterios de cierre de la etapa 1 (8 de 11; los 3 que faltan dependen de que Diego revise D1)
-- [ ] Inventario de programas validado por Diego
+## Criterios de cierre de la etapa 1 (9 de 11; faltan G4 y el visto bueno final de Diego)
+- [x] Inventario de programas validado por Diego (usos confirmados, D-14 a D-16)
 - [x] Matriz de capacidades y redundancias terminada (A2, Evidencias/13; 2 usos por confirmar con Diego en D1)
 - [x] Procesos cotidianos validados por Diego (B1, B2)
 - [x] Liquidación documentada (B4)
@@ -79,7 +79,7 @@ diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerra
 | D1 | Diagnóstico breve para Diego + documentación técnica | 🔶 | v1.0 en Evidencias/16, entregado a Diego 2026-12-13 para revisión. E10 en borrador esperando su aprobación |
 | D2 | Alternativas comparadas (coordinar, integrar, sustituir) | ⬜ | |
 | D3 | Revisión independiente del diagnóstico por ChatGPT | 🔶 | Encargo G4 listo al final de Evidencias/16; Diego lo pega tras leer |
-| D4 | Aprobación de Diego para cerrar etapa 1 | 🔶 | Respondió 6 de 8 preguntas (D-14, D-15). Faltan la 6 (GENERADOR/RUTAS) y View/Update; luego G4 y visto bueno |
+| D4 | Aprobación de Diego para cerrar etapa 1 | 🔶 | Respondió las preguntas (D-14 a D-16; View/Update pendiente, menor). Falta G4 y visto bueno |
 
 ## ⏩ Piloto adelantado (etapa 3): nombres y rutas sin IA
 | # | Punto | Estado | Evidencia |
