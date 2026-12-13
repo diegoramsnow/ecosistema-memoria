@@ -17,12 +17,12 @@ entregada por Codex · 3) prueba técnica en ventana real con casos normales y e
 Diego en una tanda real · 5) medición de tiempo y errores antes/después · 6) cierre documentado y vuelta al
 diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerrar.**
 
-## Criterios de cierre de la etapa 1 (9 de 11; faltan: Prototipo comprendido, solo queda View/Update, e informe aprobado tras G4)
+## Criterios de cierre de la etapa 1 (10 de 11; falta el informe aprobado tras G4)
 - [x] Inventario de programas validado por Diego (usos confirmados, D-14 a D-16)
 - [x] Matriz de capacidades y redundancias terminada (A2, Evidencias/13; 2 usos por confirmar con Diego en D1)
 - [x] Procesos cotidianos validados por Diego (B1, B2)
 - [x] Liquidación documentada (B4)
-- [ ] Prototipo 2026 comprendido funcional y técnicamente (A3 + diccionario de datos)
+- [x] Prototipo 2026 comprendido funcional y técnicamente (A3 + diccionario; dudas resueltas en D-14, D-16, D-17)
 - [x] Piloto de egresos probado y cerrado con la puerta de cierre (cerrado 2026-12-13; P5 sigue para contratos e informes)
 - [x] Alternativas documentales investigadas y comparadas (C1, Evidencias/09; la prueba con Windows Search queda para el hilo 4)
 - [x] Seguridad, portabilidad y restauración documentadas (C4, C6, Evidencias/14; restauración se prueba en hilo 7)
