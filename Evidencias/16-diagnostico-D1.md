@@ -1,6 +1,6 @@
 # Diagnóstico del ecosistema digital de Diego · D1
 
-Versión 1.2 · 2026-12-13 · Claude (arquitecto) · Estado: **revisado por Diego (D-14 a D-17) y por ChatGPT (G4); falta el visto bueno final de Diego**.
+Versión 1.2 · 2026-12-13 · Claude (arquitecto) · Estado: **APROBADO por Diego (D-18). Etapa 1 cerrada.**.
 Cambios de la 1.1: E10 y E11 hechos. Cambios de la 1.2: observaciones de ChatGPT (G4, Evidencias/20).
 Cierra la etapa 1 del Prompt maestro v0.4 cuando Diego lo apruebe (con revisión previa de ChatGPT, encargo G4 al final).
 Fuentes: Evidencias/02 a 17 del repositorio `ecosistema-memoria`.
@@ -38,7 +38,7 @@ versión vigente (NOMBRES 2.3.2). No uses el del **menú Inicio**, que está rot
 ## 3. Dónde se puede ganar tiempo (en orden)
 1. ~~Año de egresos y libro 2027~~ hecho (E10).
 2. ~~Respaldo de expedientes~~ hecho (E11).
-3. **Respaldo con versiones y prueba de recuperación** (pequeño, va junto con la limpieza del Centro en E12).
+3. **Limpieza del Centro** (E12, pequeño).
 4. **Armar y cotejar el Excel de contratos nuevos** (siguiente desarrollo): comparar SECOP y la base de Neyla y mostrarte
    solo las diferencias, separadas en: coincide, solo cambia el formato, diferencia normal, diferencia que debes decidir,
    dato que falta y posible duplicado. Tú decides qué dato vale.
@@ -59,7 +59,7 @@ Regla para todo lo anterior: **un desarrollo a la vez**, y no se pasa al siguien
 |---|---|---|
 | Fechas de egresos equivocadas desde enero | Bajo | E10 hecho. Correcto mientras registres los egresos a los pocos días del pago (pregunta 1) |
 | Perder expedientes por daño del PC | Bajo si actualizas | Disco de 1 TB; actualizar cada semana y desconectarlo |
-| Copia dañada que reemplaza a la buena | Medio | Copia mensual con fecha (E12) |
+| Copia dañada que reemplaza a la buena | Bajo | Aceptado por ahora (D-18); el Prototipo ya guarda versiones |
 | Robo o incendio con PC y disco juntos | Medio | Guardar el disco en otro lugar (pregunta 2) |
 | Ransomware (virus que cifra archivos) | Medio | Disco desconectado, copias con fecha, Windows y Defender al día |
 | Prototipo dañado | Bajo | Ya guarda versiones solo (Versiones en C: y Drive) |
@@ -74,19 +74,14 @@ Sí a E10 (hecho) · respaldo en disco de 1 TB (hecho) · el orden te sirve · r
 reubicar PORTERO · RUTAS sí se usa, GENERADOR no · carpeta 2027 y dependencias del Prototipo · RP repetidos se dejan
 y se avisa en adelante · enlaces SECOP nuevos como "View".
 
-## 6. Últimas 4 preguntas (después de la revisión de ChatGPT)
-1. ¿Alguna vez registras en el Prototipo egresos con **más de un mes** de atraso? (Si nunca, la regla del año es segura.)
-2. ¿Dónde vas a guardar el disco? Recomiendo un lugar distinto al computador (por ejemplo, si el portátil va a la
-   clínica, el disco se queda en casa).
-3. ¿Ciframos el disco con BitLocker (ya viene en tu Windows, gratis)? Si se pierde, nadie lo puede leer. Pero si
-   pierdes la clave, pierdes el respaldo: la guardaríamos en tu cuenta Microsoft y en papel. Recomiendo sí.
-4. ¿La clínica te autoriza a tener los expedientes en tu computador y en un disco personal, o tiene un sitio oficial
-   para respaldos? (Por la Ley 1581 de datos personales; solo para dejarlo anotado.)
+## 6. Cierre
+Diego aprobó el diagnóstico el 2026-12-13 (D-18) y pidió no tomar de ChatGPT lo que sea exagerado. Se descartan por
+ahora BitLocker, las copias con versiones y las pruebas periódicas de recuperación. Queda una recomendación simple:
+guardar el disco en un lugar distinto al computador.
 
 ## 7. Qué sigue
-- Con tus 4 respuestas y tu visto bueno se **cierra la etapa 1**.
-- Luego, un encargo a la vez: **E12** (limpieza del Centro, PORTERO a su carpeta, libro 2027 en su sitio, copia
-  mensual con fecha y prueba de recuperación del respaldo) y después el **cruce SECOP-Neyla**.
+- **Etapa 1 cerrada** (D-18).
+- Luego, un encargo a la vez: **E12** (limpieza del Centro, PORTERO a su carpeta, libro 2027 en su sitio) y después el **cruce SECOP-Neyla**.
 
 ---
 ## Anexo técnico

@@ -2,6 +2,12 @@
 
 Actualizado: 2026-12-08 · por Claude
 
+## Al día 2026-12-13 · ETAPA 1 CERRADA (D-18)
+Diego aprobó el diagnóstico y pidió avanzar en etapas simples, filtrando la sobreingeniería de ChatGPT. E12 (limpieza
+del Centro, PORTERO a su carpeta, libro 2027 en su sitio) entregado. **Siguiente acción:** Diego pega E12 en Codex.
+**Claude, mientras tanto:** preparar el cruce SECOP-Neyla. Antes de diseñarlo, ver con Diego los dos archivos reales
+(exportación de SECOP/Datos Abiertos y base de Neyla) y cómo los coteja hoy.
+
 ## Al día 2026-12-13 (tarde) · ChatGPT revisó el diagnóstico (G4)
 Concepto favorable con condiciones (Evidencias/20). D1 v1.2 corrige contradicciones, línea base (6-10 h/mes),
 riesgos (copias con fecha, disco en otro lugar, BitLocker, autorización institucional) y prioridades.

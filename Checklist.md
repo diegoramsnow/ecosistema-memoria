@@ -17,7 +17,7 @@ entregada por Codex · 3) prueba técnica en ventana real con casos normales y e
 Diego en una tanda real · 5) medición de tiempo y errores antes/después · 6) cierre documentado y vuelta al
 diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerrar.**
 
-## Criterios de cierre de la etapa 1 (10 de 11; falta el visto bueno de Diego al D1 v1.2 y sus 4 respuestas)
+## Criterios de cierre de la etapa 1 (11 de 11 · ETAPA 1 CERRADA el 2026-12-13, D-18)
 - [x] Inventario de programas validado por Diego (usos confirmados, D-14 a D-16)
 - [x] Matriz de capacidades y redundancias terminada (A2, Evidencias/13; 2 usos por confirmar con Diego en D1)
 - [x] Procesos cotidianos validados por Diego (B1, B2)
@@ -28,7 +28,7 @@ diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerra
 - [x] Seguridad, portabilidad y restauración documentadas (C4, C6, Evidencias/14; restauración se prueba en hilo 7)
 - [x] Necesidades priorizadas (Evidencias/15, propuesta para D1)
 - [x] Decisiones pendientes y riesgos identificados (Evidencias/15)
-- [ ] Informe de diagnóstico revisado y aprobado por Diego (D1-D4)
+- [x] Informe de diagnóstico revisado y aprobado por Diego (D1 v1.2, D-18)
 
 ## §3 Memoria mínima
 | # | Punto | Estado | Evidencia / siguiente acción |
@@ -76,10 +76,10 @@ diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerra
 ## Etapa 1 · Frente D · Consolidación
 | # | Punto | Estado | Evidencia / siguiente acción |
 |---|---|---|---|
-| D1 | Diagnóstico breve para Diego + documentación técnica | 🔶 | v1.0 en Evidencias/16, entregado a Diego 2026-12-13 para revisión. E10 en borrador esperando su aprobación |
+| D1 | Diagnóstico breve para Diego + documentación técnica | ✅ | Evidencias/16 v1.2 aprobado |
 | D2 | Alternativas comparadas (coordinar, integrar, sustituir) | ⬜ | |
 | D3 | Revisión independiente del diagnóstico por ChatGPT | ✅ | G4 respondido: favorable con condiciones (Evidencias/20); D1 v1.2 lo incorpora |
-| D4 | Aprobación de Diego para cerrar etapa 1 | 🔶 | Respondió las preguntas (D-14 a D-16; View/Update pendiente, menor). Falta G4 y visto bueno |
+| D4 | Aprobación de Diego para cerrar etapa 1 | ✅ | D-18, 2026-12-13 |
 
 ## ⏩ Piloto adelantado (etapa 3): nombres y rutas sin IA
 | # | Punto | Estado | Evidencia |
@@ -116,7 +116,8 @@ Cada hilo lee este checklist y Estado.md al empezar y devuelve sus hallazgos aqu
 - ✅ Año de egresos corregido en el libro 2026 y libro 2027 listo (E10, 2026-12-13, Evidencias/18). Falta: Diego corrige las filas 82 y 315 y prueba en la próxima tanda real.
 - ✅ Respaldo temporal en Drive (E10) sustituido por el disco de 1 TB (E11).
 - ✅ E11: expedientes (9.666 archivos, 25,9 GB) en D:\Respaldo-Diego, verificados con SHA-256, ACTUALIZAR RESPALDO.bat probado; temporal de Drive en la Papelera (Evidencias/19). Falta que Diego vacíe la Papelera de Drive.
-- ⬜ E12: retirar SECUENCIADOR, quitar accesos viejos, reubicar PORTERO, ubicar libro 2027 (D-15), copia mensual con fecha en el disco y prueba de recuperación; BitLocker si Diego acepta (Evidencias/20).
+- 🔶 E12: retirar SECUENCIADOR, quitar accesos viejos, reubicar PORTERO, ubicar libro 2027, .bat con Contratos 2027 (entregado 2026-12-13).
+- ⬜ Siguiente desarrollo: cruce SECOP-Neyla (prioridad 4 de D1).
 - Preguntas abiertas de Estado.md (dos carpetas "Contratos 2026", terminados.xlsm, MINUTARIO).
 
 ## Uso de ChatGPT clásico: ayudante de Claude y revisor independiente (D-09)
