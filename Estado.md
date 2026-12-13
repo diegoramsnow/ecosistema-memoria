@@ -2,6 +2,11 @@
 
 Actualizado: 2026-12-08 · por Claude
 
+## Al día 2026-12-13 (tarde) · ChatGPT revisó el diagnóstico (G4)
+Concepto favorable con condiciones (Evidencias/20). D1 v1.2 corrige contradicciones, línea base (6-10 h/mes),
+riesgos (copias con fecha, disco en otro lugar, BitLocker, autorización institucional) y prioridades.
+**Siguiente acción (Diego):** responder las 4 preguntas de D1 §6 y dar visto bueno. **Luego:** cerrar etapa 1 y E12.
+
 ## Al día 2026-12-13 (14:00 Bogotá) · E11 hecho y revisado OK
 Expedientes respaldados y verificados en `D:\Respaldo-Diego` (disco Diegoneitor). Para actualizar: doble clic en
 `ACTUALIZAR RESPALDO.bat`. El temporal de Drive está en la Papelera. Evidencias/19.
