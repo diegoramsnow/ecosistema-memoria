@@ -2,13 +2,21 @@
 
 Actualizado: 2026-12-08 · por Claude
 
+## Al día 2026-12-13 (noche) · Diagnóstico D1 entregado a Diego
+E09 hecho por Codex y revisado OK (Evidencias/17): A5, A6, A7 y A9 cerrados; respaldo de programas al día en
+`H:\Mi unidad\Respaldos-Codex\2026-12-13\` (2 ZIP verificados). Hallazgo nuevo: los expedientes (≈26 GB) no están en
+ninguna nube. Diagnóstico D1 v1.0 en `Evidencias/16-diagnostico-D1.md`, con 8 preguntas y el bloque G4 para ChatGPT.
+Criterios de cierre: 8 de 11.
+**Siguiente acción (Diego):** decidir sobre E10 (tarjeta), leer D1, responder las 8 preguntas y pegar G4 en ChatGPT.
+**Luego (Claude):** contrastar G4, ajustar D1, cerrar la etapa 1 con aprobación de Diego y entregar E10.
+
 ## Al día 2026-12-13 (tarde) · Diagnóstico casi listo
 Hechos: matriz final de los 13 programas (Evidencias/13), seguridad, portabilidad y restauración (14), prioridades,
 riesgos y decisiones pendientes (15). Criterios de cierre de etapa 1: 6 de 11. Hallazgo: ningún programa tiene copia
 remota y el respaldo de Drive (2026-12-08) no incluye NOMBRES 2.3.x.
 **Siguiente acción (Diego):** pegar `Encargos-Codex/E09` en Codex (inventario de solo lectura + respaldo al día).
 **Luego (Claude):** leer el informe de E09 en el PC, redactar el diagnóstico D1 y el encargo G4 para ChatGPT.
-Adelantado mientras Codex trabaja: borrador D1 (Evidencias/16) y borrador E10 (año de egresos + libro 2027).
+Adelantado mientras Codex trabaja: borrador D1 (hoy Evidencias/16-diagnostico-D1.md) y borrador E10 (año de egresos + libro 2027).
 Verificado: ProcesarEgresos del Prototipo sigue en uso (último 2026-12-12), así que la corrección del año sigue siendo necesaria.
 
 ## Al día 2026-12-13 · G2 de ChatGPT registrado

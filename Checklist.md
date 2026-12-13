@@ -17,14 +17,14 @@ entregada por Codex · 3) prueba técnica en ventana real con casos normales y e
 Diego en una tanda real · 5) medición de tiempo y errores antes/después · 6) cierre documentado y vuelta al
 diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerrar.**
 
-## Criterios de cierre de la etapa 1 (6 de 11; borradores listos para D1)
+## Criterios de cierre de la etapa 1 (8 de 11; los 3 que faltan dependen de que Diego revise D1)
 - [ ] Inventario de programas validado por Diego
 - [x] Matriz de capacidades y redundancias terminada (A2, Evidencias/13; 2 usos por confirmar con Diego en D1)
 - [x] Procesos cotidianos validados por Diego (B1, B2)
 - [x] Liquidación documentada (B4)
 - [ ] Prototipo 2026 comprendido funcional y técnicamente (A3 + diccionario de datos)
 - [x] Piloto de egresos probado y cerrado con la puerta de cierre (cerrado 2026-12-13; P5 sigue para contratos e informes)
-- [ ] Alternativas documentales investigadas y comparadas (C1)
+- [x] Alternativas documentales investigadas y comparadas (C1, Evidencias/09; la prueba con Windows Search queda para el hilo 4)
 - [x] Seguridad, portabilidad y restauración documentadas (C4, C6, Evidencias/14; restauración se prueba en hilo 7)
 - [x] Necesidades priorizadas (Evidencias/15, propuesta para D1)
 - [x] Decisiones pendientes y riesgos identificados (Evidencias/15)
@@ -44,11 +44,11 @@ diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerra
 | A2 | Matriz de capacidades y clasificación (conservar, coordinar...) | ✅ | Evidencias/13 (tabla final). Confirmar uso de MINUTARIO, GENERADOR y RUTAS en D1 |
 | A3 | Auditoría de Prototipo 2026 (§4.2) | ✅ estructura, calidad de datos y respuestas de Diego (D-12) | Evidencias/03 y 11 |
 | A4 | Respaldo antes de tocar nada | ✅ | Estado.md, sección Respaldo |
-| A5 | Interfaz JSON de VIGÍA confirmada (§4.1) | 🔶 | En encargo E09 paso 3 |
-| A6 | Inventario de equipos (PC: CPU, RAM, disco, Windows, Office) | 🔶 | En encargo E09 paso 1 |
-| A7 | Registro de versiones instaladas (qué .exe es el vigente) | 🔶 | En E09 paso 2. Versiones de manifiestos verificadas hoy (Evidencias/13) |
+| A5 | Interfaz JSON de VIGÍA confirmada (§4.1) | ✅ | Evidencias/17 §3 (esquema vigia-avisos/1 verificado en código) |
+| A6 | Inventario de equipos (PC: CPU, RAM, disco, Windows, Office) | ✅ | Evidencias/17 §1 |
+| A7 | Registro de versiones instaladas (qué .exe es el vigente) | ✅ | Evidencias/17 §2: anclado OK; acceso de Inicio roto y uno de julio abren versiones viejas |
 | A8 | Diccionario de datos del Prototipo (qué es cada columna, de dónde sale) | 🔶 | Borrador en Evidencias/11 §1; significados [I] por confirmar con Diego |
-| A9 | Dependencias y licencias de lo que ya usamos | 🔶 | En E09 paso 4 |
+| A9 | Dependencias y licencias de lo que ya usamos | ✅ | Evidencias/17 §4: todo libre, sin costo |
 
 ## Etapa 1 · Frente B · Procesos reales
 | # | Punto | Estado | Evidencia / siguiente acción |
@@ -70,15 +70,15 @@ diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerra
 | C3 | §4.5 Correspondencia cruzada (Prototipo, SECOP, Neyla, SIA) | 🔶 | Parte resuelta en piloto (CDP/RP). Falta **mapa de fuentes por dato** (qué fuente prevalece, con Diego) |
 | C4 | §4.6 Contextos y seguridad, normativa de datos | ✅ | Evidencias/14 §1: todo local, nada de terceros a IA ni GitHub |
 | C5 | §4.7 Pantallas y tablet Lenovo | ⏸ | Banco de ideas; no bloquea |
-| C6 | §4.8 Portabilidad, costos, restauración | 🔶 | Plan de restauración en Evidencias/14 §4; respaldo al día en E09 paso 5; prueba real en hilo 7 |
+| C6 | §4.8 Portabilidad, costos, restauración | 🔶 | Plan en Ev/14 §4; respaldo de programas al día (Ev/17 §5). **Expedientes (≈26 GB) sin copia en la nube**: preguntar a Diego. Prueba real en hilo 7 |
 | C7 | §4.9 Buscador SECOP II / Datos Abiertos | ⏸ | Investigación breve en G3; construcción después |
 
 ## Etapa 1 · Frente D · Consolidación
 | # | Punto | Estado | Evidencia / siguiente acción |
 |---|---|---|---|
-| D1 | Diagnóstico breve para Diego + documentación técnica | 🔶 | Borrador v0.1 en Evidencias/16 (huecos ⟦E09⟧). Encargo E10 (año de egresos + libro 2027) en borrador |
+| D1 | Diagnóstico breve para Diego + documentación técnica | 🔶 | v1.0 en Evidencias/16, entregado a Diego 2026-12-13 para revisión. E10 en borrador esperando su aprobación |
 | D2 | Alternativas comparadas (coordinar, integrar, sustituir) | ⬜ | |
-| D3 | Revisión independiente del diagnóstico por ChatGPT | ⬜ | Encargo G4, al final |
+| D3 | Revisión independiente del diagnóstico por ChatGPT | 🔶 | Encargo G4 listo al final de Evidencias/16; Diego lo pega tras leer |
 | D4 | Aprobación de Diego para cerrar etapa 1 | ⬜ | |
 
 ## ⏩ Piloto adelantado (etapa 3): nombres y rutas sin IA

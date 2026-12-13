@@ -49,4 +49,4 @@ Regla nueva, determinista:
 ## Pendientes antes de entregar (✏️)
 1. Aprobación de Diego (decisión 1 del D1).
 2. Ruta de expedientes 2027 y lista oficial de dependencias.
-3. Datos de E09: versión de Office y si la Papelera y Drive (H:) están disponibles.
+3. ~~Datos de E09~~ resuelto: Microsoft 365 de 64 bits, Papelera activa, H: disponible con 27,8 GB libres (Evidencias/17).
