@@ -79,7 +79,7 @@ diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerra
 | D1 | Diagnóstico breve para Diego + documentación técnica | 🔶 | v1.0 en Evidencias/16, entregado a Diego 2026-12-13 para revisión. E10 en borrador esperando su aprobación |
 | D2 | Alternativas comparadas (coordinar, integrar, sustituir) | ⬜ | |
 | D3 | Revisión independiente del diagnóstico por ChatGPT | 🔶 | Encargo G4 listo al final de Evidencias/16; Diego lo pega tras leer |
-| D4 | Aprobación de Diego para cerrar etapa 1 | ⬜ | |
+| D4 | Aprobación de Diego para cerrar etapa 1 | 🔶 | Respondió 6 de 8 preguntas (D-14, D-15). Faltan la 6 (GENERADOR/RUTAS) y View/Update; luego G4 y visto bueno |
 
 ## ⏩ Piloto adelantado (etapa 3): nombres y rutas sin IA
 | # | Punto | Estado | Evidencia |

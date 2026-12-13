@@ -2,6 +2,11 @@
 
 Actualizado: 2026-12-08 · por Claude
 
+## Al día 2026-12-13 (noche, 2) · Diego respondió D1 y aprobó E10
+Decisiones D-14 y D-15. E10 final (año de egresos en libro 2026, libro 2027, aviso de RP repetido, respaldo temporal
+de `Documentos\Contratos 2026` en Drive) entregado a Diego. E11 (limpieza del Centro y PORTERO) va después.
+**Siguiente acción (Diego):** cerrar Excel y pegar E10 en Codex; responder la 6 y View/Update; pegar G4 en ChatGPT.
+
 ## Al día 2026-12-13 (noche) · Diagnóstico D1 entregado a Diego
 E09 hecho por Codex y revisado OK (Evidencias/17): A5, A6, A7 y A9 cerrados; respaldo de programas al día en
 `H:\Mi unidad\Respaldos-Codex\2026-12-13\` (2 ZIP verificados). Hallazgo nuevo: los expedientes (≈26 GB) no están en
