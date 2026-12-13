@@ -76,7 +76,7 @@ diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerra
 ## Etapa 1 · Frente D · Consolidación
 | # | Punto | Estado | Evidencia / siguiente acción |
 |---|---|---|---|
-| D1 | Diagnóstico breve para Diego + documentación técnica | 🔶 | Insumos listos (Evidencias/13-15). Se redacta al recibir el informe de E09 |
+| D1 | Diagnóstico breve para Diego + documentación técnica | 🔶 | Borrador v0.1 en Evidencias/16 (huecos ⟦E09⟧). Encargo E10 (año de egresos + libro 2027) en borrador |
 | D2 | Alternativas comparadas (coordinar, integrar, sustituir) | ⬜ | |
 | D3 | Revisión independiente del diagnóstico por ChatGPT | ⬜ | Encargo G4, al final |
 | D4 | Aprobación de Diego para cerrar etapa 1 | ⬜ | |

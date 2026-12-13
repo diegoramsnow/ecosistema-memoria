@@ -8,6 +8,8 @@ riesgos y decisiones pendientes (15). Criterios de cierre de etapa 1: 6 de 11. H
 remota y el respaldo de Drive (2026-12-08) no incluye NOMBRES 2.3.x.
 **Siguiente acción (Diego):** pegar `Encargos-Codex/E09` en Codex (inventario de solo lectura + respaldo al día).
 **Luego (Claude):** leer el informe de E09 en el PC, redactar el diagnóstico D1 y el encargo G4 para ChatGPT.
+Adelantado mientras Codex trabaja: borrador D1 (Evidencias/16) y borrador E10 (año de egresos + libro 2027).
+Verificado: ProcesarEgresos del Prototipo sigue en uso (último 2026-12-12), así que la corrección del año sigue siendo necesaria.
 
 ## Al día 2026-12-13 · G2 de ChatGPT registrado
 Respuesta de ChatGPT a G2 (normas ESE y minutas Word) llegó completa y quedó en `Evidencias/12`. C2 pasa a 🔶.
