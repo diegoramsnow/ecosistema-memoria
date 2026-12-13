@@ -23,7 +23,7 @@ diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerra
 - [x] Procesos cotidianos validados por Diego (B1, B2)
 - [x] Liquidación documentada (B4)
 - [ ] Prototipo 2026 comprendido funcional y técnicamente (A3 + diccionario de datos)
-- [ ] Piloto de egresos probado y cerrado con la puerta de cierre (P3-P5)
+- [x] Piloto de egresos probado y cerrado con la puerta de cierre (cerrado 2026-12-13; P5 sigue para contratos e informes)
 - [ ] Alternativas documentales investigadas y comparadas (C1)
 - [ ] Seguridad, portabilidad y restauración documentadas (C4, C6)
 - [ ] Necesidades priorizadas
@@ -93,7 +93,7 @@ diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerra
 | P4b | Medir la próxima tanda real con el flujo completo y cerrar el piloto | ✅ | 2026-12-11: segunda tanda real hecha, Diego: «bastante ágil», ≈30 min o menos (antes ≈1 h: ahorro ≈50 %). 4 ajustes → E07 |
 | P4c | Encargo E07: lista de chequeo del plan, ENLACES con nombres finales, aviso de PDF abierto, PARTE 2 (NOMBRES 2.3.1) | ✅ | 2026-12-11 Codex: NOMBRES 2.3.1 publicado, 224+28 pruebas, prueba en ventana (29 capturas), main ca7a732, etiqueta nombres-v2.3.1. Revisado OK |
 | P4d | Encargo E08: papelera segura en PARTIR (nunca borrado permanente) y Excel que no abre (2.3.2) | ✅ | 2026-12-12 Codex: NOMBRES 2.3.2, sin FOF_WANTNUKEWARNING y con PreDeleteItem que cancela todo borrado no reciclable (verificado en el código por Claude); 4a y 4b probados desde el Centro; 262 pruebas; main 67fb7af, etiqueta nombres-v2.3.2. Revisado OK |
-| P4e | Usar 2.3.2 en la próxima tanda real y cerrar el piloto de egresos | ⬜ | Diego; si no hay incidencias, piloto cerrado |
+| P4e | Usar 2.3.2 en la próxima tanda real y cerrar el piloto de egresos | ✅ | 2026-12-13: Diego, «todo perfecto, sin problemas». Piloto de egresos CERRADO (NOMBRES 2.3.2) |
 | P5 | Mismo método para contratos e informes en uso real | ⬜ | Tras P3 |
 
 ## Reparto en hilos (orden aprobado por Diego, D-11, 2026-12-09)
@@ -101,7 +101,7 @@ Cada hilo lee este checklist y Estado.md al empezar y devuelve sus hallazgos aqu
 | Orden | Hilo | Cubre | Estado |
 |---|---|---|---|
 | — | Coordinar el plan maestro del ecosistema (este) | Checklist, frentes A y D | Activo |
-| 1 | Terminar herramienta de egresos | P3-P5 con la puerta de cierre | Abierto |
+| 1 | Terminar herramienta de egresos | P3-P5 con la puerta de cierre | Cerrado 2026-12-13 |
 | 2 | Validar procesos de contratos, informes y liquidación | B1, B2, B4-B7 | ✅ Hecho 2026-12-09 (Evidencias/10) |
 | 3 | Prototipo 2026: diccionario de datos y plantilla 2027 | A3, A8, C3 | ✅ Diagnóstico hecho y respondido (Evidencias/11, D-12). Encargo a Codex para 2027 después de cerrar egresos |
 | 4 | Revisión de documentos y firmas | C1 (investigación puede ir en paralelo con ChatGPT) | Propuesto |

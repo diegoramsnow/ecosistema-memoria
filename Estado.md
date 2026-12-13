@@ -2,6 +2,11 @@
 
 Actualizado: 2026-12-08 · por Claude
 
+## Al día 2026-12-13 · Piloto de egresos CERRADO
+Diego usó NOMBRES 2.3.2 en una tanda real: «todo perfecto, sin problemas». Resultado: tanda de egresos de ≈1 h a
+≈30 min o menos, sin ChatGPT, Generador, Proc_Egresos ni RUTAS para egresos. Instructivo: `Instructivos/`.
+**Siguiente acción:** pasar al siguiente hilo según D-11 (la puerta de cierre ya permite abrir otro desarrollo).
+
 ## Al día 2026-12-12 (hilo egresos)
 NOMBRES 2.3.1 (E07) y 2.3.2 (E08, papelera segura: nunca borrado permanente) publicados y revisados OK.
 MIMI-OS main 67fb7af, etiqueta nombres-v2.3.2. **Siguiente acción:** Diego usa 2.3.2 en su próxima tanda real;
