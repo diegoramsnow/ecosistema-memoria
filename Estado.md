@@ -2,6 +2,13 @@
 
 Actualizado: 2026-12-08 · por Claude
 
+## Al día 2026-12-13 (tarde, hora Bogotá) · E10 hecho y revisado OK
+Libro 2026 corregido (solo modEgresos; hash verificado por Claude), libro 2027 listo en `Codex\prototipo-2027\entrega`,
+expedientes copiados a `H:\Mi unidad\Respaldo-temporal-expedientes` (solo falta desktop.ini, normal). Evidencias/18.
+**Siguiente acción (Diego):** corregir a mano las fechas de Egresos filas 82 y 315; en la próxima tanda de egresos,
+mirar que las fechas salgan bien; pegar G4 en ChatGPT con el diagnóstico D1. **Luego (Claude):** contrastar G4,
+cerrar la etapa 1 y redactar E11.
+
 ## Al día 2026-12-13 (noche, 2) · Diego respondió D1 y aprobó E10
 Decisiones D-14 y D-15. E10 final (año de egresos en libro 2026, libro 2027, aviso de RP repetido, respaldo temporal
 de `Documentos\Contratos 2026` en Drive) entregado a Diego. E11 (limpieza del Centro y PORTERO) va después.
