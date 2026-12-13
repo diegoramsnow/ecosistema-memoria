@@ -117,7 +117,7 @@ Cada hilo lee este checklist y Estado.md al empezar y devuelve sus hallazgos aqu
 - ✅ Respaldo temporal en Drive (E10) sustituido por el disco de 1 TB (E11).
 - ✅ E11: expedientes (9.666 archivos, 25,9 GB) en D:\Respaldo-Diego, verificados con SHA-256, ACTUALIZAR RESPALDO.bat probado; temporal de Drive en la Papelera (Evidencias/19). Falta que Diego vacíe la Papelera de Drive.
 - ✅ E12: SECUENCIADOR fuera, accesos viejos en cuarentena, PORTERO en Codex\PORTERO, libro 2027 en su sitio (Ev/21). Pendiente menor: .bat con Contratos 2027 cuando se conecte D:.
-- 🔶 Siguiente desarrollo: CRUCE SECOP-Neyla → Carga_Contratos. Diseño v0.1 en Evidencias/22, pendiente del OK de Diego.
+- 🔶 CRUCE SECOP-Neyla → Carga_Contratos. Diseño aprobado (Ev/22). Núcleo 0.2.0 hecho y medido: 98,9 % igual a lo cargado a mano, 27 pruebas (Ev/23, Piloto-cruce/). Encargo E13 (tarjeta CRUCE en el Centro) entregado. Al cerrar: manual paso a paso para Diego y avisarle que la etapa terminó.
 - Preguntas abiertas de Estado.md (dos carpetas "Contratos 2026", terminados.xlsm, MINUTARIO).
 
 ## Uso de ChatGPT clásico: ayudante de Claude y revisor independiente (D-09)

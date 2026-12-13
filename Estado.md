@@ -161,3 +161,5 @@ MIMI-OS incluye los 8 módulos.
 - Plantilla del Prototipo para el año siguiente, replicable por entidad (para fin de año).
 - Buscador SECOP II / datos abiertos.
 - Tablet Lenovo como pantalla auxiliar.
+
+- 2026-12-13 23:10 UTC · CRUCE: núcleo 0.2.0 probado con las muestras reales (Ev/23: 430/435 datos iguales; valor del contrato desde Neyla; aviso de dependencia fuera de la lista). E13 entregado (zip en project-files/piloto-cruce/entrada_cruce.zip). Al recibir «E13 listo»: revisar informe en ecosistema-informes\E13, luego manual paso a paso para Diego.
