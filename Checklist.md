@@ -116,8 +116,8 @@ Cada hilo lee este checklist y Estado.md al empezar y devuelve sus hallazgos aqu
 - ✅ Año de egresos corregido en el libro 2026 y libro 2027 listo (E10, 2026-12-13, Evidencias/18). Falta: Diego corrige las filas 82 y 315 y prueba en la próxima tanda real.
 - ✅ Respaldo temporal en Drive (E10) sustituido por el disco de 1 TB (E11).
 - ✅ E11: expedientes (9.666 archivos, 25,9 GB) en D:\Respaldo-Diego, verificados con SHA-256, ACTUALIZAR RESPALDO.bat probado; temporal de Drive en la Papelera (Evidencias/19). Falta que Diego vacíe la Papelera de Drive.
-- 🔶 E12: retirar SECUENCIADOR, quitar accesos viejos, reubicar PORTERO, ubicar libro 2027, .bat con Contratos 2027 (entregado 2026-12-13).
-- ⬜ Siguiente desarrollo: cruce SECOP-Neyla (prioridad 4 de D1).
+- ✅ E12: SECUENCIADOR fuera, accesos viejos en cuarentena, PORTERO en Codex\PORTERO, libro 2027 en su sitio (Ev/21). Pendiente menor: .bat con Contratos 2027 cuando se conecte D:.
+- 🔶 Siguiente desarrollo: CRUCE SECOP-Neyla → Carga_Contratos. Diseño v0.1 en Evidencias/22, pendiente del OK de Diego.
 - Preguntas abiertas de Estado.md (dos carpetas "Contratos 2026", terminados.xlsm, MINUTARIO).
 
 ## Uso de ChatGPT clásico: ayudante de Claude y revisor independiente (D-09)

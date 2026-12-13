@@ -2,6 +2,10 @@
 
 Actualizado: 2026-12-08 · por Claude
 
+## Al día 2026-12-13 (noche) · E12 hecho; diseño del CRUCE
+E12 revisado OK (Evidencias/21). Diseño v0.1 del CRUCE de contratos nuevos (Evidencias/22) presentado a Diego.
+**Siguiente acción (Diego):** OK o cambios al diseño. **Luego (Claude):** núcleo del CRUCE con pruebas; después, encargo a Codex.
+
 ## Al día 2026-12-13 · ETAPA 1 CERRADA (D-18)
 Diego aprobó el diagnóstico y pidió avanzar en etapas simples, filtrando la sobreingeniería de ChatGPT. E12 (limpieza
 del Centro, PORTERO a su carpeta, libro 2027 en su sitio) entregado. **Siguiente acción:** Diego pega E12 en Codex.
