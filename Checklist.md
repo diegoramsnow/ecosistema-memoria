@@ -17,7 +17,7 @@ entregada por Codex · 3) prueba técnica en ventana real con casos normales y e
 Diego en una tanda real · 5) medición de tiempo y errores antes/después · 6) cierre documentado y vuelta al
 diagnóstico. **No se abre un desarrollo nuevo mientras haya un piloto sin cerrar.**
 
-## Criterios de cierre de la etapa 1 (9 de 11; faltan G4 y el visto bueno final de Diego)
+## Criterios de cierre de la etapa 1 (9 de 11; faltan: Prototipo comprendido, solo queda View/Update, e informe aprobado tras G4)
 - [x] Inventario de programas validado por Diego (usos confirmados, D-14 a D-16)
 - [x] Matriz de capacidades y redundancias terminada (A2, Evidencias/13; 2 usos por confirmar con Diego en D1)
 - [x] Procesos cotidianos validados por Diego (B1, B2)
