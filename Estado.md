@@ -2,6 +2,12 @@
 
 Actualizado: 2026-12-08 · por Claude
 
+## Al día 2026-12-13 (14:00 Bogotá) · E11 hecho y revisado OK
+Expedientes respaldados y verificados en `D:\Respaldo-Diego` (disco Diegoneitor). Para actualizar: doble clic en
+`ACTUALIZAR RESPALDO.bat`. El temporal de Drive está en la Papelera. Evidencias/19.
+**Pendientes de Diego:** vaciar la Papelera de Drive; corregir Egresos filas 82 y 315; mirar las fechas en la próxima
+tanda; pegar G4 en ChatGPT. **Luego (Claude):** contrastar G4, cerrar la etapa 1 y redactar E12 (limpieza del Centro).
+
 ## Al día 2026-12-13 (tarde, hora Bogotá) · E10 hecho y revisado OK
 Libro 2026 corregido (solo modEgresos; hash verificado por Claude), libro 2027 listo en `Codex\prototipo-2027\entrega`,
 expedientes copiados a `H:\Mi unidad\Respaldo-temporal-expedientes` (solo falta desktop.ini, normal). Evidencias/18.
