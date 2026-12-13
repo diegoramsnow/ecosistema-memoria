@@ -1,6 +1,7 @@
 # Diagnóstico del ecosistema digital de Diego · D1
 
-Versión 1.0 · 2026-12-13 · Claude (arquitecto) · Estado: **para revisión de Diego**.
+Versión 1.1 · 2026-12-13 · Claude (arquitecto) · Estado: **revisado por Diego (respuestas D-14 a D-17); falta la revisión de ChatGPT (G4)**.
+Cambios de la 1.1: E10 y E11 ya hechos (año de egresos corregido, libro 2027 listo, expedientes respaldados en disco de 1 TB).
 Cierra la etapa 1 del Prompt maestro v0.4 cuando Diego lo apruebe (con revisión previa de ChatGPT, encargo G4 al final).
 Fuentes: Evidencias/02 a 17 del repositorio `ecosistema-memoria`.
 
@@ -13,12 +14,10 @@ Fuentes: Evidencias/02 a 17 del repositorio `ecosistema-memoria`.
   lleva es **armar y cotejar el Excel de contratos nuevos** (SECOP contra la base de Neyla).
 - El piloto de egresos funcionó: **cada tanda pasó de ≈1 hora a ≈30 minutos**, sin IA.
 - **Dos asuntos importantes:**
-  1. **Con fecha (antes del 1 de enero):** hay que corregir cómo el Prototipo pone el año a los egresos y preparar el
-     libro 2027. Si no se hace, desde enero los pagos de contratos 2026 quedarán con fecha equivocada. El encargo ya
-     está redactado (E10).
-  2. **Respaldo de expedientes:** tus programas ya tienen copia al día en Drive (hecha hoy y verificada). Pero las
-     carpetas de **expedientes de contratos (unos 26 GB) no están en ninguna nube**. Si el disco falla, se pierden,
-     salvo que tengas otra copia que yo no conozca.
+  1. **Año de egresos y libro 2027:** RESUELTO el 13-12 (E10). El libro 2026 ya pone bien el año en enero y el libro 2027
+     está listo y vacío.
+  2. **Respaldo:** RESUELTO el 13-12. Los programas tienen copia en Drive y los expedientes (25,9 GB) están en el disco
+     externo de 1 TB, verificados archivo por archivo (E11). Se actualizan con doble clic, una vez por semana.
 
 ## 2. Tus programas
 | Qué hacer | Programas | Por qué |
@@ -34,8 +33,8 @@ versión vigente (NOMBRES 2.3.2). No uses el del **menú Inicio**, que está rot
 `Documentos\Codex\2026-07-22`, que abre una versión de julio. Propongo que Codex los quite.
 
 ## 3. Dónde se puede ganar tiempo (en orden)
-1. **Año de egresos y libro 2027** (urgente, diciembre). Encargo E10.
-2. **Respaldo de expedientes** (según tu respuesta a la pregunta 2).
+1. ~~Año de egresos y libro 2027~~ hecho (E10).
+2. ~~Respaldo de expedientes~~ hecho (E11).
 3. **Armar y cotejar el Excel de contratos nuevos**: comparar SECOP y la base de Neyla automáticamente y mostrarte solo
    las diferencias. Tú decides qué dato vale.
 4. **El método de NOMBRES para contratos e informes**, para cambiar menos de programa.
@@ -52,8 +51,8 @@ Regla para todo lo anterior: **un desarrollo a la vez**, y no se pasa al siguien
 ## 4. Riesgos principales
 | Riesgo | Qué tan grave | Qué hacer |
 |---|---|---|
-| Fechas de egresos equivocadas desde enero | Alto y seguro si no se corrige | E10 en diciembre |
-| Expedientes sin copia fuera del PC | Alto si falla el disco | Ver pregunta 2 |
+| Fechas de egresos equivocadas desde enero | Resuelto | E10 hecho; Diego corrige 2 filas viejas |
+| Expedientes sin copia | Resuelto si se actualiza | Disco de 1 TB; actualizar cada semana y desconectarlo |
 | Abrir una versión vieja de un programa (ya pasó una vez) | Medio | Usar el anclado y quitar los accesos viejos |
 | Hacer muchos desarrollos a la vez | Medio | Uno a la vez |
 | Subir por error datos de terceros a una IA o a internet | Alto, pero poco probable | Las reglas actuales ya lo impiden |
@@ -93,10 +92,11 @@ el ecosistema digital de un abogado que gestiona contratos de una ESE en Colombi
 (Python/Tkinter, Excel con macros, .NET), todo local en Windows 11, sin servidor y sin compras.
 Revisa:
 1) ¿Las prioridades están bien ordenadas según tiempo ahorrado, riesgo y urgencia? ¿Falta alguna?
-2) ¿Los riesgos están bien valorados? En especial el respaldo de ≈26 GB de expedientes sin copia en la nube, con
-   Google Drive de 100 GB y 27,8 GB libres: propone 2 o 3 opciones baratas y seguras para un solo usuario.
-3) La corrección del año de egresos (año = fecha de proceso; si queda más de 7 días en el futuro, año anterior; si el
-   mes es mayor que 12 o el día no existe, no registrar y avisar): ¿ves casos que falle?
+2) ¿Los riesgos están bien valorados? El respaldo de expedientes (≈26 GB) quedó en un disco externo de 1 TB que se
+   actualiza con un .bat (robocopy sin borrar nada); los programas, en Google Drive. ¿Qué le falta a esa rutina
+   (frecuencia, copia fuera de casa, ransomware) sin pagar servidores?
+3) La corrección ya aplicada del año de egresos (año = fecha de proceso; si queda más de 7 días en el futuro, año
+   anterior; si el mes es mayor que 12 o el día no existe, no registrar y avisar): ¿ves casos que falle?
 4) ¿Algo de lo que se propone automatizar debería quedarse manual, o al revés?
 5) ¿Qué preguntarías tú al usuario antes de cerrar la etapa?
 Responde en español, en tablas cortas, diciendo qué verificaste y qué es opinión.
