@@ -1,7 +1,7 @@
 # Encargo E09 para Codex · Inventario del equipo, versiones, licencias y respaldo al día
 
 Autor: Claude · 2026-12-13 · Cubre Checklist A5, A6, A7, A9 y C6 (respaldo). Aprobado por Diego al pegarlo en Codex.
-Tipo: **solo lectura**, salvo dos escrituras permitidas: la carpeta del informe y una copia ZIP de respaldo.
+Tipo: **solo lectura**, salvo dos escrituras permitidas: la carpeta del informe y los dos ZIP de respaldo del paso 5.
 
 ```text
 ENCARGO E09 · INVENTARIO DEL EQUIPO, VERSIONES, LICENCIAS Y RESPALDO AL DÍA
@@ -12,7 +12,7 @@ arquitecto; tú ejecutas en el PC. No se mejora ni se arregla nada en este encar
 REGLAS (si algo las choca, detente y anótalo en el informe)
 1. Solo lectura en todo el PC. Únicas escrituras permitidas:
    a) la carpeta  C:\Users\ASUS\Documents\Codex\ecosistema-informes\E09\  (créala);
-   b) un ZIP nuevo en  H:\Mi unidad\Respaldos-Codex\2026-12-13\  (paso 5).
+   b) los dos ZIP nuevos del paso 5, separados, en  H:\Mi unidad\Respaldos-Codex\2026-12-13\ .
 2. No ejecutes los programas de Diego ni macros. No abras el Prototipo. No instales nada. Sin internet,
    salvo para leer la licencia de una dependencia si no está en el disco.
 3. git solo con `git --no-optional-locks` y comandos de lectura (status, log, tag, remote -v).
