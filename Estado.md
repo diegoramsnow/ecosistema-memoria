@@ -167,3 +167,5 @@ MIMI-OS incluye los 8 módulos.
 - 2026-12-13 23:55 UTC · E13 revisado OK (Ev/24). CRUCE 1.0.0 publicado en el Centro (7 tarjetas). Etapa CRUCE terminada; manual entregado (Instructivos/MANUAL_CRUCE_contratos_nuevos.md). El 478-2026 no se crea con valor 0: correcto, falta el dato real. Siguiente: medir tiempo en la próxima tanda real.
 
 - 2026-12-14 00:50 UTC · Siguiente desarrollo elegido por Diego: LIQUIDACIONES de fin de año, con lector y visor (D-19). Diego confirmó: en SIA pega fecha del acta (aaaa/mm/dd) y valor ejecutado (total − pendiente). Diseño Ev/25, medición Ev/26 (fecha leída 32/44; sellos difíciles). Núcleo Piloto-liquidar (24 pruebas). Encargo E14 entregado (zip en project-files/piloto-liquidar). Al recibir «E14 listo»: revisar ecosistema-informes\E14, luego manual.
+
+- 2026-12-14 04:40 UTC · E14 revisado OK con ajuste (Ev/27). 437-2026: acta contradictoria (ejecutado 6,3 M y saldo 2,1 M) → núcleo 0.1.1 y E14b. Manual LIQUIDAR entregado. Etapa LIQUIDAR terminada tras E14b; medir en tanda real.

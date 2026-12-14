@@ -172,3 +172,11 @@ def test_pendientes_y_exportar(entorno):
     assert para == [("CONTRATO", "FECHA LIQUIDACION", "VALOR EJECUTADO"), ("036-2026", "2026/03/05", "1200000000")]
     control = list(wb["CONTROL"].iter_rows(values_only=True))
     assert [c[1] for c in control[1:]] == [LISTO, CONFIRMAR]
+
+
+def test_saldo_cero_sin_leer_nunca_queda_listo():
+    texto = ACTA_TEXTO.replace("SALDO PENDIENTE POR EJECUTAR: | CERO ($0)", "SALDO PENDIENTE POR EJECUTAR: — a |")
+    p = proponer("437-2026", texto, ValoresSia(12000000, 0, 0, 12000000), hoy=HOY)
+    assert p.saldo == 0 and p.estado == CONFIRMAR
+    confirmar(p, saldo=2100000)
+    assert p.ejecutado == 9900000 and p.estado == LISTO

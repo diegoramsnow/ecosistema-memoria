@@ -16,7 +16,7 @@ from openpyxl.styles import Font, PatternFill
 
 from .lector import Lectura, leer_acta
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 LISTO, CONFIRMAR = "LISTO", "CONFIRMAR"
 
 
@@ -219,7 +219,7 @@ def proponer(contrato: str, texto_ocr: str | Lectura, sia: ValoresSia | None, co
         p.notas.append("Saldo no leído; se usó lo liberado en SIA.")
     elif lec.formato == "MUTUO ACUERDO":
         p.saldo = 0
-        p.notas.append("Saldo no leído; se propone 0 (mutuo acuerdo, sin liberación en SIA).")
+        p.notas.append("Saldo no leído; se propone 0 (mutuo acuerdo, sin liberación en SIA). Míralo en el recorte.")
     else:
         p.notas.append("Terminación anticipada: saldo no leído, escríbelo.")
     if p.saldo and p.valor_total and p.saldo > p.valor_total:
@@ -232,8 +232,9 @@ def proponer(contrato: str, texto_ocr: str | Lectura, sia: ValoresSia | None, co
         p.notas.append("Fecha no leída (posible sello): escríbela.")
     elif lec.fecha_votos < 2:
         p.notas.append("Fecha leída una sola vez: confírmala.")
-    saldo_seguro = lec.saldo is not None and (not liberado or lec.saldo == liberado) or \
-        (lec.saldo is None and liberado == 0 and lec.formato == "MUTUO ACUERDO")
+    # El saldo solo cuenta como seguro si se leyó en el acta (E14: el 437 decía «saldo 2.100.000» con ejecutado igual
+    # al total; un 0 propuesto sin leer debe verse en el visor).
+    saldo_seguro = lec.saldo is not None and (not liberado or lec.saldo == liberado)
     seguro = (lec.fecha and lec.fecha_votos >= 2 and saldo_seguro and p.ejecutado is not None and sia is not None
               and not any("revisa" in n for n in p.notas))
     p.estado = LISTO if seguro else CONFIRMAR
