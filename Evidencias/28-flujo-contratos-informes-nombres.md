@@ -67,3 +67,19 @@ Opinión de Claude pedida por Diego: nombrar al descargar es el mejor método; n
 - Informes ultimos (PORTERO_DOCUMENTOS\...\Contratos 2026) está vacío hoy: la prueba de informes debe hacerse con la
   próxima tanda real, antes de renombrar.
 - 2026-12-14 05:31 UTC · Diego: las carpetas con error de digitación (092-2016, CP TC 016-2016, CP-TC-027-2027) se quedan así; no van en el encargo. El botón de archivar debe encontrarlas igual (buscar por número de contrato, no por el año de la carpeta) o avisar.
+
+## Núcleo P5 y medición (2026-12-14, Claude, solo lectura) [VERIFICADO]
+Código: Piloto-nombres/reglas_documentales/archivar.py (+ ajustes en nucleo.py), 102 pruebas.
+- Diego (05:33-05:34): los errores vienen del contratista («Inf Act» mal escrito, «Informe de actividades» completo,
+  «2.001», ceros dobles) y se uniforman al nombre predeterminado; lo ilegible o incoherente se deja para él (REVISAR).
+  El número de informe sale de la carpeta de cuenta, no del nombre; si el nombre dice otro número, REVISAR.
+- Archivar contratos, simulado con los 329 PDF archivados desde septiembre como si estuvieran en Descargas:
+  316 OK, 312 al mismo destino que eligió Diego; las 4 diferencias son documentos CP de CP-TC-026 que están en
+  02_Contractual por error (la regla los manda a 01). 13 REVISAR: 10 de CP-TC-027 (carpeta «2027», se sugiere),
+  2 nombres repetidos, 1 tipo no reconocido. Avisa documentos faltantes por contrato.
+- Archivar informes, 689 desde septiembre: 687 OK y los 687 al mismo expediente; 2 REVISAR.
+- Comprimir (Ghostscript 10, perfil /ebook 150 ppp): informe escaneado de 6 páginas 3.945 KB → 1.487 KB (110 ppp:
+  992 KB). Firmas y sellos legibles comparando la última página antes y después. Etapa precontractual de 144
+  páginas (15,2 MB, ya en 150 ppp JPX): no baja → la regla propone dividir. Copias de prueba borradas.
+- Lecciones de egresos aplicadas al encargo E15: versión visible en la ventana y probar desde el Centro anclado; aviso
+  de PDF abierto; nunca borrar (Papelera de Windows); deshacer; no sobrescribir; capturas de la prueba real.

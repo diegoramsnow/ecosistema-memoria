@@ -42,7 +42,7 @@ def test_ejemplo_regla_contratos():
     ("CP-TC-033 Invitación.pdf", None, "CP-TC-033 Invitacion.pdf"),
     ("1.pdf", "Estudios previos", "001 Estudios previos.pdf"),
     ("001 Etapa precontractual.pdf", None, "001 Etapa precontractual.pdf"),
-    ("484 designacion supervisor.pdf", None, "484 Designacion de supervisor.pdf"),
+    ("484 designacion supervisor.pdf", None, "484 Designación de supervisor.pdf"),
 ])
 def test_nombrar_contrato(entrada, carpeta, esperado):
     assert nombrar_contrato(entrada, carpeta).nombre == esperado

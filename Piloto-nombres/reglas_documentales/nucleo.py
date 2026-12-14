@@ -45,7 +45,7 @@ TIPOS_CANONICOS = {
     "rp": "RP",
     "estudios_previos": "Estudios previos",
     "etapa_precontractual": "Etapa precontractual",
-    "designacion": "Designacion de supervisor",  # así está en 504 de 524 expedientes
+    "designacion": "Designación de supervisor",  # con tilde: así nombra Diego desde nov. 2026 (Ev/28)
     "evaluacion": "Evaluacion",
     "invitacion": "Invitacion",
     "oferta": "Oferta",
@@ -182,7 +182,9 @@ def nombrar_contrato(nombre_archivo: str, contexto: str | None = None, cfg: Conf
         return Resultado(motivo="sin número de contrato identificable")
     if clave is None:
         return Resultado(estado="REVISAR", motivo="no se reconoce el tipo de documento")
-    nombre = f"{contrato} {cfg.tipos[clave]}.pdf"
+    parte = re.search(r"parte\s*0*(\d)", _limpio(base))
+    sufijo = f"{cfg.separador_parte}Parte{parte.group(1)}" if parte else ""
+    nombre = f"{contrato} {cfg.tipos[clave]}{sufijo}.pdf"
     sub = cfg.sub_contractual if clave in cfg.contractuales else cfg.sub_precontractual
     return Resultado(nombre=nombre, estado="OK", extra=sub)
 

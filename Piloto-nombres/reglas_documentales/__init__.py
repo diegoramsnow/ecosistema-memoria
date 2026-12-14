@@ -50,3 +50,20 @@ from .gidi import (  # noqa: F401,E402
     ultimo_procesado,
     ultimo_procesado_en,
 )
+from .archivar import (  # noqa: F401,E402  (etapa P5, Ev/28)
+    leer_numeros,
+    lista_pegador,
+    texto_para_portapapeles,
+    LISTAS_DESCARGA,
+    PATRON_DIRECTO,
+    PATRON_CP,
+    indice_varios,
+    plan_archivar_contratos,
+    plan_archivar_informes,
+    PERFILES,
+    argumentos_ghostscript,
+    necesita_comprimir,
+    decidir,
+    partes_necesarias,
+    nombre_parte,
+)
