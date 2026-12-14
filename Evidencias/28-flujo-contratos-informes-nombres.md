@@ -29,3 +29,24 @@ Nada se programa antes de su confirmación.
 ## Idea a confirmar (no decidida)
 Igual que en egresos (D-13): que NOMBRES haga nombre + carpeta destino + mover con un botón, y deje fuera
 ChatGPT, Proc_Egresos y RUTAS. Probar con la próxima tanda real de Diego, no con archivos viejos (Ev/27).
+
+## Corrección y confirmación de Diego (2026-12-14 05:06-05:19 UTC) [DICHO POR DIEGO]
+- Informes: NOMBRES escanea las carpetas por número de cuenta; los nombres se pasan a ChatGPT para uniformar y
+  detectar errores de digitación; se pegan en el Excel y NOMBRES renombra. Luego Proc_Egresos y RUTAS.
+- Contratos: se nombra MIENTRAS se descarga. ChatGPT arma listas desde los números de contrato del Excel de trabajo
+  ("001-2026" → "001 Contrato"; luego "001 Designacion de supervisor", RP, etc.); se copian a PEGADOR secuencial.
+  La designación sale del documento del contrato. Etapa precontractual: se divide con patrón (CDP, luego estudios
+  previos). CP: además Oferta, Evaluacion, Adjudicacion.
+- Carpeta de trabajo: una cualquiera dentro de Descargas; al final borra las carpetas vacías.
+- Después: revisar firmas y luego comprimir (iLovePDF o Adobe) por debajo de 4.000 KB; si no baja, dividir en dos
+  partes. La compresión va DESPUÉS de las firmas porque baja la calidad. Pesan informes y documentos del contrato;
+  egresos no.
+- El método fue evolucionando durante el año: en archivos viejos puede haber nombres no sistemáticos.
+
+## Diseño aprobado en principio (D-20)
+1. LISTAS PARA PEGADOR sin ChatGPT (contratos, designación, RP, CDP, estudios previos, CP).
+2. COMPRIMIR local por lotes (Ghostscript, libre), opcional, después de firmas; original conservado; si no baja de
+   4.000 KB, avisar y proponer dividir en partes. No se toca Adobe. Evita subir documentos a iLovePDF.
+3. ARCHIVAR con un botón: revisar nombres, avisar faltantes, mover a 01/02 (contratos) o 03 (informes).
+4. Informes: nombre según carpeta de cuenta, dudosos en ámbar, enlaces de SIA para ENLACES (como egresos).
+Opinión de Claude pedida por Diego: nombrar al descargar es el mejor método; no se cambia.
