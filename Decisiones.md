@@ -40,3 +40,4 @@ Formato: ID · fecha · estado · decisión · razón · fuente. Las sustituidas
 
 ## Descartadas
 (ninguna todavía)
+- D-19 · 2026-12-14 · DECIDIDO · Tras cerrar el CRUCE (E13), el siguiente desarrollo es LIQUIDACIONES de fin de año (antes que NOMBRES para contratos e informes, por ser diciembre), con lector de actas (Tesseract, local) y visor de confirmación. En SIA se pegan fecha del acta (aaaa/mm/dd) y valor ejecutado. · Fuente: Diego, tarjetas 2026-12-14 00:00 y 00:25 UTC; mensaje 00:28 UTC.
