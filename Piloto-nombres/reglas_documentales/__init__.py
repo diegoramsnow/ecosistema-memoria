@@ -2,7 +2,8 @@
 
 Traduce a código las reglas «Nombrar contratos», «Nombrar informes»,
 «Extraer números de egresos» y «Nombrar egresos» que Diego usaba en ChatGPT.
-Todas las funciones son puras (no tocan disco) salvo `indice_desde_disco`.
+Las funciones de lectura consultan fuentes locales. NOMBRES guarda su anotación
+de Egresos y publica un aviso con el siguiente comprobante.
 Regla de oro: una fila de entrada produce exactamente una fila de salida;
 lo que no se reconoce con certeza queda vacío y marcado, nunca inventado.
 """
@@ -25,30 +26,31 @@ from .nucleo import (  # noqa: F401
     tipo_documento,
 )
 from .gidi import (  # noqa: F401,E402
+    ARCHIVO_REGISTRO,
     FilaGidi,
     IndiceCdpRp,
+    Tramo,
+    comprobante_de_pdf,
     egresos_desde_gidi,
+    escribir_aviso_visible,
     filtrar_nuevos,
+    guardar_registro,
     leer_gidi,
     leer_prototipo,
+    leer_registro,
     leer_relacionador,
     leer_sia,
     informe_sia_mas_reciente,
-    leer_registro,
-    guardar_registro,
-    siguiente_comprobante,
-    escribir_aviso_visible,
-    punto_de_partida,
-    verificar_frontera,
-    Tramo,
-    plan_descarga,
-    tramo_de_archivo,
-    nombres_por_pagina,
-    comprobante_de_pdf,
     nombre_lote,
+    nombres_por_pagina,
+    plan_descarga,
+    punto_de_partida,
     resolver_contrato,
+    siguiente_comprobante,
+    tramo_de_archivo,
     ultimo_procesado,
     ultimo_procesado_en,
+    verificar_frontera,
 )
 from .archivar import (  # noqa: F401,E402  (etapa P5, Ev/28)
     leer_numeros,

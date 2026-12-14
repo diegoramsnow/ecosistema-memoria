@@ -6,8 +6,8 @@ from reglas_documentales.archivar import (
 from reglas_documentales import nombrar_informe
 
 R26 = r"C:\Users\ASUS\Documents\Contratos 2026"
-CARPETAS = ["001-2026 - GIROSALUD IPS SAS", "430-2026 - FULANA", "CP-TC-012-2026 - MEDTECH",
-            "CP TC 017-2026 - REINALDO", "092-2016 - SANDRA"]
+CARPETAS = ["001-2026 - PRUEBA UNO", "430-2026 - PRUEBA DOS", "CP-TC-012-2026 - PRUEBA TRES",
+            "CP TC 017-2026 - PRUEBA CUATRO", "092-2016 - PRUEBA CINCO"]
 IDX = indice_varios([(R26, 2026, CARPETAS)])
 
 
@@ -35,18 +35,18 @@ def test_archivar_contratos():
     plan = plan_archivar_contratos(archivos, IDX, 2026)
     est = [(m.nombre, m.estado) for m in plan.movimientos]
     assert est[0] == ("001 Contrato.pdf", "OK")
-    assert plan.movimientos[0].destino == R26 + r"\001-2026 - GIROSALUD IPS SAS\02_Contractual"
+    assert plan.movimientos[0].destino == R26 + r"\001-2026 - PRUEBA UNO\02_Contractual"
     assert est[1] == ("001 Designación de supervisor.pdf", "OK")
     assert plan.movimientos[2].destino.endswith(r"\01_Precontractual")
     assert est[3][1] == "OMITIR" and est[7][1] == "OMITIR"
-    assert plan.movimientos[4].destino == R26 + r"\CP TC 017-2026 - REINALDO\01_Precontractual"
+    assert plan.movimientos[4].destino == R26 + r"\CP TC 017-2026 - PRUEBA CUATRO\01_Precontractual"
     assert est[5][1] == "REVISAR" and "092-2016" in plan.movimientos[5].motivo
     assert est[6][1] == "REVISAR" and est[8][1] == "REVISAR"
     assert any(a.startswith("001-2026: falta") and "Estudios previos" in a and "RP" in a for a in plan.avisos)
 
 
 def test_archivar_no_sobrescribe():
-    destino = R26 + r"\001-2026 - GIROSALUD IPS SAS\02_Contractual"
+    destino = R26 + r"\001-2026 - PRUEBA UNO\02_Contractual"
     plan = plan_archivar_contratos([r"C:\t\001 Contrato.pdf", r"C:\t\x\001 contrato.pdf"], IDX, 2026)
     assert [m.estado for m in plan.movimientos] == ["REVISAR", "REVISAR"]
     plan = plan_archivar_contratos([r"C:\t\001 Contrato.pdf"], IDX, 2026,
@@ -72,7 +72,7 @@ def test_archivar_informes():
                                   IDX, 2026)
     m = plan.movimientos
     assert (m[0].nombre, m[0].estado) == ("430-InformeAct-05.pdf", "OK")
-    assert m[0].destino == R26 + r"\430-2026 - FULANA\03_Ejecucion_y_Cuentas"
+    assert m[0].destino == R26 + r"\430-2026 - PRUEBA DOS\03_Ejecucion_y_Cuentas"
     assert m[1].estado == "REVISAR" and "informe 04" in m[1].motivo
     assert m[2].estado == "OK" and m[2].destino.startswith(R26 + r"\CP-TC-012-2026")
     assert m[3].estado == "REVISAR" and "999-2026" in m[3].motivo

@@ -166,6 +166,10 @@ def plan_archivar_contratos(archivos: Sequence[str], indice: dict[str, str], ani
             continue
         base = normalizar_contrato(nombre)
         contrato = f"{base}-{anio}"
+        explicito = normalizar_contrato(nombre, anio, con_vigencia=True)
+        if explicito != contrato:
+            m.motivo = f"el contrato {explicito} no corresponde al año seleccionado ({anio})"
+            continue
         m.contrato, m.nombre = contrato, r.nombre
         carpeta = indice.get(contrato)
         if not carpeta:
@@ -192,7 +196,7 @@ def plan_archivar_contratos(archivos: Sequence[str], indice: dict[str, str], ani
     return PlanArchivar(movs, avisos)
 
 
-_NUM_EN_NOMBRE = re.compile(r"informe\s*act\w*[\s\-_]*0*(\d{1,2})(?!\d)|inf\w*[\s\-_]+0*(\d{1,2})(?!\d)", re.I)
+_NUM_EN_NOMBRE = re.compile(r"inf(?:orme)?\s*(?:de\s+)?act\w*[\s\-_]*0*(\d{1,2})(?!\d)|inf\w*[\s\-_]+0*(\d{1,2})(?!\d)", re.I)
 
 
 def plan_archivar_informes(archivos: Sequence[tuple[str, str]], indice: dict[str, str], anio: int,
@@ -222,6 +226,10 @@ def plan_archivar_informes(archivos: Sequence[tuple[str, str]], indice: dict[str
             continue
         base = normalizar_contrato(nombre)
         contrato = f"{base}-{anio}"
+        explicito = normalizar_contrato(nombre, anio, con_vigencia=True)
+        if explicito != contrato:
+            m.motivo = f"el contrato {explicito} no corresponde al año seleccionado ({anio})"
+            continue
         m.contrato, m.nombre = contrato, r.nombre
         carpeta = indice.get(contrato)
         if not carpeta:

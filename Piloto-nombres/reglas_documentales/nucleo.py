@@ -9,6 +9,8 @@ from datetime import date, datetime
 from pathlib import Path, PureWindowsPath
 from typing import Iterable, Sequence
 
+from .nombres_egreso import separar_parte_egreso
+
 # ---------------------------------------------------------------------------
 # Configuración (lo que Diego puede cambiar sin tocar código)
 # ---------------------------------------------------------------------------
@@ -25,10 +27,8 @@ class Config:
     sub_precontractual: str = "01_Precontractual"
     sub_contractual: str = "02_Contractual"
     sub_ejecucion: str = "03_Ejecucion_y_Cuentas"
-    # Nombres canónicos de tipos documentales. PENDIENTE de Diego: la regla de
-    # ChatGPT dice «Designación» con tilde; 504 de 524 archivos reales no la llevan.
+    # Formas aprobadas para los nuevos documentos.
     tipos: dict[str, str] = field(default_factory=lambda: dict(TIPOS_CANONICOS))
-    # Formato de partes en informes. Regla: «-Parte1». Archivos reales: «_Parte1».
     separador_parte: str = "_"  # Diego: «_Parte1» (Ev/28, 2026-12-14)
     # Informes sin año: «430-InformeAct-05.pdf» (confirmado por Diego 2026-12-14, Ev/28).
     vigencia_en_informes: bool = False
@@ -154,7 +154,7 @@ def _anio_siguiente(resto: str) -> int | None:
 def tipo_documento(texto: str) -> str | None:
     """Clave canónica del tipo documental presente en el texto, o None."""
     t = _limpio(_quitar_extension(texto))
-    t = _CP.sub(" ", t)
+    t = _CP.sub(" ", t).replace("_", " ")
     for patron, clave in SINONIMOS:
         if re.search(patron, t):
             return clave
@@ -182,7 +182,7 @@ def nombrar_contrato(nombre_archivo: str, contexto: str | None = None, cfg: Conf
         return Resultado(motivo="sin número de contrato identificable")
     if clave is None:
         return Resultado(estado="REVISAR", motivo="no se reconoce el tipo de documento")
-    parte = re.search(r"parte\s*0*(\d)", _limpio(base))
+    parte = re.search(r"parte\s*0*(\d+)", _limpio(base))
     sufijo = f"{cfg.separador_parte}Parte{parte.group(1)}" if parte else ""
     nombre = f"{contrato} {cfg.tipos[clave]}{sufijo}.pdf"
     sub = cfg.sub_contractual if clave in cfg.contractuales else cfg.sub_precontractual
@@ -261,7 +261,7 @@ def nombrar_informe(nombre_archivo: str, grupo: str | None, cfg: Config | None =
     if g is None:
         return Resultado(estado="REVISAR", motivo="no se sabe el número de informe")
     tipo, num = g
-    parte = re.search(r"parte\s*0*(\d)", propio)
+    parte = re.search(r"parte\s*0*(\d+)", propio)
     sufijo = f"{cfg.separador_parte}Parte{parte.group(1)}" if parte else ""
     return Resultado(nombre=f"{contrato}-{tipo}-{num}{sufijo}.pdf", estado="OK")
 
@@ -352,6 +352,8 @@ def contrato_desde_concepto(concepto: str, vigencia: int = 2026) -> str | None:
 # Regla 4 · Nombrar egresos (nombre + rutas)
 # ---------------------------------------------------------------------------
 
+_CUENTA_NOMBRE = re.compile(r"(FINAL|NA|\d{1,2})(?:\s+(ABONO(?:\s+\d)?))?")
+
 
 def _mm_dd(fecha: object) -> str | None:
     if isinstance(fecha, (datetime, date)):
@@ -380,7 +382,7 @@ def nombrar_egreso(
     cfg: Config | None = None,
     indice: dict[str, str] | None = None,
 ) -> Resultado:
-    """Nombre `[CONTRATO] [E##|EFINAL|NA] [MM-DD] [ABONO n].pdf`, ruta intermedia
+    """Nombre `[CONTRATO] [E##|EFINAL|NA] [MM-DD] [ABONO n] [PARTE n].pdf`, ruta intermedia
     (Organizar\\<cuenta>) en `destino` y ruta definitiva del expediente en `extra`."""
     cfg = cfg or Config()
     c = normalizar_contrato(contrato or "", cfg.vigencia, con_vigencia=True)
@@ -390,13 +392,14 @@ def nombrar_egreso(
     if not mmdd:
         return Resultado(estado="REVISAR", motivo="fecha no reconocida")
     cu = str(cuenta or "").strip().upper().replace("N/A", "NA")
-    abono = ""
-    m = re.match(r"^(FINAL|NA|\d{1,2})(?:\s+(ABONO(?:\s+\d)?))?$", cu)
+    cuenta_base, parte = separar_parte_egreso(cu)
+    m = _CUENTA_NOMBRE.fullmatch(cuenta_base)
     if not m:
         return Resultado(estado="REVISAR", motivo=f"cuenta no reconocida: {cuenta!r}")
     base, abono = m.group(1), m.group(2) or ""
     codigo = "EFINAL" if base == "FINAL" else "NA" if base == "NA" else f"E{int(base):02d}"
-    nombre = f"{c} {codigo} {mmdd}{' ' + abono if abono else ''}.pdf"
+    sufijos = (f" {abono}" if abono else "") + (f" PARTE {parte}" if parte else "")
+    nombre = f"{c} {codigo} {mmdd}{sufijos}.pdf"
     sub = "FINAL" if base == "FINAL" else ("" if base == "NA" else str(int(base)))
     intermedia = str(PureWindowsPath(cfg.ruta_organizar) / sub) if sub else ""
     estado, motivo = ("OK", "")
@@ -420,14 +423,15 @@ def procesar_egresos(
     indice: dict[str, str] | None = None,
 ) -> tuple[list[Resultado], list[str]]:
     """Filas (contrato, concepto_o_cuenta, fecha). Si el segundo campo es un
-    concepto largo se extrae la cuenta; si ya es «7 ABONO 1» se usa tal cual.
+    concepto largo se extrae la cuenta; si ya es «7 ABONO 1 PARTE 2» se usa tal cual.
     Devuelve (resultados, cuentas_únicas_ordenadas)."""
     cfg = cfg or Config()
     res: list[Resultado] = []
     cuentas: set[str] = set()
     for contrato, texto, fecha in filas:
         t = str(texto or "").strip()
-        cuenta = t if re.fullmatch(r"(?i)(final|na|n/a|\d{1,2})(\s+abono(\s+\d)?)?", t) else extraer_cuenta(t)
+        cuenta_base, _ = separar_parte_egreso(t.upper().replace("N/A", "NA"))
+        cuenta = t if _CUENTA_NOMBRE.fullmatch(cuenta_base) else extraer_cuenta(t)
         if not str(contrato or "").strip() and t and len(t) > 15:
             contrato = contrato_desde_concepto(t, cfg.vigencia)
         r = nombrar_egreso(contrato, cuenta, fecha, cfg, indice)
@@ -456,7 +460,9 @@ def indice_expedientes(nombres_carpeta: Iterable[str], raiz: str, vigencia: int 
         if not base:
             continue
         anio = int(m.group(2))
-        clave = f"{base}-{vigencia}" if (anio == vigencia or base == "CP-TC-001") else f"{base}-{anio}"
+        if base == "CP-TC-001" and anio == 2025 and vigencia == 2026:
+            anio = vigencia
+        clave = f"{base}-{anio}"
         vistos.setdefault(clave, []).append(str(PureWindowsPath(raiz) / nombre))
     return {k: v[0] for k, v in vistos.items() if len(v) == 1}
 

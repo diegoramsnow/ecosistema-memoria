@@ -175,7 +175,7 @@ def test_plan_descarga_por_persona_de_20_en_20():
     plan = plan_descarga(filas)
     assert [(t.responsable, t.cantidad) for t in plan] == [("ANGIE", 17), ("CLAUDIAM", 20), ("CLAUDIAM", 13)]
     assert plan[0].desde == "26-02433" and plan[0].hasta == "26-02481"
-    assert plan[1].nombre_archivo == "02 CLAUDIAM 26-02434 a 26-02462.pdf"
+    assert plan[1].nombre_archivo == "2.pdf"  # D-13: descargas numeradas 1, 2, 3 (E06)
 
 
 def test_descarga_y_paginas():
