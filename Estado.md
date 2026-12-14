@@ -171,3 +171,5 @@ MIMI-OS incluye los 8 módulos.
 - 2026-12-14 04:40 UTC · E14 revisado OK con ajuste (Ev/27). 437-2026: acta contradictoria (ejecutado 6,3 M y saldo 2,1 M) → núcleo 0.1.1 y E14b. Manual LIQUIDAR entregado. Etapa LIQUIDAR terminada tras E14b; medir en tanda real.
 
 - 2026-12-14 04:55 UTC · E14b HECHO y revisado OK: LIQUIDAR 1.0.1 (437-2026 queda CONFIRMAR con saldo en ámbar; estado de prueba limpio; Excel de prueba renombrado PRUEBA_E14_NO_USAR.xlsx; 64+29 pruebas; MIMI-OS main 84b68bd). ETAPA LIQUIDAR CERRADA. Pendientes de medición real: CRUCE y LIQUIDAR. Siguiente según D1: método NOMBRES para contratos nuevos e informes.
+
+- 2026-12-14 05:10 UTC · Etapa P5 (NOMBRES para contratos nuevos e informes) abierta en su propio hilo. Flujo actual escrito en Ev/28 y enviado a Diego para confirmar. **Siguiente acción (Diego):** confirmar o corregir el flujo y responder 3 preguntas. Nada se programa antes.
