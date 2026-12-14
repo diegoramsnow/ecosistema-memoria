@@ -19,3 +19,13 @@ resalta (E14b). El Excel de prueba no debe usarse en SIA.
 ## Cierre
 Etapa LIQUIDAR terminada tras E14b. Manual: `Instructivos/MANUAL_LIQUIDAR_actas.md`. Falta medir el tiempo en la
 tanda real de diciembre.
+
+## Autoanálisis de Claude (2026-12-14, pedido por Diego)
+Bien: una etapa a la vez; medir con datos reales evitó errores (valor de Neyla en CRUCE, acta 437 en LIQUIDAR);
+manual al cerrar cada etapa.
+Fallas: (1) creé por error una carpeta vacía en el PC de Diego (Codex\_tmp_claude_no_usar), contra la regla de solo
+leer; (2) medí el lector con actas viejas (fecha 73 %) y las pendientes reales, con sello, dieron 29 %: debí
+muestrear las pendientes; (3) en E14 puse un paso opcional (descargar informe) como si fuera obligatorio;
+(4) no exigí a Codex verificar en imagen los saldos que aceptó en la prueba; (5) mensajes a veces largos.
+Correcciones: muestrear siempre lo que Diego va a procesar; marcar «opcional» lo que lo sea; en pruebas de Codex,
+nada se da por bueno sin mirarlo en el documento; no escribir nada en el PC; mensajes más cortos.
