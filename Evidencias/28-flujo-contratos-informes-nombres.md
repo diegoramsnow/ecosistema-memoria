@@ -50,3 +50,19 @@ ChatGPT, Proc_Egresos y RUTAS. Probar con la próxima tanda real de Diego, no co
 3. ARCHIVAR con un botón: revisar nombres, avisar faltantes, mover a 01/02 (contratos) o 03 (informes).
 4. Informes: nombre según carpeta de cuenta, dudosos en ámbar, enlaces de SIA para ENLACES (como egresos).
 Opinión de Claude pedida por Diego: nombrar al descargar es el mejor método; no se cambia.
+
+## Medición con lo archivado (2026-12-14, solo lectura, Contratos 2026: 7.590 PDF) [VERIFICADO]
+- Informes desde septiembre (689): la regla actual de NOMBRES 2.3.2 deja idénticos solo 61 (9 %), porque pone el año
+  («430-2026-InformeAct-05») y «-Parte1». Diego usa «430-InformeAct-05.pdf», «_Parte1», «CP-TC-012-InformeAct-03».
+  Con la regla ajustada (sin año, «_Parte»): 618/689 (90 %); el resto son variantes viejas de Diego (con «-2026»,
+  « Parte1», «parte 2»). Esto explica por qué sigue usando ChatGPT para informes.
+- Contratos desde octubre (303): 279 idénticos (92 %), subcarpeta 01/02 correcta 302/303. Diferencia sistemática:
+  los últimos 20 contratos usan «Designación» con tilde (la regla la quita). Otras: «Oferta 1/2», «Estudos previos»,
+  «Acta de inicio}» (digitación).
+- CP recientes: CDP, Estudios previos, RP, Invitacion, Oferta, Evaluacion, Seleccion (= adjudicación), Contrato,
+  Acta de inicio, Designación. Carpetas CP con dos formas: «CP-TC-012-2026» y «CP TC 017-2026».
+- Carpetas con posible error de digitación (solo informar, no tocar): «092-2016», «CP TC 016-2016», «CP-TC-027-2027»,
+  «052 - 2026», «094-2025», «146-2025» (estas dos pueden ser contratos 2025 reales).
+- Peso: desde octubre, 8 PDF en 03 pasan de 4 MB; ninguno en 01/02 (ya comprimidos).
+- Informes ultimos (PORTERO_DOCUMENTOS\...\Contratos 2026) está vacío hoy: la prueba de informes debe hacerse con la
+  próxima tanda real, antes de renombrar.
