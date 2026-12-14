@@ -169,3 +169,5 @@ MIMI-OS incluye los 8 módulos.
 - 2026-12-14 00:50 UTC · Siguiente desarrollo elegido por Diego: LIQUIDACIONES de fin de año, con lector y visor (D-19). Diego confirmó: en SIA pega fecha del acta (aaaa/mm/dd) y valor ejecutado (total − pendiente). Diseño Ev/25, medición Ev/26 (fecha leída 32/44; sellos difíciles). Núcleo Piloto-liquidar (24 pruebas). Encargo E14 entregado (zip en project-files/piloto-liquidar). Al recibir «E14 listo»: revisar ecosistema-informes\E14, luego manual.
 
 - 2026-12-14 04:40 UTC · E14 revisado OK con ajuste (Ev/27). 437-2026: acta contradictoria (ejecutado 6,3 M y saldo 2,1 M) → núcleo 0.1.1 y E14b. Manual LIQUIDAR entregado. Etapa LIQUIDAR terminada tras E14b; medir en tanda real.
+
+- 2026-12-14 04:55 UTC · E14b HECHO y revisado OK: LIQUIDAR 1.0.1 (437-2026 queda CONFIRMAR con saldo en ámbar; estado de prueba limpio; Excel de prueba renombrado PRUEBA_E14_NO_USAR.xlsx; 64+29 pruebas; MIMI-OS main 84b68bd). ETAPA LIQUIDAR CERRADA. Pendientes de medición real: CRUCE y LIQUIDAR. Siguiente según D1: método NOMBRES para contratos nuevos e informes.
