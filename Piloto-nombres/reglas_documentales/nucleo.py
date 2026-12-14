@@ -29,7 +29,9 @@ class Config:
     # ChatGPT dice «Designación» con tilde; 504 de 524 archivos reales no la llevan.
     tipos: dict[str, str] = field(default_factory=lambda: dict(TIPOS_CANONICOS))
     # Formato de partes en informes. Regla: «-Parte1». Archivos reales: «_Parte1».
-    separador_parte: str = "-"
+    separador_parte: str = "_"  # Diego: «_Parte1» (Ev/28, 2026-12-14)
+    # Informes sin año: «430-InformeAct-05.pdf» (confirmado por Diego 2026-12-14, Ev/28).
+    vigencia_en_informes: bool = False
     # Agregar vigencia al nombre de documentos contractuales («484-2026 Contrato.pdf»).
     vigencia_en_contratos: bool = False
     # Documentos que van a 02_Contractual; el resto a 01_Precontractual.
@@ -244,7 +246,7 @@ def nombrar_informe(nombre_archivo: str, grupo: str | None, cfg: Config | None =
     base = _quitar_extension(nombre_archivo)
     if not base:
         return Resultado(motivo="fila vacía")
-    contrato = normalizar_contrato(base, cfg.vigencia, con_vigencia=True)
+    contrato = normalizar_contrato(base, cfg.vigencia, con_vigencia=cfg.vigencia_en_informes)
     if contrato is None:
         return Resultado(motivo="sin número de contrato identificable")
     # El nombre del archivo puede traer su propio tipo (acta de liquidación, final).

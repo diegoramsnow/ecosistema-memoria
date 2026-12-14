@@ -173,3 +173,4 @@ MIMI-OS incluye los 8 módulos.
 - 2026-12-14 04:55 UTC · E14b HECHO y revisado OK: LIQUIDAR 1.0.1 (437-2026 queda CONFIRMAR con saldo en ámbar; estado de prueba limpio; Excel de prueba renombrado PRUEBA_E14_NO_USAR.xlsx; 64+29 pruebas; MIMI-OS main 84b68bd). ETAPA LIQUIDAR CERRADA. Pendientes de medición real: CRUCE y LIQUIDAR. Siguiente según D1: método NOMBRES para contratos nuevos e informes.
 
 - 2026-12-14 05:10 UTC · Etapa P5 (NOMBRES para contratos nuevos e informes) abierta en su propio hilo. Flujo actual escrito en Ev/28 y enviado a Diego para confirmar. **Siguiente acción (Diego):** confirmar o corregir el flujo y responder 3 preguntas. Nada se programa antes.
+- 2026-12-14 05:35 UTC · Diego confirmó informes sin año (D-21). Núcleo ajustado y probado (94 pruebas). Pendiente: tilde en «Designación» (por defecto con tilde) y prueba con la próxima tanda real de informes (Diego avisa «listos los informes» antes de renombrar).

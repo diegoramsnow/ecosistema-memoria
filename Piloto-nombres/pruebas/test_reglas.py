@@ -73,20 +73,22 @@ def test_ejemplo_regla_informes():
              ("FINAL", None), ("420.pdf", "FINAL"), ("436.pdf", "FINAL"),
              ("ACTAS", None), ("420.pdf", "ACTA"), ("436.pdf", "ACTA")]
     assert [r.nombre for r in procesar_informes(filas)] == [
-        "473-2026-InformeAct-01.pdf", "474-2026-InformeAct-01.pdf",
-        "481-2026-InformeAct-01-Parte1.pdf", "481-2026-InformeAct-01-Parte2.pdf",
-        "CP-TC-027-2026-InformeAct-01.pdf", "",
-        "464-2026-InformeAct-02.pdf", "465-2026-InformeAct-02.pdf", "",
-        "420-2026-InformeAct-Final.pdf", "436-2026-InformeAct-Final.pdf", "",
-        "420-2026-ActaLiq-Final.pdf", "436-2026-ActaLiq-Final.pdf"]
+        "473-InformeAct-01.pdf", "474-InformeAct-01.pdf",
+        "481-InformeAct-01_Parte1.pdf", "481-InformeAct-01_Parte2.pdf",
+        "CP-TC-027-InformeAct-01.pdf", "",
+        "464-InformeAct-02.pdf", "465-InformeAct-02.pdf", "",
+        "420-InformeAct-Final.pdf", "436-InformeAct-Final.pdf", "",
+        "420-ActaLiq-Final.pdf", "436-ActaLiq-Final.pdf"]
 
 @pytest.mark.parametrize("entrada,grupo,esperado", [
-    ("009 informe.pdf", "1", "009-2026-InformeAct-01.pdf"),
-    ("2.001 INFORME DE ACTIVIDADES.pdf", "3", "001-2026-InformeAct-03.pdf"),
-    ("CP-TC-015-2026 informe.pdf", "3", "CP-TC-015-2026-InformeAct-03.pdf"),
-    ("009 acta de liquidacion.pdf", "FINAL", "009-2026-ActaLiq-Final.pdf"),
-    ("009 informe FINAL.pdf", None, "009-2026-InformeAct-Final.pdf"),
-    ("009-2026-InformeAct-01.pdf", "1", "009-2026-InformeAct-01.pdf"),  # idempotente
+    ("009 informe.pdf", "1", "009-InformeAct-01.pdf"),
+    ("2.001 INFORME DE ACTIVIDADES.pdf", "3", "001-InformeAct-03.pdf"),
+    ("CP-TC-015-2026 informe.pdf", "3", "CP-TC-015-InformeAct-03.pdf"),
+    ("009 acta de liquidacion.pdf", "FINAL", "009-ActaLiq-Final.pdf"),
+    ("009 informe FINAL.pdf", None, "009-InformeAct-Final.pdf"),
+    ("009-InformeAct-01.pdf", "1", "009-InformeAct-01.pdf"),  # idempotente, forma de Diego
+    ("003-InformeAct-08 Parte1.pdf", "8", "003-InformeAct-08_Parte1.pdf"),
+    ("009-2026-InformeAct-01.pdf", "1", "009-InformeAct-01.pdf"),  # corrige el año sobrante
 ])
 def test_nombrar_informe(entrada, grupo, esperado):
     assert nombrar_informe(entrada, grupo).nombre == esperado
