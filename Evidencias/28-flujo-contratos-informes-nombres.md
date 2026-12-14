@@ -66,3 +66,4 @@ Opinión de Claude pedida por Diego: nombrar al descargar es el mejor método; n
 - Peso: desde octubre, 8 PDF en 03 pasan de 4 MB; ninguno en 01/02 (ya comprimidos).
 - Informes ultimos (PORTERO_DOCUMENTOS\...\Contratos 2026) está vacío hoy: la prueba de informes debe hacerse con la
   próxima tanda real, antes de renombrar.
+- 2026-12-14 05:31 UTC · Diego: las carpetas con error de digitación (092-2016, CP TC 016-2016, CP-TC-027-2027) se quedan así; no van en el encargo. El botón de archivar debe encontrarlas igual (buscar por número de contrato, no por el año de la carpeta) o avisar.
