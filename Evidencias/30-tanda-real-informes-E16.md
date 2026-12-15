@@ -13,3 +13,9 @@
   112 pruebas. Encargo E16 (NOMBRES 2.4.1) con prueba sobre copia de esta misma tanda.
 - Lección: el muestreo de E15 usó lo ya archivado (sin la estructura final\<cuenta>). Ver la carpeta de trabajo real
   antes de programar, no solo el destino.
+
+## E16 revisado OK (2026-12-15 20:30 UTC)
+NOMBRES 2.4.1 desde el Centro anclado; sobre copia de la tanda real: 19 propuestas correctas (392-InformeAct-Final y
+392-ActaLiq-Final incluidas), 12 renombres (7 ya estaban bien), vista previa de archivar 19 listos / 0 revisar eligiendo
+«Informes ultimos» o «informes», mismos destinos; originales intactos (SHA-256; Informes ultimos real con sus 19 PDF).
+404 pruebas, MIMI-OS main 788a13c, etiqueta nombres-v2.4.1. Diego retoma la tanda.
