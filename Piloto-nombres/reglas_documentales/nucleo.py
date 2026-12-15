@@ -227,6 +227,31 @@ def procesar_contratos(filas: Sequence[tuple[str, str | None]], cfg: Config | No
 # ---------------------------------------------------------------------------
 
 
+def grupo_informe_desde_ruta(ruta: str, raiz: str | None = None) -> str:
+    """Grupo de un informe según sus carpetas (Ev/30, tanda real 2026-12-15).
+
+    Diego guarda los finales en «final\\<cuenta>\\» para controlar cuántos informes van
+    hasta el final. Si alguna carpeta entre `raiz` y el archivo es FINAL (o ACTAS), manda
+    esa; si no, la carpeta inmediata (número de cuenta). Sin `raiz`, mira hasta 3 niveles.
+    """
+    partes = list(PureWindowsPath(str(ruta)).parent.parts)
+    if raiz:
+        base = list(PureWindowsPath(str(raiz)).parts)
+        if [p.lower() for p in partes[:len(base)]] == [p.lower() for p in base]:
+            partes = partes[len(base):]
+        else:
+            partes = partes[-3:]
+    else:
+        partes = partes[-3:]
+    for carpeta in reversed(partes):
+        t = _limpio(carpeta)
+        if re.search(r"acta|liq", t):
+            return "ACTAS"
+        if re.search(r"\bfinal(es)?\b", t):
+            return "FINAL"
+    return partes[-1] if partes else ""
+
+
 def _grupo_informe(grupo: str | None) -> tuple[str, str] | None:
     """('InformeAct', '01') | ('InformeAct', 'Final') | ('ActaLiq', 'Final')."""
     g = _limpio(grupo or "")

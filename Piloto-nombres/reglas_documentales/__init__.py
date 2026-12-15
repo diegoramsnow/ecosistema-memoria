@@ -19,6 +19,7 @@ from .nucleo import (  # noqa: F401
     nombrar_contrato,
     nombrar_egreso,
     nombrar_informe,
+    grupo_informe_desde_ruta,
     normalizar_contrato,
     procesar_contratos,
     procesar_egresos,

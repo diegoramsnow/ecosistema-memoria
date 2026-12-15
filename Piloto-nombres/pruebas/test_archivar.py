@@ -94,3 +94,21 @@ def test_contrato_dividido_conserva_parte():
     assert nombrar_contrato("001 contrato parte 1.pdf").nombre == "001 Contrato_Parte1.pdf"
     plan = plan_archivar_contratos([r"C:\t\001 Contrato_Parte1.pdf", r"C:\t\001 Contrato_Parte2.pdf"], IDX, 2026)
     assert [m.estado for m in plan.movimientos] == ["OK", "OK"]
+
+
+def test_finales_dentro_de_final_cuenta():
+    # Tanda real 2026-12-15: Diego guarda los finales en informes\final\7\ (control de cuántos van hasta el final).
+    from reglas_documentales import grupo_informe_desde_ruta
+    raiz = r"C:\IU\informes"
+    assert grupo_informe_desde_ruta(raiz + r"\final\7\392-InformeAct-final.pdf", raiz) == "FINAL"
+    assert grupo_informe_desde_ruta(raiz + r"\FINAL\392-InformeAct-final.pdf", raiz) == "FINAL"
+    assert grupo_informe_desde_ruta(raiz + r"\7\389-InformeAct-07.pdf", raiz) == "7"
+    assert grupo_informe_desde_ruta(raiz + r"\10\163-InformeAct-010.pdf") == "10"
+    assert grupo_informe_desde_ruta(r"C:\final\otra\IU\7\x.pdf", r"C:\final\otra\IU") == "7"  # la raíz no cuenta
+    g = grupo_informe_desde_ruta(raiz + r"\final\7\392-InformeAct-final.pdf", raiz)
+    assert nombrar_informe("392-InformeAct-final.pdf", g).nombre == "392-InformeAct-Final.pdf"
+    assert nombrar_informe("392-Liquidacion-final.pdf", g).nombre == "392-ActaLiq-Final.pdf"
+    assert nombrar_informe("392-InformeAct-Final.pdf", g).nombre == "392-InformeAct-Final.pdf"  # al archivar no cambia
+    plan = plan_archivar_informes([(raiz + r"\final\7\392-InformeAct-Final.pdf", g)],
+                                  indice_varios([(R26, 2026, ["392-2026 - PRUEBA"])]), 2026)
+    assert (plan.movimientos[0].nombre, plan.movimientos[0].estado) == ("392-InformeAct-Final.pdf", "OK")
