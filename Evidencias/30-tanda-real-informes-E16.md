@@ -22,3 +22,10 @@ NOMBRES 2.4.1 desde el Centro anclado; sobre copia de la tanda real: 19 propuest
 - Para una próxima versión (no urgente): COMPRIMIR no recorre subcarpetas (compresion_pdf.py usa iterdir); con la
   estructura de informes por cuenta, Diego debe elegir cada carpeta. Manual de informes lo advierte.
 - 2026-12-15 22:56 UTC · Tanda real de informes hecha con NOMBRES 2.4.1: Diego tardó «la mitad de lo normal». Tiene observaciones (pendiente que las envíe).
+
+## Observaciones de Diego tras la tanda real (2026-12-15 22:56) y E17
+Confirmado por Diego («sí», 22:58): (2) COMPRIMIR con subcarpetas; (3) PARA SIA ordenada por carpeta de cuenta 1, 2… 11,
+FINAL y dentro por contrato, cuenta numérica, resumen de enlaces por carpeta; (4) un solo enlace SIA por contrato en cada
+carpeta (acta + informe final, o Parte1 + Parte2). Verificado en el código: excel_archivo.filas_sia ordena por contrato y
+cuenta texto; crear_enlaces_sia hace un vínculo por documento. Encargo E17 (NOMBRES 2.4.2). (1) Revisión de firmas con
+detección de trazo: etapa siguiente aparte (hilo 4 del plan), no va en este ajuste.
