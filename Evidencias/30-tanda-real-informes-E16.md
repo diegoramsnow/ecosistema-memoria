@@ -19,3 +19,5 @@ NOMBRES 2.4.1 desde el Centro anclado; sobre copia de la tanda real: 19 propuest
 392-ActaLiq-Final incluidas), 12 renombres (7 ya estaban bien), vista previa de archivar 19 listos / 0 revisar eligiendo
 «Informes ultimos» o «informes», mismos destinos; originales intactos (SHA-256; Informes ultimos real con sus 19 PDF).
 404 pruebas, MIMI-OS main 788a13c, etiqueta nombres-v2.4.1. Diego retoma la tanda.
+- Para una próxima versión (no urgente): COMPRIMIR no recorre subcarpetas (compresion_pdf.py usa iterdir); con la
+  estructura de informes por cuenta, Diego debe elegir cada carpeta. Manual de informes lo advierte.
