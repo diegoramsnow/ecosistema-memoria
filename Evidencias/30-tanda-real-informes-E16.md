@@ -21,3 +21,4 @@ NOMBRES 2.4.1 desde el Centro anclado; sobre copia de la tanda real: 19 propuest
 404 pruebas, MIMI-OS main 788a13c, etiqueta nombres-v2.4.1. Diego retoma la tanda.
 - Para una próxima versión (no urgente): COMPRIMIR no recorre subcarpetas (compresion_pdf.py usa iterdir); con la
   estructura de informes por cuenta, Diego debe elegir cada carpeta. Manual de informes lo advierte.
+- 2026-12-15 22:56 UTC · Tanda real de informes hecha con NOMBRES 2.4.1: Diego tardó «la mitad de lo normal». Tiene observaciones (pendiente que las envíe).
