@@ -175,3 +175,4 @@ MIMI-OS incluye los 8 módulos.
 - 2026-12-14 05:10 UTC · Etapa P5 (NOMBRES para contratos nuevos e informes) abierta en su propio hilo. Flujo actual escrito en Ev/28 y enviado a Diego para confirmar. **Siguiente acción (Diego):** confirmar o corregir el flujo y responder 3 preguntas. Nada se programa antes.
 
 - 2026-12-17 07:45 UTC · Etapa ajuste LIQUIDAR (FINAL vs Prototipo) abierta. Diagnóstico de solo lectura en Ev/29 y 6 preguntas a Diego. **Siguiente acción (Diego):** responder. Nada se programa antes.
+- 2026-12-17 19:35 UTC · Diego confirmó el paso (Ev/29). Núcleo LIQUIDAR 0.2.0 (31 pruebas) y encargo E18 (LIQUIDAR 1.1.0) entregados. **Siguiente acción (Diego):** pegar E18 en Codex y escribir «E18 listo». **Luego (Claude):** revisar el informe E18 y actualizar el manual de LIQUIDAR.
