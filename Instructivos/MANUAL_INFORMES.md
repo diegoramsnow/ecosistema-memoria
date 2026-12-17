@@ -1,12 +1,12 @@
-# Manual de informes de actividades, de principio a fin (NOMBRES 2.4.1)
+# Manual de informes de actividades, de principio a fin (NOMBRES 2.4.2)
 
-Para Diego. Versión del 15 de diciembre de 2026. Para los días 1, 5, 10, 15, 20, 25 y 30.
+Para Diego. Versión del 17 de diciembre de 2026. Para los días 1, 5, 10, 15, 20, 25 y 30.
 
 **Qué cambió:** ya no usas ChatGPT para nombrar, ni Proc_Egresos para los enlaces de SIA, ni RUTAS para mover. Todo lo
 demás sigue como lo haces. NOMBRES nunca borra: lo que quita va a la Papelera de Windows, y el archivo se puede deshacer.
 
 **Versión correcta:** abre el **Centro Documental Pixel** desde la barra de tareas y pulsa **ABRIR** en la tarjeta **03
-NOMBRES**. Arriba debe decir **NOMBRES 2.4.1**.
+NOMBRES**. Arriba debe decir **NOMBRES 2.4.2**.
 
 **Antes de empezar:** anota la hora.
 
@@ -50,11 +50,11 @@ NOMBRES**. Arriba debe decir **NOMBRES 2.4.1**.
 
 7. Revisa las firmas como siempre.
 8. **Comprimir (opcional, solo después de revisar las firmas):** pestaña **COMPRIMIR** → **COMPRIMIR CARPETA** → elige
-   la carpeta de la cuenta donde está el PDF pesado (por ejemplo `Informes ultimos\informes\7`). **Ojo:** en esta
-   versión COMPRIMIR mira solo los PDF de la carpeta elegida, no los de sus subcarpetas; si hay pesados en varias
-   cuentas, repítelo en cada una. NOMBRES solo toma los PDF de más de unos 3.800 KB. En la tabla:
+   `Informes ultimos\informes`. La casilla **Incluir subcarpetas** ya viene marcada, así que revisa de una vez todas
+   las cuentas (2, 7, final\7…). NOMBRES solo toma los PDF de más de unos 3.800 KB; la columna **Carpeta** dice de qué
+   cuenta es cada uno. En la tabla:
    - **USAR:** quedó por debajo del límite de SIA.
-   - **DIVIDIR:** no baja, así que se parte en `…_Parte1.pdf` y `…_Parte2.pdf`.
+   - **DIVIDIR:** no baja, así que se parte en `…_Parte1.pdf` y `…_Parte2.pdf`, en la misma carpeta del original.
    - **Hacer a mano en Adobe:** ni dividiendo baja, y NOMBRES no lo toca.
 
    Pulsa **APLICAR**. El original va a la Papelera. Abre uno y mira que las firmas se lean.
@@ -62,11 +62,18 @@ NOMBRES**. Arriba debe decir **NOMBRES 2.4.1**.
 ## Parte 4. Cargar en SIA Observa (antes: Proc_Egresos)
 
 9. Pestaña **ARCHIVAR** → año **2026** → **ARCHIVAR INFORMES** → elige `Informes ultimos\informes`.
-10. Sale la **VISTA PREVIA** («N listos · N para revisar»). Pulsa **VER EXCEL** si quieres: la hoja **PARA SIA** está
-    ordenada por contrato y cuenta, con el enlace de SIA de cada contrato.
-11. Pulsa **ABRIR SIA EN ENLACES** y carga como siempre: dos veces cada informe (supervisor e interventor), arrastrando
-    desde `Informes ultimos\informes`. En los finales, además la terminación. Las actas de terminación anticipada,
-    primero y aparte.
+10. Sale la **VISTA PREVIA** («N listos · N para revisar») con una línea **Enlaces SIA** que dice cuántos vínculos hay
+    por carpeta (por ejemplo «Carpeta 2: 2 · Carpeta 7: 3 · FINAL: 1 · Total: 9»). Pulsa **VER EXCEL** si quieres:
+    - La hoja **PARA SIA** va en el mismo orden de tus carpetas: primero la cuenta (1, 2, 7, 10, 11 y al final FINAL) y
+      dentro de cada una por contrato. El filtro **CUENTA** ya sale en ese orden.
+    - Hay una fila por documento, para saber qué subir, y la columna **N.º ENLACE** dice a qué vínculo pertenece. Un
+      contrato con informe final y acta, o con Parte1 y Parte2, comparte un solo vínculo.
+    - La hoja **RESUMEN SIA** da por carpeta cuántos enlaces y cuántos documentos hay.
+11. Pulsa **ABRIR SIA EN ENLACES**. Eso solo carga la lista en ENLACES; no abre nada. En ENLACES abres por tandas, como
+    siempre, y ya sabes cuántos abrir por carpeta con el resumen del paso 10. Cada vínculo es un contrato: carga ahí
+    todos sus documentos de esa carpeta, dos veces cada informe (supervisor e interventor), arrastrando desde
+    `Informes ultimos\informes`. En los finales, informe final, acta y terminación en el mismo vínculo. Las actas de
+    terminación anticipada, primero y aparte.
     **No cierres NOMBRES mientras cargas**, para no tener que repetir la vista previa. Si lo cerraste, repite el paso 9.
 
 ## Parte 5. Archivar (antes: RUTAS)
