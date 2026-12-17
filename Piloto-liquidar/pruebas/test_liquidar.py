@@ -5,6 +5,8 @@ import openpyxl
 import pytest
 
 from liquidar import (
+    COL_FECHA_LIQ, COL_JURIDICO, COL_PLATAFORMA, LIQUIDADO, TERMINADO, Cambio, cambios_ya_liquidado, diferencias,
+    exportar_revision, leer_revision, pendientes_secop, revisar_carpetas, validar_cambios,
     CONFIRMAR, LISTO, Contrato, ValoresSia, buscar_actas, confirmar, exportar, fechas_en, formato_sia_fecha,
     formato_sia_valor, leer_acta, leer_informe_sia, leer_prototipo, normalizar_contrato, pendientes, proponer,
 )
@@ -90,23 +92,24 @@ def test_propuesta_sello_ilegible_pide_fecha_y_propone_cero():
     assert p.estado == LISTO and p.ejecutado == 12000000
 
 
-def test_anticipada_con_adicion_y_liberacion():
+def test_anticipada_con_adicion():
     sia = ValoresSia(inicial=20000000, adiciones=2500000, liberaciones=5000000, vigente=17500000)
     p = proponer("281-2026", ACTA_ANTICIPADA, sia, hoy=HOY)
     assert p.valor_total == 22500000 and p.saldo == 5000000 and p.ejecutado == 17500000
     assert p.estado == CONFIRMAR                      # fecha leída una sola vez
 
 
-def test_saldo_no_leido_usa_liberacion_de_sia():
+def test_saldo_no_leido_no_usa_liberacion_de_sia():
+    """E18: lo liberado de SIA no se usa (mezcla liberaciones de presupuesto)."""
     texto = ACTA_ANTICIPADA.replace("$5.000.000", "ilegible").replace("($5.000.000)", "")
     p = proponer("281-2026", texto, ValoresSia(10000000, 0, 4000000, 6000000), hoy=HOY)
-    assert p.saldo == 4000000 and p.ejecutado == 6000000
-    assert any("liberado en SIA" in n for n in p.notas)
+    assert p.saldo is None and p.ejecutado is None and p.estado == CONFIRMAR
+    assert not any("liberado" in n.lower() for n in p.notas)
 
 
-def test_saldo_distinto_de_liberacion_se_marca():
+def test_liberacion_de_sia_distinta_no_avisa():
     p = proponer("281-2026", ACTA_ANTICIPADA, ValoresSia(10000000, 0, 4000000, 6000000), hoy=HOY)
-    assert p.estado == CONFIRMAR and any("liberado" in n for n in p.notas)
+    assert p.saldo == 5000000 and not any("liberado" in n.lower() for n in p.notas)
 
 
 def test_sin_sia_usa_prototipo():
@@ -161,7 +164,7 @@ def test_pendientes_y_exportar(entorno):
     assert set(actas) == {"036-2026", "038-2026", "039-2026"}
     assert actas["038-2026"].name == "038-ActaLiq-final.pdf"            # se prefiere la «final»
     proto = leer_prototipo(entorno / "proto.xlsx")
-    assert pendientes(proto, actas) == ["036-2026", "038-2026"]           # 039 ya liquidado, 037 sin acta
+    assert pendientes(proto, actas) == ["036-2026", "038-2026"]           # 039 ya cerrado, 037 sin acta
     sia = leer_informe_sia(entorno / "sia.xlsx")
     assert sia["038-2026"].total == 8000000
     props = [proponer("036-2026", ACTA_TEXTO, sia["036-2026"], proto["036-2026"], hoy=HOY),
@@ -180,3 +183,102 @@ def test_saldo_cero_sin_leer_nunca_queda_listo():
     assert p.saldo == 0 and p.estado == CONFIRMAR
     confirmar(p, saldo=2100000)
     assert p.ejecutado == 9900000 and p.estado == LISTO
+
+
+# ------------------------------------------------------------------ E18: FINAL vs Prototipo
+@pytest.fixture
+def prototipo18(tmp_path):
+    raiz = tmp_path / "Contratos 2026"
+    carpetas = {
+        "100-2026 - A": ["100-2026 EFINAL 10-01.pdf", "100-ActaLiq-Final.pdf", "100-InformeAct-Final.pdf"],  # pendiente SIA
+        "101-2026 - B": ["101-2026 EFINAL 10-01.pdf", "101-ActaLiq-Final.pdf", "101-InformeAct-Final.pdf"],  # ya liq. SIA
+        "102-2026 - C": ["102-2026 EFINAL 10-01.pdf", "102-ActaLiq-Final.pdf", "102-InformeAct-Final.pdf"],  # cerrado
+        "103-2026 - D": ["103-2026 EFINAL 12-11.pdf", "103-ActaLiq-Final.pdf", "103-InformeAct-Final.pdf"],  # RENDIDO
+        "104-2026 - E": ["104-2026 E01 02-03.pdf"],                                                          # TERMINADO sin acta
+        "105-2026 - F": ["105-2026 E01 02-03.pdf"],                                                          # en ejecución
+    }
+    for nombre, archivos in carpetas.items():
+        d = raiz / nombre / "03_Ejecucion_y_Cuentas"
+        d.mkdir(parents=True)
+        for a in archivos:
+            (d / a).write_bytes(b"%PDF-1.4")
+    wb = openpyxl.Workbook(); ws = wb.active; ws.title = "Contratos"
+    ws.append([1, 2, 3])
+    ws.append(["UID", "ID CONTRATO", "CONTRATISTA", "FECHA TERMINACION ACTUAL", "VALOR ACTUAL", "ESTADO JURIDICO",
+               "ESTADO PLATAFORMA", "OBSERVACION BREVE", "FECHA APROBACION LIQUIDACION"])
+    ws.append(["U", "100-2026", "A", date(2026, 10, 1), 1, "EN EJECUCIÓN", "TERMINADO", None, None])
+    ws.append(["U", "101-2026", "B", date(2026, 10, 1), 1, "TERMINADO", "TERMINADO", None, date(2026, 10, 5)])
+    ws.append(["U", "102-2026", "C", date(2026, 10, 1), 1, "TERMINADO", "LIQUIDADO", None, None])
+    ws.append(["U", "103-2026", "D", date(2026, 12, 2), 1, "TERMINADO", "RENDIDO", None, None])
+    ws.append(["U", "104-2026", "E", date(2026, 3, 8), 1, "TERMINADO", "TERMINADO", None, None])
+    ws.append(["U", "105-2026", "F", date(2026, 12, 31), 1, "EN EJECUCIÓN", "RENDIDO", None, None])
+    wb.save(tmp_path / "proto.xlsx")
+    return leer_prototipo(tmp_path / "proto.xlsx"), revisar_carpetas(raiz), tmp_path
+
+
+def test_prototipo_lee_columnas_nuevas(prototipo18):
+    proto, _, _ = prototipo18
+    assert proto["100-2026"].estado_juridico == "EN EJECUCION" and proto["100-2026"].fila == 3
+    assert proto["101-2026"].fecha_liquidacion == date(2026, 10, 5) and proto["105-2026"].fila == 8
+
+
+def test_listas_sia_y_secop(prototipo18):
+    proto, exp, _ = prototipo18
+    actas = {r: e.acta for r, e in exp.items() if e.acta}
+    assert pendientes(proto, actas) == ["100-2026"]          # 101 ya tiene fecha, 102 cerrado, 103 RENDIDO
+    assert pendientes_secop(proto) == ["101-2026"]
+    assert exp["100-2026"].egreso_final and exp["100-2026"].informe_final and not exp["104-2026"].acta
+
+
+def test_diferencias(prototipo18):
+    proto, exp, _ = prototipo18
+    d = {(x.contrato, x.columna): x for x in diferencias(proto, exp)}
+    assert d[("100-2026", COL_JURIDICO)].propuesto == TERMINADO
+    assert d[("103-2026", COL_PLATAFORMA)].propuesto == TERMINADO
+    assert d[("104-2026", "")].propuesto == ""                 # solo aviso: sin acta
+    assert not any(k[0] in ("102-2026", "105-2026") for k in d)  # cerrado y en ejecución sin nada
+
+
+def test_validar_cambios(prototipo18):
+    proto, _, _ = prototipo18
+    buenos, avisos = validar_cambios(proto, [
+        Cambio("100-2026", COL_FECHA_LIQ, date(2026, 10, 3)),
+        Cambio("100-2026", COL_FECHA_LIQ, date(2026, 10, 3)),     # repetido
+        Cambio("101-2026", COL_FECHA_LIQ, date(2026, 10, 9)),     # ya tiene otra fecha
+        Cambio("103-2026", COL_FECHA_LIQ, date(2026, 12, 9)),     # RENDIDO
+        Cambio("104-2026", COL_FECHA_LIQ, None),                  # sin fecha
+        Cambio("100-2026", COL_JURIDICO, TERMINADO),
+        Cambio("102-2026", COL_PLATAFORMA, LIQUIDADO),             # nunca
+        Cambio("999-2026", COL_JURIDICO, TERMINADO),
+    ])
+    assert [(b.contrato, b.columna) for b in buenos] == [("100-2026", COL_FECHA_LIQ), ("100-2026", COL_JURIDICO)]
+    assert len(avisos) == 5
+
+
+def test_ya_liquide_solo_listas():
+    a = proponer("100-2026", ACTA_TEXTO, ValoresSia(12000000, 0, 0, 12000000), hoy=HOY)
+    b = proponer("101-2026", ACTA_SELLO_ILEGIBLE, ValoresSia(12000000, 0, 0, 12000000), hoy=HOY)
+    assert [(c.contrato, c.valor) for c in cambios_ya_liquidado([a, b])] == [("100-2026", date(2026, 3, 5))]
+
+
+def test_excel_revision_ida_y_vuelta(prototipo18):
+    proto, exp, tmp = prototipo18
+    prop = {"100-2026": proponer("100-2026", ACTA_TEXTO, ValoresSia(12000000, 0, 0, 12000000), hoy=HOY)}
+    ruta = exportar_revision(proto, exp, prop, tmp / "REVISION.xlsx")
+    wb = openpyxl.load_workbook(ruta)
+    sia = list(wb["PENDIENTES SIA"].iter_rows(values_only=True))
+    assert [f[0] for f in sia[1:]] == ["100-2026", "104-2026"] and sia[1][4].date() == date(2026, 3, 5)
+    assert [f[0] for f in wb["PENDIENTES SECOP"].iter_rows(min_row=2, values_only=True)] == ["101-2026"]
+    wb["PENDIENTES SIA"]["F2"] = "Sí"
+    wb["PENDIENTES SIA"]["F3"] = "si"                               # 104 sin fecha: se avisará
+    for fila in wb["DIFERENCIAS"].iter_rows(min_row=2):
+        if fila[0].value == "100-2026" and fila[1].value == COL_JURIDICO:
+            fila[5].value = "SI"
+        if fila[0].value == "104-2026":
+            fila[5].value = "SI"                                     # aviso: no se puede aprobar
+    wb.save(ruta)
+    cambios = leer_revision(ruta)
+    assert [(c.contrato, c.columna) for c in cambios] == [("100-2026", COL_FECHA_LIQ), ("104-2026", COL_FECHA_LIQ),
+                                                          ("100-2026", COL_JURIDICO)]
+    buenos, avisos = validar_cambios(proto, cambios)
+    assert len(buenos) == 2 and len(avisos) == 1 and "falta la fecha" in avisos[0]

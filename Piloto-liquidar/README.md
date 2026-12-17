@@ -1,4 +1,4 @@
-# LIQUIDAR · núcleo 0.1.0
+# LIQUIDAR · núcleo 0.2.0 (E18: FINAL vs Prototipo)
 
 Propone, para cada contrato con acta de liquidación en su carpeta y aún no LIQUIDADO en el Prototipo, la **fecha del
 acta** (aaaa/mm/dd) y el **valor ejecutado** (total − saldo por ejecutar) para cargarlos en SIA Observa.
@@ -9,14 +9,24 @@ Diseño: `Evidencias/25`. Medición: `Evidencias/26`. Sin IA, sin internet; no m
   terminación anticipada), fecha (vota entre las 3-4 frases donde va; acepta texto y sellos legibles), saldo y total.
 - `nucleo.py`: `buscar_actas(raiz)`, `leer_prototipo(copia)`, `leer_informe_sia(informe extendido)`, `pendientes`,
   `proponer` (LISTO o CONFIRMAR con notas), `confirmar` (lo que Diego acepta o escribe en el visor), `exportar`
-  (hojas PARA SIA y CONTROL).
+  (hojas PARA SIA y CONTROL). Nuevo en 0.2.0: `revisar_carpetas`, `pendientes_secop`, `diferencias`,
+  `exportar_revision` / `leer_revision` (Excel de revisión con SÍ), `cambios_ya_liquidado` y `validar_cambios`.
+  El núcleo no escribe en el Prototipo: entrega la lista de cambios validada; la ventana la escribe (E18).
 
-## Reglas
+## Reglas (0.2.0, confirmadas por Diego el 2026-12-17, Evidencias/29)
+- Prototipo, hoja Contratos: ESTADO JURIDICO pasa a TERMINADO cuando hay informe final y acta; ESTADO PLATAFORMA
+  pasa a TERMINADO al cargar el egreso final en SIA y a LIQUIDADO al cerrar en SECOP (eso lo pone Diego a mano).
+- FECHA APROBACION LIQUIDACION = fecha del acta, se escribe al liquidar en SIA (botón YA LIQUIDÉ EN SIA).
+- Pendientes de liquidar en SIA = PLATAFORMA TERMINADO, sin fecha de liquidación y con acta en la carpeta.
+- Pendientes de cerrar en SECOP = PLATAFORMA TERMINADO con fecha de liquidación.
+- Diferencias: informe final + acta y JURIDICO ≠ TERMINADO; egreso final y PLATAFORMA aún RENDIDO; avisos sin acta
+  o sin egreso final. Diego aprueba con SÍ en el Excel de revisión; `validar_cambios` nunca pone LIQUIDADO ni pisa
+  una fecha distinta.
 - Valor total = VALOR INICIAL + ADICIONES del informe SIA (si no está, VALOR ACTUAL del Prototipo).
-- Saldo = el que lee el acta; si no lo lee: lo LIBERADO en SIA; si no hay liberación y es mutuo acuerdo: 0.
-  Si el acta y la liberación de SIA no coinciden, se marca.
+- Saldo = SOLO el que lee el acta (si no lo lee y es mutuo acuerdo: 0 para confirmar). Lo LIBERADO del informe de
+  SIA ya no se usa: mezcla liberaciones de presupuesto (RP menor que CDP) y antes de liquidar vale 0.
 - Fecha descartada si es futura o muy anterior a la terminación. LISTO solo con fecha leída 2+ veces y saldo seguro.
 - SIA: fecha `aaaa/mm/dd`; valor ×100 (2.000.000 → `200000000`).
 
 ## Pruebas
-`python -m pytest pruebas` (24, solo datos inventados).
+`python -m pytest pruebas` (31, solo datos inventados).
