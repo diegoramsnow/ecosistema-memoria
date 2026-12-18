@@ -46,3 +46,19 @@ Estado: **borrador para que Diego lo confirme**. Nada se programa antes.
   supervisor, contratista y gerente en la última hoja.
 - Expediente directa: 01 CDP, Estudios previos, RP · 02 Acta de inicio, Contrato, Designación · 03 egresos, informes,
   Final y ActaLiq. CP: además Invitación, Oferta, Evaluación, Comité evaluador, Adjudicación y selección.
+
+## Respuestas de Diego sobre la fecha (2026-12-18 13:16 UTC) [DICHO POR DIEGO]
+- Compara el HASTA del informe final con la fecha de SIA Observa (nueva fecha de terminación si la hay; si no, la de
+  terminación). El Prototipo "se supone que es la correcta"; contrasta con SIA por si se digitó mal.
+- Si es terminación anticipada, corrige la fecha en el formulario de la hoja Contratos para que se reduzcan los
+  informes (Informes_Periodos). Puede que ya la haya corregido o no: eso quiere identificar.
+- Prefiere que el programa marque según los procesos y él autorice al final.
+
+## Medición (solo lectura, copias de Prototipo 2026.xlsm e Informe_Contratos_Extendido.xlsx, 2026-12-18)
+- Informe SIA extendido: una sola FECHATERMINACION (no trae "nueva fecha"). 524 contratos en ambos.
+- 83 con fecha distinta Prototipo vs SIA: 44 Prototipo antes (8 con novedad TERMINACION ANTICIPADA), 35 Prototipo
+  después (probables prórrogas), 12 con el mismo día y otro mes (posible digitación, p. ej. 248-252: 11-07 vs 11-04).
+- 19 de ellos siguen EN EJECUCIÓN (p. ej. 426-430: Prototipo 15-12, SIA 30-11).
+- Novedades tiene solo 9 terminaciones anticipadas: corregir la fecha en el formulario no siempre deja novedad.
+- Lectura de Claude [HIPÓTESIS]: el Excel de SIA conserva la fecha original; comparar contra él da muchos avisos que
+  no son error. Falta saber dónde ve Diego la "nueva fecha" de SIA.
