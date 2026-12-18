@@ -30,3 +30,12 @@ Diego pidió estados claros en orden estricto. Versión simple aprobada («listo
 Contratos con TERMINADO EN SIAO → LIQUIDADO EN SIAO → CERRADO EN SECOP; la puede cambiar a mano; el programa la marca
 con su autorización y mantiene ESTADO PLATAFORMA. PARA SIA con fecha, valor ×100 y carpeta del acta. Núcleo 0.3.0
 (38 pruebas), encargo E19, zip entrada_liquidar_1.2.0.zip.
+
+## Revisión E19 + E19b (2026-12-18 19:10 UTC) · ACEPTADO
+Fuente: Codex\ecosistema-informes\E19\INFORME_E19.md (≈50 capturas). LIQUIDAR 1.2.0 publicado, MIMI-OS main d827b3a, 260 pruebas.
+- Real: 49 SIA · 0 listas · 49 confirmar · 2 SECOP (392, 468) · 33 diferencias (22 ESTADO JURIDICO + 11 avisos sin EFINAL) · 388 PONER AL DIA (337 CERRADO, 49 TERMINADO, 2 LIQUIDADO).
+- Pruebas a–f en copia nueva del Prototipo actual (14 hojas, 32 componentes VBA): AL creada con lista de 3 opciones al reabrir; Consulta, SIA_BASICO y ANTICIPADAS intactas (valores, fórmulas, enlaces, estilos); salto bloqueado; cambio manual leído; formulario de edición abre.
+- Comprobado por Claude: SHA-256 del Prototipo real = 94e6ffca…2861 (igual al inicio), tbContratos A2:AK530 sin ETAPA; cambios_prototipo.csv real con solo las 2 filas reales (392, 468); git limpio salvo finales de línea.
+- Observación sin efecto: falta Centro Documental Pixel.lnk dentro de la carpeta de entrega (ya faltaba); el anclado de la barra funciona.
+Manuales actualizados a 1.2.0: Instructivos/MANUAL_LIQUIDAR_actas.md y MANUAL_EGRESOS_FINALES_liquidar.md.
+**Siguiente (Diego):** primera puesta al día (PONER AL DIA, 388 SÍ) y luego tanda real con tiempo medido.
