@@ -17,7 +17,7 @@ from openpyxl.styles import Font, PatternFill
 
 from .lector import Lectura, leer_acta
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 LISTO, CONFIRMAR = "LISTO", "CONFIRMAR"
 
 
@@ -63,6 +63,10 @@ def _a_entero(v) -> int | None:
 # ------------------------------------------------------------------ entradas
 COL_JURIDICO, COL_PLATAFORMA, COL_FECHA_LIQ = "ESTADO JURIDICO", "ESTADO PLATAFORMA", "FECHA APROBACION LIQUIDACION"
 TERMINADO, LIQUIDADO = "TERMINADO", "LIQUIDADO"
+# E19 (Diego, 2026-12-18): columna nueva al final de la hoja Contratos, en este orden estricto.
+COL_ETAPA = "ETAPA DE CIERRE"
+E_TERMINADO, E_LIQUIDADO, E_CERRADO = "TERMINADO EN SIAO", "LIQUIDADO EN SIAO", "CERRADO EN SECOP"
+ETAPAS = (E_TERMINADO, E_LIQUIDADO, E_CERRADO)
 
 
 @dataclass
@@ -75,6 +79,39 @@ class Contrato:
     fecha_liquidacion: date | None = None     # FECHA APROBACION LIQUIDACION: con fecha = ya liquidado en SIA
     fila: int | None = None                   # fila de Excel en la hoja Contratos (1 = primera)
     contratista: str = ""
+    etapa: str = ""                           # ETAPA DE CIERRE tal como está ("" si vacía o sin columna)
+
+    @property
+    def etapa_derivada(self) -> str:
+        """Etapa según las columnas de antes (para poner al día la columna nueva)."""
+        if self.estado_plataforma == LIQUIDADO:
+            return E_CERRADO
+        if self.estado_plataforma == TERMINADO:
+            return E_LIQUIDADO if self.fecha_liquidacion else E_TERMINADO
+        return ""
+
+    @property
+    def etapa_efectiva(self) -> str:
+        """Lo que Diego puso en ETAPA DE CIERRE manda; si está vacía, la derivada."""
+        return self.etapa or self.etapa_derivada
+
+
+def rango(etapa: str) -> int:
+    return ETAPAS.index(etapa) + 1 if etapa in ETAPAS else 0
+
+
+def normalizar_etapa(v) -> str:
+    """«Liquidado en SIAO», «3 LIQUIDADO EN SIA» -> «LIQUIDADO EN SIAO». Texto desconocido -> el texto tal cual."""
+    k = _estado(v)
+    if not k:
+        return ""
+    if "SECOP" in k or "CERRAD" in k:
+        return E_CERRADO
+    if "LIQUIDAD" in k:
+        return E_LIQUIDADO
+    if "TERMINAD" in k or "EGRESO" in k:
+        return E_TERMINADO
+    return k
 
 
 def leer_prototipo(path) -> dict[str, Contrato]:
@@ -101,7 +138,7 @@ def leer_prototipo(path) -> dict[str, Contrato]:
                         return k
             return None
         ir, ie, iv, it = i("IDCONTRATO"), i("ESTADOPLATAFORMA"), i("VALORACTUAL"), i("FECHATERMINACION")
-        ij, il, ic = i("ESTADOJURIDICO"), i("FECHAAPROBACIONLIQUIDACION"), i("CONTRATISTA")
+        ij, il, ic, ig = i("ESTADOJURIDICO"), i("FECHAAPROBACIONLIQUIDACION"), i("CONTRATISTA"), i("ETAPADECIERRE")
 
         def v(f, k):
             return f[k] if k is not None and k < len(f) else None
@@ -111,7 +148,8 @@ def leer_prototipo(path) -> dict[str, Contrato]:
             if not ref:
                 continue
             out[ref] = Contrato(ref, _estado(v(f, ie)), _a_entero(v(f, iv)), _a_fecha(v(f, it)),
-                                _estado(v(f, ij)), _a_fecha(v(f, il)), n, str(v(f, ic) or "").strip())
+                                _estado(v(f, ij)), _a_fecha(v(f, il)), n, str(v(f, ic) or "").strip(),
+                                normalizar_etapa(v(f, ig)))
         return out
     finally:
         wb.close()
@@ -192,6 +230,7 @@ class Expediente:
     acta: Path | None = None
     egreso_final: bool = False
     informe_final: bool = False
+    carpeta: Path | None = None
 
 
 def revisar_carpetas(raiz: str | Path) -> dict[str, Expediente]:
@@ -206,28 +245,29 @@ def revisar_carpetas(raiz: str | Path) -> dict[str, Expediente]:
             continue
         nombres = [p.name.upper() for p in sub.iterdir() if p.suffix.lower() == ".pdf"]
         out[ref] = Expediente(actas.get(ref), any("EFINAL" in n for n in nombres),
-                              any("INFORME" in n and "FINAL" in n for n in nombres))
+                              any("INFORME" in n and "FINAL" in n for n in nombres), sub)
     return out
 
 
 def pendientes(contratos: dict[str, Contrato], actas: dict[str, Path]) -> list[str]:
-    """Pendientes de liquidar en SIA: ESTADO PLATAFORMA = TERMINADO (egreso final cargado), sin FECHA APROBACION
-    LIQUIDACION y con acta en su carpeta (Diego, 2026-12-17)."""
-    return sorted((r for r in actas if r in contratos and contratos[r].estado_plataforma == TERMINADO
-                   and contratos[r].fecha_liquidacion is None), key=_orden)
+    """Pendientes de liquidar en SIA: ETAPA DE CIERRE = TERMINADO EN SIAO (o, si está vacía, PLATAFORMA TERMINADO
+    sin fecha de liquidación) y con acta en su carpeta (Diego, 2026-12-17/18)."""
+    return sorted((r for r in actas if r in contratos and contratos[r].etapa_efectiva == E_TERMINADO), key=_orden)
 
 
 def pendientes_secop(contratos: dict[str, Contrato]) -> list[str]:
-    """Pendientes de cerrar en SECOP: ya liquidados en SIA (TERMINADO con fecha) y aún no LIQUIDADO."""
-    return sorted((r for r, c in contratos.items() if c.estado_plataforma == TERMINADO and c.fecha_liquidacion),
-                  key=_orden)
+    """Pendientes de cerrar en SECOP: ETAPA DE CIERRE = LIQUIDADO EN SIAO (o derivada igual)."""
+    return sorted((r for r, c in contratos.items() if c.etapa_efectiva == E_LIQUIDADO), key=_orden)
 
 
 # ------------------------------------------------------------------ revisión del Prototipo
+AL_DIA = "Poner al día la columna nueva según ESTADO PLATAFORMA y la fecha de liquidación."
+
+
 @dataclass
 class Diferencia:
     contrato: str
-    columna: str            # COL_JURIDICO / COL_PLATAFORMA, o "" si solo es aviso
+    columna: str            # COL_ETAPA / COL_JURIDICO / COL_PLATAFORMA, o "" si solo es aviso
     actual: str
     propuesto: str          # "" = solo aviso, no se puede aprobar
     motivo: str
@@ -237,19 +277,33 @@ def diferencias(contratos: dict[str, Contrato], expedientes: dict[str, Expedient
     out: list[Diferencia] = []
     for r in sorted(contratos, key=_orden):
         c, e = contratos[r], expedientes.get(r, Expediente())
-        if c.estado_plataforma == LIQUIDADO:
+        ef = c.etapa_efectiva
+        if c.etapa and c.etapa not in ETAPAS:
+            out.append(Diferencia(r, "", c.etapa, "", f"ETAPA DE CIERRE con un valor desconocido: «{c.etapa}»."))
             continue
-        if e.informe_final and e.acta and c.estado_juridico != TERMINADO:
+        # 1) poner al día la columna nueva con lo que ya dicen las columnas de antes
+        if not c.etapa and ef:
+            out.append(Diferencia(r, COL_ETAPA, "", ef, AL_DIA))
+        # 2) siguiente paso: egreso final en la carpeta y aún sin etapa
+        if not ef and e.egreso_final:
+            out.append(Diferencia(r, COL_ETAPA, "", E_TERMINADO,
+                                  "Tiene egreso final en su carpeta. Apruébalo solo si ya lo cargaste en SIA."))
+        # 3) ESTADO JURIDICO (regla de Diego: informe final y acta)
+        if ef != E_CERRADO and e.informe_final and e.acta and c.estado_juridico != TERMINADO:
             out.append(Diferencia(r, COL_JURIDICO, c.estado_juridico, TERMINADO,
                                   "Tiene informe final y acta de liquidación en su carpeta."))
-        if e.egreso_final and c.estado_plataforma not in (TERMINADO, LIQUIDADO):
-            out.append(Diferencia(r, COL_PLATAFORMA, c.estado_plataforma, TERMINADO,
-                                  "Tiene egreso final en su carpeta. Apruébalo solo si ya lo cargaste en SIA."))
-        if c.estado_plataforma == TERMINADO and not c.fecha_liquidacion and not e.acta:
-            out.append(Diferencia(r, "", c.estado_plataforma, "",
-                                  "TERMINADO sin acta de liquidación en su carpeta: no puede salir para liquidar."))
-        if c.estado_plataforma == TERMINADO and not e.egreso_final:
-            out.append(Diferencia(r, "", c.estado_plataforma, "", "TERMINADO sin egreso final en su carpeta."))
+        # 4) ESTADO PLATAFORMA al día con la etapa (solo si Diego ya llenó la etapa)
+        if c.etapa in (E_TERMINADO, E_LIQUIDADO) and c.estado_plataforma != TERMINADO:
+            out.append(Diferencia(r, COL_PLATAFORMA, c.estado_plataforma, TERMINADO, f"La etapa dice {c.etapa}."))
+        if c.etapa == E_CERRADO and c.estado_plataforma != LIQUIDADO:
+            out.append(Diferencia(r, COL_PLATAFORMA, c.estado_plataforma, LIQUIDADO, f"La etapa dice {c.etapa}."))
+        # 5) avisos de orden
+        if ef == E_TERMINADO and not e.acta:
+            out.append(Diferencia(r, "", ef, "", "Sin acta de liquidación en su carpeta: no puede salir para liquidar."))
+        if rango(ef) >= 1 and not e.egreso_final:
+            out.append(Diferencia(r, "", ef, "", "Sin egreso final en su carpeta."))
+        if ef == E_LIQUIDADO and not c.fecha_liquidacion:
+            out.append(Diferencia(r, "", ef, "", "LIQUIDADO EN SIAO sin FECHA APROBACION LIQUIDACION."))
     return out
 
 
@@ -257,85 +311,127 @@ def diferencias(contratos: dict[str, Contrato], expedientes: dict[str, Expedient
 class Cambio:
     contrato: str
     columna: str
-    valor: str | date
+    valor: str | date | None
     origen: str = ""
 
 
 def cambios_ya_liquidado(propuestas: list[Propuesta]) -> list[Cambio]:
-    """Botón YA LIQUIDÉ EN SIA: fecha del acta en FECHA APROBACION LIQUIDACION, solo para las LISTO."""
-    return [Cambio(p.contrato, COL_FECHA_LIQ, p.fecha, "YA LIQUIDÉ EN SIA")
-            for p in propuestas if p.estado == LISTO and p.fecha]
+    """Botón YA LIQUIDÉ EN SIA: fecha del acta y etapa LIQUIDADO EN SIAO, solo para las LISTO con fecha."""
+    out: list[Cambio] = []
+    for p in propuestas:
+        if p.estado == LISTO and p.fecha:
+            out += [Cambio(p.contrato, COL_FECHA_LIQ, p.fecha, "YA LIQUIDÉ EN SIA"),
+                    Cambio(p.contrato, COL_ETAPA, E_LIQUIDADO, "YA LIQUIDÉ EN SIA")]
+    return out
 
 
 def validar_cambios(contratos: dict[str, Contrato], cambios: list[Cambio]) -> tuple[list[Cambio], list[str]]:
-    """Filtra lo que se puede escribir. Nunca pone LIQUIDADO (eso es de Diego), nunca pisa una fecha distinta."""
+    """Filtra lo que se puede escribir. La etapa solo avanza un paso (o se pone al día); nunca retrocede.
+    ESTADO PLATAFORMA solo se iguala a la etapa (LIQUIDADO solo con CERRADO EN SECOP). Nunca pisa una fecha distinta."""
     buenos: list[Cambio] = []
     avisos: list[str] = []
     vistos = set()
-    for k in cambios:
+    etapa_final = {r: c.etapa_efectiva for r, c in contratos.items()}
+    # primero la etapa, para que los demás cambios se juzguen con la etapa que va a quedar
+    ordenados = [k for k in cambios if k.columna == COL_ETAPA] + [k for k in cambios if k.columna != COL_ETAPA]
+    for k in ordenados:
         c = contratos.get(k.contrato)
         clave = (k.contrato, k.columna)
         if c is None or c.fila is None:
             avisos.append(f"{k.contrato}: no está en el Prototipo; no se cambia.")
-        elif clave in vistos:
             continue
+        if clave in vistos:
+            continue
+        vistos.add(clave)
+        ef = etapa_final[k.contrato]
+        if k.columna == COL_ETAPA:
+            nueva = normalizar_etapa(k.valor)
+            if nueva not in ETAPAS:
+                avisos.append(f"{k.contrato}: etapa no válida ({k.valor}).")
+            elif c.etapa == nueva:
+                continue
+            elif rango(nueva) == rango(ef) or rango(nueva) == rango(ef) + 1:
+                buenos.append(Cambio(k.contrato, COL_ETAPA, nueva, k.origen))
+                etapa_final[k.contrato] = nueva
+            elif rango(nueva) < rango(ef):
+                avisos.append(f"{k.contrato}: ya va en {ef}; la etapa no retrocede.")
+            else:
+                avisos.append(f"{k.contrato}: va en {ef or 'ninguna etapa'}; no se puede saltar a {nueva}.")
         elif k.columna == COL_FECHA_LIQ:
             if not isinstance(k.valor, date):
                 avisos.append(f"{k.contrato}: falta la fecha del acta; confírmala en el visor o escríbela.")
-            elif c.estado_plataforma != TERMINADO:
-                avisos.append(f"{k.contrato}: ESTADO PLATAFORMA dice {c.estado_plataforma or 'vacío'}, no TERMINADO; no se pone fecha.")
+            elif ef not in (E_TERMINADO, E_LIQUIDADO):
+                avisos.append(f"{k.contrato}: la etapa es {ef or 'ninguna'}; no se pone fecha de liquidación.")
             elif c.fecha_liquidacion and c.fecha_liquidacion != k.valor:
                 avisos.append(f"{k.contrato}: ya tiene fecha {formato_sia_fecha(c.fecha_liquidacion)}; no se cambia.")
-            elif c.fecha_liquidacion == k.valor:
-                continue
-            else:
+            elif c.fecha_liquidacion != k.valor:
                 buenos.append(k)
-        elif k.columna in (COL_JURIDICO, COL_PLATAFORMA) and k.valor == TERMINADO:
-            actual = c.estado_juridico if k.columna == COL_JURIDICO else c.estado_plataforma
-            if actual in (TERMINADO, LIQUIDADO):
-                continue
-            buenos.append(k)
+        elif k.columna == COL_JURIDICO and k.valor == TERMINADO:
+            if c.estado_juridico != TERMINADO:
+                buenos.append(k)
+        elif k.columna == COL_PLATAFORMA and k.valor in (TERMINADO, LIQUIDADO):
+            esperado = LIQUIDADO if ef == E_CERRADO else TERMINADO if ef in (E_TERMINADO, E_LIQUIDADO) else ""
+            if k.valor != esperado:
+                avisos.append(f"{k.contrato}: ESTADO PLATAFORMA = {k.valor} no cuadra con la etapa {ef or 'vacía'}.")
+            elif c.estado_plataforma != k.valor:
+                buenos.append(k)
         else:
             avisos.append(f"{k.contrato}: cambio no permitido ({k.columna} = {k.valor}).")
-        vistos.add(clave)
+    # ESTADO PLATAFORMA sigue a la etapa nueva sin que Diego tenga que tocarla
+    for k in list(buenos):
+        if k.columna != COL_ETAPA:
+            continue
+        c = contratos[k.contrato]
+        esperado = LIQUIDADO if k.valor == E_CERRADO else TERMINADO
+        if c.estado_plataforma != esperado and (k.contrato, COL_PLATAFORMA) not in {(b.contrato, b.columna) for b in buenos}:
+            buenos.append(Cambio(k.contrato, COL_PLATAFORMA, esperado, f"{k.origen} (sigue a la etapa)"))
     return buenos, avisos
 
 
-REV_SIA, REV_SECOP, REV_DIF, SI = "PENDIENTES SIA", "PENDIENTES SECOP", "DIFERENCIAS", "SI"
+REV_SIA, REV_SECOP, REV_DIF, REV_DIA, SI = "PENDIENTES SIA", "PENDIENTES SECOP", "DIFERENCIAS", "PONER AL DIA", "SI"
 CAB_SIA = ["CONTRATO", "CONTRATISTA", "TERMINACION", "ACTA EN CARPETA", "FECHA DEL ACTA", "YA ESTA LIQUIDADO EN SIA"]
-CAB_SECOP = ["CONTRATO", "CONTRATISTA", "FECHA LIQUIDACION SIA"]
+CAB_SECOP = ["CONTRATO", "CONTRATISTA", "FECHA LIQUIDACION SIA", "YA CERRADO EN SECOP"]
 CAB_DIF = ["CONTRATO", "COLUMNA", "DICE HOY", "PROPUESTO", "MOTIVO", "APROBAR"]
 
 
 def exportar_revision(contratos: dict[str, Contrato], expedientes: dict[str, Expediente],
                       propuestas: dict[str, Propuesta], destino: str | Path) -> Path:
-    """Excel de revisión: 3 hojas. Diego escribe SÍ en la última columna de PENDIENTES SIA y DIFERENCIAS."""
+    """Excel de revisión: 3 hojas. Diego escribe SÍ en la columna amarilla."""
     destino = Path(destino)
     wb = openpyxl.Workbook()
     neg, fondo, amarillo = Font(bold=True), PatternFill("solid", fgColor="E2F0D9"), PatternFill("solid", fgColor="FFF2CC")
     ws = wb.active
     ws.title = REV_SIA
     ws.append(CAB_SIA)
-    sin_estado = [r for r, c in contratos.items() if c.estado_plataforma == TERMINADO and not c.fecha_liquidacion]
-    for r in sorted(sin_estado, key=_orden):
+    for r in sorted((r for r, c in contratos.items() if c.etapa_efectiva == E_TERMINADO), key=_orden):
         c, e, p = contratos[r], expedientes.get(r, Expediente()), propuestas.get(r)
         ws.append([r, c.contratista, c.terminacion, "SI" if e.acta else "NO", p.fecha if p and p.fecha else None, None])
     wt = wb.create_sheet(REV_SECOP)
     wt.append(CAB_SECOP)
     for r in pendientes_secop(contratos):
-        wt.append([r, contratos[r].contratista, contratos[r].fecha_liquidacion])
+        wt.append([r, contratos[r].contratista, contratos[r].fecha_liquidacion, None])
     wd = wb.create_sheet(REV_DIF)
     wd.append(CAB_DIF)
-    for d in diferencias(contratos, expedientes):
-        wd.append([d.contrato, d.columna or "(aviso)", d.actual, d.propuesto, d.motivo, None])
-    for w, col_si in ((ws, 6), (wt, None), (wd, 6)):
+    todas = diferencias(contratos, expedientes)
+    for d in todas:
+        if d.motivo != AL_DIA:
+            wd.append([d.contrato, d.columna or "(aviso)", d.actual, d.propuesto, d.motivo, None])
+    hojas = [(ws, 6), (wt, 4), (wd, 6)]
+    al_dia = [d for d in todas if d.motivo == AL_DIA]
+    if al_dia:      # solo mientras la columna ETAPA DE CIERRE no esté al día (la primera vez)
+        wa = wb.create_sheet(REV_DIA)
+        wa.append(CAB_DIF)
+        for d in al_dia:
+            wa.append([d.contrato, d.columna, d.actual, d.propuesto, d.motivo, None])
+        hojas.append((wa, 6))
+    for w, col_si in hojas:
         for c in w[1]:
             c.font, c.fill = neg, fondo
         for fila in w.iter_rows(min_row=2):
             for c in fila:
                 if hasattr(c.value, "year"):
                     c.number_format = "YYYY/MM/DD"
-            if col_si:
+            if fila[1].value != "(aviso)":
                 fila[col_si - 1].fill = amarillo
         for col in w.columns:
             w.column_dimensions[col[0].column_letter].width = min(max(12, max(len(str(c.value or "")) for c in col) + 2), 70)
@@ -358,12 +454,22 @@ def leer_revision(path: str | Path) -> list[Cambio]:
             for f in wb[REV_SIA].iter_rows(min_row=2, values_only=True):
                 ref = normalizar_contrato(f[0]) if f and f[0] else None
                 if ref and len(f) >= 6 and _es_si(f[5]):
-                    out.append(Cambio(ref, COL_FECHA_LIQ, _a_fecha(f[4]), "YA ESTA LIQUIDADO EN SIA"))
-        if REV_DIF in wb.sheetnames:
-            for f in wb[REV_DIF].iter_rows(min_row=2, values_only=True):
+                    fecha = _a_fecha(f[4])
+                    out.append(Cambio(ref, COL_FECHA_LIQ, fecha, "YA ESTA LIQUIDADO EN SIA"))
+                    if fecha:                       # sin fecha no avanza la etapa (queda el aviso)
+                        out.append(Cambio(ref, COL_ETAPA, E_LIQUIDADO, "YA ESTA LIQUIDADO EN SIA"))
+        if REV_SECOP in wb.sheetnames:
+            for f in wb[REV_SECOP].iter_rows(min_row=2, values_only=True):
                 ref = normalizar_contrato(f[0]) if f and f[0] else None
-                if ref and len(f) >= 6 and _es_si(f[5]) and f[1] in (COL_JURIDICO, COL_PLATAFORMA) and f[3]:
-                    out.append(Cambio(ref, f[1], str(f[3]).strip().upper(), "DIFERENCIAS"))
+                if ref and len(f) >= 4 and _es_si(f[3]):
+                    out.append(Cambio(ref, COL_ETAPA, E_CERRADO, "YA CERRADO EN SECOP"))
+        for hoja in (REV_DIF, REV_DIA):
+            if hoja not in wb.sheetnames:
+                continue
+            for f in wb[hoja].iter_rows(min_row=2, values_only=True):
+                ref = normalizar_contrato(f[0]) if f and f[0] else None
+                if ref and len(f) >= 6 and _es_si(f[5]) and f[1] in (COL_ETAPA, COL_JURIDICO, COL_PLATAFORMA) and f[3]:
+                    out.append(Cambio(ref, f[1], str(f[3]).strip().upper(), hoja))
         return out
     finally:
         wb.close()
@@ -386,6 +492,11 @@ class Propuesta:
     estado: str = CONFIRMAR
     notas: list[str] = field(default_factory=list)
     formato: str = ""
+
+    @property
+    def carpeta(self) -> str:
+        """Carpeta del acta, sin el archivo (para pegar en la ventana de subir soporte de SIA)."""
+        return re.split(r"[\\/](?=[^\\/]*$)", self.acta)[0] if re.search(r"[\\/]", self.acta or "") else ""
 
 
 def proponer(contrato: str, texto_ocr: str | Lectura, sia: ValoresSia | None, contrato_proto: Contrato | None = None,
@@ -463,19 +574,21 @@ def exportar(propuestas: list[Propuesta], destino: str | Path) -> Path:
     neg, fondo = Font(bold=True), PatternFill("solid", fgColor="E2F0D9")
     ws = wb.active
     ws.title = "PARA SIA"
-    ws.append(["CONTRATO", "FECHA LIQUIDACION", "VALOR EJECUTADO"])
+    ws.append(["CONTRATO", "FECHA LIQUIDACION", "VALOR EJECUTADO", "CARPETA"])
     listos = [p for p in propuestas if p.estado == LISTO]
     for p in listos:
-        ws.append([p.contrato, formato_sia_fecha(p.fecha), formato_sia_valor(p.ejecutado)])
+        ws.append([p.contrato, formato_sia_fecha(p.fecha), formato_sia_valor(p.ejecutado), p.carpeta])
     for c in ws[1]:
         c.font, c.fill = neg, fondo
     for fila in ws.iter_rows(min_row=2):
         for c in fila:
             c.number_format = "@"
     wc = wb.create_sheet("CONTROL")
-    wc.append(["CONTRATO", "ESTADO", "FECHA", "VALOR TOTAL", "SALDO POR EJECUTAR", "VALOR EJECUTADO", "FORMATO", "NOTAS", "ACTA"])
+    wc.append(["CONTRATO", "ESTADO", "FECHA", "VALOR TOTAL", "SALDO POR EJECUTAR", "VALOR EJECUTADO", "FORMATO", "NOTAS",
+               "ACTA", "CARPETA"])
     for p in propuestas:
-        wc.append([p.contrato, p.estado, p.fecha, p.valor_total, p.saldo, p.ejecutado, p.formato, " ".join(p.notas), p.acta])
+        wc.append([p.contrato, p.estado, p.fecha, p.valor_total, p.saldo, p.ejecutado, p.formato, " ".join(p.notas),
+                   p.acta, p.carpeta])
     for c in wc[1]:
         c.font, c.fill = neg, fondo
     for fila in wc.iter_rows(min_row=2):
