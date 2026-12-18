@@ -185,3 +185,4 @@ MIMI-OS incluye los 8 módulos.
 - 2026-12-18 17:05 UTC · E21b hecho (Claude, Remote Control): hoja ANTICIPADAS Y ADICIONES (ya corregidas, prórrogas, adiciones informativas; pegar en A14). Respaldo Respaldo\Prototipo 2026_antes_E21b_2026-12-18_1200.xlsm. Ev/30.
 - 2026-12-18 17:40 UTC · E21c hecho: enlaces ABRIR SECOP y ABRIR CARPETA DE EJECUCIÓN en ANTICIPADAS Y ADICIONES. Respaldo Respaldo\Prototipo 2026_antes_E21c_2026-12-18_1237.xlsm. Ev/30.
 - 2026-12-18 17:50 UTC · E21d hecho: columnas de texto LINK SECOP y RUTA CARPETA 03 en ANTICIPADAS Y ADICIONES. Respaldo Respaldo\Prototipo 2026_antes_E21d_2026-12-18_1244.xlsm.
+- 2026-12-18 19:10 UTC · E19b HECHO y revisado OK: LIQUIDAR 1.2.0 publicado (MIMI-OS d827b3a, 260 pruebas), Prototipo real intacto (sin ETAPA hasta que Diego apruebe). Manuales actualizados. **Siguiente (Diego):** poner al día la columna con PONER AL DIA y medir la primera tanda real. Ev/29.
