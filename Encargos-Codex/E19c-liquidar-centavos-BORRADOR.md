@@ -18,3 +18,11 @@ Entregar solo cuando Diego lo pida.
 5. Compatibilidad: estado.json y caché viejos con enteros siguen valiendo.
 6. Pruebas: CP-TC-015-2026 con saldo decimal (pedir el acta real), ida y vuelta del estado, exportación.
 7. Probar en la ventana real con una copia; no escribir en el Prototipo real; 8 líneas de resumen.
+
+## Punto 2 (Diego, 2026-12-18 20:30 UTC): el visor no muestra el cuadro en actas de terminación anticipada
+- Caso: 270-2026 (`270-ActaLiq-Final.pdf`, 2 págs., escaneo). Formato «ACTA DE TERMINACIÓN Y LIQUIDACIÓN POR MUTUO ACUERDO» (GJC-FR-01 v05).
+- El cuadro está en la pág. 2, título «ESTADO FINANCIERO», renglones: VALOR DEL CONTRATO 17.500.000 · VALOR EJECUTADO 15.000.000 ·
+  VALOR DE LA PRESENTE ACTA DE TERMINACIÓN Y LIQUIDACIÓN 2.500.000 · SALDO PENDIENTE POR EJECUTAR (vacío) · SUMAS IGUALES.
+- Cambio: reconocer este formato; recortar siempre el cuadro ESTADO FINANCIERO (de «ESTADO FINANCIERO» a «SUMAS IGUALES»);
+  si el saldo viene vacío, proponer saldo = total − «VALOR EJECUTADO» y dejarlo en CONFIRMAR con nota «terminación anticipada».
+- Prueba con el 270 y con un acta normal (sin cambio en las demás).
