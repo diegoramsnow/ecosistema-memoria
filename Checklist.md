@@ -119,7 +119,7 @@ Cada hilo lee este checklist y Estado.md al empezar y devuelve sus hallazgos aqu
 - ✅ E12: SECUENCIADOR fuera, accesos viejos en cuarentena, PORTERO en Codex\PORTERO, libro 2027 en su sitio (Ev/21). Pendiente menor: .bat con Contratos 2027 cuando se conecte D:.
 - ✅ CRUCE SECOP-Neyla → Carga_Contratos: CRUCE 1.0.0 en el Centro (E13 revisado OK, Ev/24; núcleo Ev/23; MIMI-OS main 76c0451). Manual en Instructivos/. Falta solo medir el tiempo en la próxima tanda real de Diego.
 - ✅ LIQUIDAR 1.0.1 en el Centro (E14 Ev/27 + E14b; MIMI-OS main 84b68bd). Etapa cerrada 2026-12-14. Manual en Instructivos/. Falta medir tiempo en la tanda real de diciembre.
-- 🔶 Ajuste LIQUIDAR 1.1.0 (E18): pendientes de SIA y SECOP, revisión y marcado del Prototipo (Ev/29). Encargo entregado 2026-12-17.
+- ✅ LIQUIDAR 1.1.0 (E18, Ev/29; MIMI-OS main aaadd2d): pendientes de SIA y SECOP, revisión y marcado del Prototipo. Manual 1.1.0 en Instructivos/. Falta la primera tanda real.
 - Preguntas abiertas de Estado.md (dos carpetas "Contratos 2026", terminados.xlsm, MINUTARIO).
 
 ## Uso de ChatGPT clásico: ayudante de Claude y revisor independiente (D-09)
