@@ -62,3 +62,27 @@ Estado: **borrador para que Diego lo confirme**. Nada se programa antes.
 - Novedades tiene solo 9 terminaciones anticipadas: corregir la fecha en el formulario no siempre deja novedad.
 - Lectura de Claude [HIPÓTESIS]: el Excel de SIA conserva la fecha original; comparar contra él da muchos avisos que
   no son error. Falta saber dónde ve Diego la "nueva fecha" de SIA.
+
+## Informe Básico de SIA (2026-12-18 16:17 UTC, enviado por Diego)
+- Única columna que no trae el extendido: FECHATERMINACIONAMPLIADA (403 de 528 con dato). ESTADOCONTRATO = "Rendido"
+  en los 528: no sirve para saber si está liquidado. El extendido aporta el supervisor (útil para firmas).
+- Fecha SIA = ampliada, o terminación si no hay. Contra el Prototipo: 483 coinciden, 16 SIA menor (posible terminación
+  anticipada sin corregir: 182, 345, CP-TC-033 en ejecución), 25 Prototipo menor. Excel entregado:
+  project-files/revision-expedientes/COMPARAR_FECHAS_TERMINACION_2026-12-18.xlsx.
+- 22 contratos EN EJECUCIÓN (jurídico) con PLATAFORMA TERMINADO: lo ordena ETAPA DE CIERRE (E19), no esta etapa.
+- D: Diego eligió dos encargos (tarjeta 16:20): E20 = fechas (COMPARAR FECHAS + HASTA del informe final) y expediente
+  completo; E21 = firmas, tras medir con 100-200 documentos reales.
+- Lectura del HASTA (Tesseract eng, 200 ppp, hoja 1): 12 informes finales (400-423), 9 legibles (terminación, nueva
+  fecha y HASTA), 3 para confirmar.
+- Propuesta enviada (por confirmar): en el Prototipo, hojas SIA_BASICO (pegar el informe) y COMPARAR_FECHAS (listado en
+  col. A + fórmulas), sin macros ni escritura de datos; Codex sobre copia con respaldo, después del E19.
+## E21 · Hojas SIA_BASICO y ANTICIPADAS en el Prototipo (hecho 2026-12-18, Claude por Remote Control, a pedido de Diego)
+- Diseño aprobado por Diego («procede», 16:24; «lo del prototipo hazlo tú, no Codex»). Solo fórmulas, sin macros nuevas.
+- Respaldo: Prototipo clinica\Respaldo\Prototipo 2026_antes_ANTICIPADAS_2026-12-18_1127.xlsm (idéntico).
+- Prueba en copia: 483 COINCIDE · 16 POSIBLE ANTICIPADA · 25 REVISAR SIA · 4 NO ESTÁ EN SIA (igual a lo esperado). Módulos VBA iguales.
+- Ajustes: reconoce códigos de SIA con espacios («CP TC 017-2026»); «SIN FECHA» si falta una fecha.
+- Real: SIA_BASICO con el informe del 18-dic pegado; ANTICIPADAS vacía desde A5. Uso: pegar Básico en SIA_BASICO!A1, contratos desde A5,
+  leer RESULTADO; borrar lo pegado al terminar. Informe: Codex\ecosistema-informes\E21\INFORME_E21_anticipadas.md.
+- Medición expediente completo (listado de 528 carpetas, solo lectura): 458 completas. Faltas: comité evaluador (25, CP), acta de
+  inicio (21; en 425-437 quedó en 01 y no en 02), informe final (15), evaluación (13), EFINAL (11), acta de liquidación (9).
+- Numeración: E20 ya fue la hoja Consulta. E22 = encargo Codex (HASTA del informe final + expediente completo); E23 = firmas.
