@@ -17,7 +17,7 @@ Para Diego. LIQUIDAR 1.1.0. Versión del 18 de diciembre de 2026.
 
 ## 2. Tener el acta y el informe de SIA
 
-4. Revisa que cada uno de esos contratos tenga su acta en su carpeta: `Contratos 2026\<contrato>\03_Ejecucion_y_Cuentas`, con «Liq» en el nombre (por ejemplo `392-ActaLiq-Final.pdf`).
+4. No tienes que buscar las actas: LIQUIDAR las encuentra solo en la carpeta de cada contrato (`03_Ejecucion_y_Cuentas`, con «Liq» en el nombre, como ya las guardas). Si a un contrato le falta el acta, no aparece en la lista para liquidar.
 5. En SIA, en **Informes y reportes**, descarga el **Informe de contratos extendido** de hoy y guárdalo encima del anterior en `Contratos 2026\Egresos en proceso\Informes SIA`.
 
 ## 3. Leer las actas con LIQUIDAR
