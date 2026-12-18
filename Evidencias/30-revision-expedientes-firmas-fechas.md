@@ -100,3 +100,8 @@ Estado: **borrador para que Diego lo confirme**. Nada se programa antes.
 - 485 de 528 links de SECOP pasan de 255 caracteres (límite de HYPERLINK): se usa solo la parte que identifica el contrato; el dato
   del Prototipo no cambia. Las 528 carpetas tienen 03. Conteos de E21b iguales; VBA 32/32.
 - Respaldo: Respaldo\Prototipo 2026_antes_E21c_2026-12-18_1237.xlsm. Filas 2-10 (pasos y leyenda) estaban ocultas antes del cambio.
+
+## E21d · Columnas de texto para copiar (hecho 2026-12-18 ~17:50 UTC, pedido de Diego 17:41-17:42)
+- Bloque ENLACES: O ABRIR SECOP · P LINK SECOP (TEXTO, completo) · Q ABRIR CARPETA DE EJECUCIÓN · R RUTA CARPETA 03 (TEXTO).
+  A-N sin mover. Copiar P o R y pegar como valores en otro programa. 528/528 textos idénticos; conteos iguales; VBA 32/32.
+- Respaldo: Respaldo\Prototipo 2026_antes_E21d_2026-12-18_1244.xlsm.
