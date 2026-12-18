@@ -28,3 +28,21 @@ Estado: **borrador para que Diego lo confirme**. Nada se programa antes.
 1. Firmas: qué documentos y qué firmas en cada uno. 2. Cuándo (en la tanda o también expedientes del año).
 3. Qué hace si falta una. 4. Qué fecha del informe final mira y contra qué la compara. 5. Qué hace si no coincide.
 6. Lista de documentos obligatorios por tipo (directa / CP) y en qué momento revisarla.
+
+## Respuestas de Diego (2026-12-18 01:56 UTC) [DICHO POR DIEGO]
+- Revisa firmas en TODOS los documentos menos CDP y RP, de contratistas y supervisores. Algunos formatos viejos no
+  traen firma del contratista. Para cada tanda nueva; después, por carpetas elegidas.
+- Si falta una firma: informa para que se firme y le pasen el documento firmado (el programa solo avisa).
+- Informe final: mira el HASTA del período de pago en la tabla de la primera hoja (a la derecha). Si no coincide es
+  terminación anticipada; casi siempre ya lo notó al descargar, pero lo verifica ("autoauditoría").
+- Etapa precontractual distinta en CP (invitación, oferta, evaluación, comité evaluador, adjudicación y selección).
+
+## Lectura de muestra (solo leer, 392-2026 y CP-TC-016)
+- Todos son escaneos (Genius Scan / HP Scan), sin texto: hace falta OCR (Tesseract, como LIQUIDAR).
+- Informe final GAF-FR-01 v05, hoja 1: trae en la misma tabla FECHA DE TERMINACION, NUEVA FECHA DE TERMINACION y
+  PERIODO DE PAGO DESDE/HASTA. 392: HASTA 10-12-2026 = terminación 10-12-2026 (coincide).
+- Firmas del informe: última hoja supervisor + contratista; hoja de pagos con Vo.Bo. de seguridad social.
+- Acta GJC-FR-01 v05: fecha de terminación, considerando 3 con el último período ejecutado, saldo pendiente; firmas
+  supervisor, contratista y gerente en la última hoja.
+- Expediente directa: 01 CDP, Estudios previos, RP · 02 Acta de inicio, Contrato, Designación · 03 egresos, informes,
+  Final y ActaLiq. CP: además Invitación, Oferta, Evaluación, Comité evaluador, Adjudicación y selección.
