@@ -24,3 +24,9 @@ Fuente: Codex\ecosistema-informes\E18\INFORME_E18.md (11 capturas). MIMI-OS main
   real conserva 4 filas de prueba (rutas PRUEBA en _tmp): inofensivo, avisado en el manual.
 Manual actualizado: Instructivos/MANUAL_LIQUIDAR_actas.md (1.1.0).
 **Pendiente (Diego):** primera tanda real (marcar los 49 ya liquidados y medir tiempo).
+
+## E19 (2026-12-18) · ETAPA DE CIERRE y carpeta para SIA [DICHO POR DIEGO, aprobado]
+Diego pidió estados claros en orden estricto. Versión simple aprobada («listo», 13:55 UTC): columna nueva al final de
+Contratos con TERMINADO EN SIAO → LIQUIDADO EN SIAO → CERRADO EN SECOP; la puede cambiar a mano; el programa la marca
+con su autorización y mantiene ESTADO PLATAFORMA. PARA SIA con fecha, valor ×100 y carpeta del acta. Núcleo 0.3.0
+(38 pruebas), encargo E19, zip entrada_liquidar_1.2.0.zip.

@@ -1,4 +1,4 @@
-# LIQUIDAR · núcleo 0.2.0 (E18: FINAL vs Prototipo)
+# LIQUIDAR · núcleo 0.3.0 (E19: ETAPA DE CIERRE y carpeta para SIA)
 
 Propone, para cada contrato con acta de liquidación en su carpeta y aún no LIQUIDADO en el Prototipo, la **fecha del
 acta** (aaaa/mm/dd) y el **valor ejecutado** (total − saldo por ejecutar) para cargarlos en SIA Observa.
@@ -12,6 +12,16 @@ Diseño: `Evidencias/25`. Medición: `Evidencias/26`. Sin IA, sin internet; no m
   (hojas PARA SIA y CONTROL). Nuevo en 0.2.0: `revisar_carpetas`, `pendientes_secop`, `diferencias`,
   `exportar_revision` / `leer_revision` (Excel de revisión con SÍ), `cambios_ya_liquidado` y `validar_cambios`.
   El núcleo no escribe en el Prototipo: entrega la lista de cambios validada; la ventana la escribe (E18).
+
+## Reglas 0.3.0 (E19, Diego 2026-12-18)
+- Columna nueva **ETAPA DE CIERRE** al final de la hoja Contratos, orden estricto: TERMINADO EN SIAO (egreso final
+  cargado) → LIQUIDADO EN SIAO → CERRADO EN SECOP. Diego la puede cambiar a mano; lo que diga manda. Si está vacía,
+  se usa la derivada de las columnas de antes (PLATAFORMA TERMINADO sin/con fecha, LIQUIDADO).
+- Listas: pendientes SIA = etapa TERMINADO EN SIAO con acta; pendientes SECOP = etapa LIQUIDADO EN SIAO.
+- El programa marca solo con autorización: hoja PONER AL DIA (primera vez), DIFERENCIAS (TERMINADO EN SIAO si hay
+  egreso final), YA LIQUIDÉ EN SIA / SÍ en PENDIENTES SIA (LIQUIDADO EN SIAO + fecha), SÍ en PENDIENTES SECOP
+  (CERRADO EN SECOP). La etapa solo avanza un paso; ESTADO PLATAFORMA la sigue sola (TERMINADO o LIQUIDADO).
+- PARA SIA: fecha, valor ×100 y carpeta del acta (sin archivo) por contrato.
 
 ## Reglas (0.2.0, confirmadas por Diego el 2026-12-17, Evidencias/29)
 - Prototipo, hoja Contratos: ESTADO JURIDICO pasa a TERMINADO cuando hay informe final y acta; ESTADO PLATAFORMA
@@ -29,4 +39,4 @@ Diseño: `Evidencias/25`. Medición: `Evidencias/26`. Sin IA, sin internet; no m
 - SIA: fecha `aaaa/mm/dd`; valor ×100 (2.000.000 → `200000000`).
 
 ## Pruebas
-`python -m pytest pruebas` (31, solo datos inventados).
+`python -m pytest pruebas` (38, solo datos inventados).
