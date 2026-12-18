@@ -95,3 +95,8 @@ Estado: **borrador para que Diego lo confirme**. Nada se programa antes.
 - Prueba en copia: 413 · 41 · 29 · 16 · 25 · 4 NO ESTÁ EN SIA; 48 CON ADICIÓN; 11 VALOR INICIAL DISTINTO. VBA 32/32 igual.
 - Respaldo: Respaldo\Prototipo 2026_antes_E21b_2026-12-18_1200.xlsm. Los 51 contratos que Diego había pegado quedaron listados en
   Codex\ecosistema-informes\E21\INFORME_E21b_ya_corregidas.md (hoja vaciada).
+## E21c · Enlaces en ANTICIPADAS Y ADICIONES (hecho 2026-12-18 ~17:40 UTC, Claude por Remote Control, pedido de Diego 17:29)
+- Bloque ENLACES al final: ABRIR SECOP (tbContratos[LINK  SECOP]) y ABRIR CARPETA DE EJECUCIÓN (LINK CARPETA & "\03_Ejecucion_y_Cuentas").
+- 485 de 528 links de SECOP pasan de 255 caracteres (límite de HYPERLINK): se usa solo la parte que identifica el contrato; el dato
+  del Prototipo no cambia. Las 528 carpetas tienen 03. Conteos de E21b iguales; VBA 32/32.
+- Respaldo: Respaldo\Prototipo 2026_antes_E21c_2026-12-18_1237.xlsm. Filas 2-10 (pasos y leyenda) estaban ocultas antes del cambio.
