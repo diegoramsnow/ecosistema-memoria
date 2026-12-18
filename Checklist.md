@@ -104,7 +104,7 @@ Cada hilo lee este checklist y Estado.md al empezar y devuelve sus hallazgos aqu
 | 1 | Terminar herramienta de egresos | P3-P5 con la puerta de cierre | Cerrado 2026-12-13 |
 | 2 | Validar procesos de contratos, informes y liquidación | B1, B2, B4-B7 | ✅ Hecho 2026-12-09 (Evidencias/10) |
 | 3 | Prototipo 2026: diccionario de datos y plantilla 2027 | A3, A8, C3 | ✅ Diagnóstico hecho y respondido (Evidencias/11, D-12). Encargo a Codex para 2027 después de cerrar egresos |
-| 4 | Revisión de documentos y firmas (+ fecha del informe final) | C1 | 🔶 Abierto 2026-12-18: alcance y preguntas en Evidencias/30, esperando a Diego |
+| 4 | Revisión de documentos y firmas (+ fecha del informe final) | C1 | 🔶 E21 hecho (hojas ANTICIPADAS en Prototipo). Siguen E22 (HASTA + expediente, Codex) y E23 (firmas). Ev/30 |
 | 5 | Correspondencia cruzada | C3 mapa de fuentes | Después de 3 |
 | 6 | Minutas y contratación de ESE | C2, MINUTARIO, G2 | Después de 3 |
 | 7 | Portabilidad y restauración | C6, prueba de restauración | Más adelante |
