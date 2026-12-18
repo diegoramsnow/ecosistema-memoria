@@ -86,3 +86,22 @@ Estado: **borrador para que Diego lo confirme**. Nada se programa antes.
 - Medición expediente completo (listado de 528 carpetas, solo lectura): 458 completas. Faltas: comité evaluador (25, CP), acta de
   inicio (21; en 425-437 quedó en 01 y no en 02), informe final (15), evaluación (13), EFINAL (11), acta de liquidación (9).
 - Numeración: E20 ya fue la hoja Consulta. E22 = encargo Codex (HASTA del informe final + expediente completo); E23 = firmas.
+
+## E21b · ANTICIPADAS Y ADICIONES (hecho 2026-12-18 ~17:05 UTC, Claude por Remote Control; aprobado por Diego 16:53 y 16:58)
+- Diego: no usa VALOR ACTUAL ni anota adiciones en el Prototipo; solo edita la fecha de terminación. Adiciones = solo información.
+- Hoja renombrada «ANTICIPADAS Y ADICIONES»; instrucciones y leyenda arriba; contratos se pegan en **A14** (recuadro «PEGA AQUÍ»).
+- Resultados fecha: COINCIDE / ANTICIPADA YA CORREGIDA (ampliada < original) / PRÓRROGA YA CORREGIDA / POSIBLE ANTICIPADA / REVISAR SIA.
+  Columnas de valor: inicial, adiciones y total SIA, inicial Prototipo, AVISO VALOR (CON ADICIÓN / VALOR INICIAL DISTINTO).
+- Prueba en copia: 413 · 41 · 29 · 16 · 25 · 4 NO ESTÁ EN SIA; 48 CON ADICIÓN; 11 VALOR INICIAL DISTINTO. VBA 32/32 igual.
+- Respaldo: Respaldo\Prototipo 2026_antes_E21b_2026-12-18_1200.xlsm. Los 51 contratos que Diego había pegado quedaron listados en
+  Codex\ecosistema-informes\E21\INFORME_E21b_ya_corregidas.md (hoja vaciada).
+## E21c · Enlaces en ANTICIPADAS Y ADICIONES (hecho 2026-12-18 ~17:40 UTC, Claude por Remote Control, pedido de Diego 17:29)
+- Bloque ENLACES al final: ABRIR SECOP (tbContratos[LINK  SECOP]) y ABRIR CARPETA DE EJECUCIÓN (LINK CARPETA & "\03_Ejecucion_y_Cuentas").
+- 485 de 528 links de SECOP pasan de 255 caracteres (límite de HYPERLINK): se usa solo la parte que identifica el contrato; el dato
+  del Prototipo no cambia. Las 528 carpetas tienen 03. Conteos de E21b iguales; VBA 32/32.
+- Respaldo: Respaldo\Prototipo 2026_antes_E21c_2026-12-18_1237.xlsm. Filas 2-10 (pasos y leyenda) estaban ocultas antes del cambio.
+
+## E21d · Columnas de texto para copiar (hecho 2026-12-18 ~17:50 UTC, pedido de Diego 17:41-17:42)
+- Bloque ENLACES: O ABRIR SECOP · P LINK SECOP (TEXTO, completo) · Q ABRIR CARPETA DE EJECUCIÓN · R RUTA CARPETA 03 (TEXTO).
+  A-N sin mover. Copiar P o R y pegar como valores en otro programa. 528/528 textos idénticos; conteos iguales; VBA 32/32.
+- Respaldo: Respaldo\Prototipo 2026_antes_E21d_2026-12-18_1244.xlsm.
