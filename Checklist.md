@@ -125,6 +125,9 @@ Cada hilo lee este checklist y Estado.md al empezar y devuelve sus hallazgos aqu
   centavos exactos, cuadro ESTADO FINANCIERO visible en 51/53 actas (270 saldo 0; CP-TC-015 2.007,51 → 5999799249);
   190 pruebas; MIMI-OS main 86beac3; Prototipo real intacto. Manuales 1.2.1. Falta: primera tanda real con tiempo.
 - ✅ Autoanálisis 2026-12-19 (Evidencias/31): hecho, lo que falta en orden y qué sigue (incluye arranque de 2027).
+- ✅ Preparar 2027 (2026-12-19, Claude por Remote Control): libro 2027 con Consulta, SIA_BASICO, ANTICIPADAS Y ADICIONES,
+  FECHA APROBACION LIQUIDACION y ETAPA DE CIERRE; CRUCE y LIQUIDAR listos eligiendo el libro. Falta: NOMBRES egresos para
+  contratos 2027 (cambio de programa, antes de los primeros egresos 2027) y .bat de respaldo con Contratos 2027.
 - ✅ Hoja Consulta (2026-12-18): consulta de contratos con casillas en el Prototipo 2026 (E20 de PROCESAR descartado por Diego). Respaldo e informe en Estado.md.
 - Preguntas abiertas de Estado.md (dos carpetas "Contratos 2026", terminados.xlsm, MINUTARIO).
 
