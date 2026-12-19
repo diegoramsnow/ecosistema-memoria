@@ -1,8 +1,21 @@
-# LIQUIDAR · núcleo 0.3.0 (E19: ETAPA DE CIERRE y carpeta para SIA)
+# LIQUIDAR · núcleo 0.4.0 (E19c: centavos y cuadro ESTADO FINANCIERO)
 
 Propone, para cada contrato con acta de liquidación en su carpeta y aún no LIQUIDADO en el Prototipo, la **fecha del
 acta** (aaaa/mm/dd) y el **valor ejecutado** (total − saldo por ejecutar) para cargarlos en SIA Observa.
 Diseño: `Evidencias/25`. Medición: `Evidencias/26`. Sin IA, sin internet; no modifica ningún archivo de entrada.
+
+## Novedades 0.4.0 (E19c, 2026-12-19)
+- **Centavos exactos**: todos los importes son `Decimal` con 2 decimales (`a_pesos`). Se acepta `1.234.567,89`,
+  `1234567,89`, `1234567` y lo que deja el OCR (`50.654.376.67`, `9,343,615.82`): si el último separador va seguido
+  de 1-2 cifras, son centavos. El informe de SIA ya no se redondea. `formato_sia_valor` da los centavos exactos
+  (59.997.992,49 → `5999799249`). `miles()` muestra `,dd` solo cuando hay centavos.
+- **Cuadro ESTADO FINANCIERO**: el lector lee VALOR EJECUTADO, VALOR DE LA PRESENTE ACTA y VALOR DEL CONTRATO.
+  Regla de las actas (comprobada en 53 actas reales): ejecutado + valor de esta acta + saldo = total.
+  - Saldo leído y el cuadro no suma → nota «no suma… revisa» (queda CONFIRMAR).
+  - Saldo en blanco (formato de mutuo acuerdo; el OCR no ve el renglón) y ejecutado + esta acta = total → saldo 0
+    con nota «Saldo en blanco…». Ej. 270-2026: 15.000.000 + 2.500.000 = 17.500.000 → saldo 0, ejecutado 17.500.000.
+  - Suman menos que el total → no inventa saldo: propone 0 como antes y avisa «Ojo: … revisa el cuadro».
+- Importes del OCR: un dígito suelto pegado detrás («$15.000.000 4») ya no se suma al número.
 
 ## Piezas
 - `lector.py`: recibe el **texto** del acta (OCR hecho por Tesseract en Windows) y lee formato (mutuo acuerdo o

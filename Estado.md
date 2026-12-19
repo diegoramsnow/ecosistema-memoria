@@ -186,3 +186,8 @@ MIMI-OS incluye los 8 módulos.
 - 2026-12-18 17:40 UTC · E21c hecho: enlaces ABRIR SECOP y ABRIR CARPETA DE EJECUCIÓN en ANTICIPADAS Y ADICIONES. Respaldo Respaldo\Prototipo 2026_antes_E21c_2026-12-18_1237.xlsm. Ev/30.
 - 2026-12-18 17:50 UTC · E21d hecho: columnas de texto LINK SECOP y RUTA CARPETA 03 en ANTICIPADAS Y ADICIONES. Respaldo Respaldo\Prototipo 2026_antes_E21d_2026-12-18_1244.xlsm.
 - 2026-12-18 19:10 UTC · E19b HECHO y revisado OK: LIQUIDAR 1.2.0 publicado (MIMI-OS d827b3a, 260 pruebas), Prototipo real intacto (sin ETAPA hasta que Diego apruebe). Manuales actualizados. **Siguiente (Diego):** poner al día la columna con PONER AL DIA y medir la primera tanda real. Ev/29.
+- 2026-12-19 04:45 UTC · Autoanálisis (Ev/31) y E19c entregados. Núcleo LIQUIDAR 0.4.0 (61 pruebas): centavos exactos
+  (CP-TC-015: saldo 2.007,51, SIA 5999799249) y cuadro ESTADO FINANCIERO (ejecutado + esta acta + saldo = total; el 270
+  tiene saldo 0, no 2.500.000). Encargo E19c (LIQUIDAR 1.2.1: centavos, recorte del cuadro en el visor, .lnk interno).
+  **Siguiente acción (Diego):** descomprimir entrada_liquidar_1.2.1.zip, pegar E19c en Codex y traer su resumen.
+  **Luego (Claude):** revisar el informe E19c, actualizar manuales y medir la primera tanda real.
