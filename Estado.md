@@ -191,3 +191,4 @@ MIMI-OS incluye los 8 módulos.
   tiene saldo 0, no 2.500.000). Encargo E19c (LIQUIDAR 1.2.1: centavos, recorte del cuadro en el visor, .lnk interno).
   **Siguiente acción (Diego):** descomprimir entrada_liquidar_1.2.1.zip, pegar E19c en Codex y traer su resumen.
   **Luego (Claude):** revisar el informe E19c, actualizar manuales y medir la primera tanda real.
+- 2026-12-19 04:50 UTC · Codex se quedó sin límite a mitad del E19c (paso 4, recortes). Prototipo real sin tocar; LIQUIDAR publicado a medias como 1.2.1 apuntando a la copia; estado real (51 confirmaciones, 439 filas del CSV) respaldado en _cuarentena\E19c. **Diego:** no usar LIQUIDAR; tras el reinicio del límite (4:04 a. m. Bogotá) pegar el mensaje de continuación del hilo en el mismo chat de Codex.
