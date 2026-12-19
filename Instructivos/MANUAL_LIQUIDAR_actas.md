@@ -31,6 +31,7 @@ Tu Prototipo todavía no tiene la columna ETAPA DE CIERRE. Se crea sola la prime
 3. Ve a la hoja **PONER AL DIA**. Revisa por encima la columna **PROPUESTO**.
 4. Para aprobarlas todas de una vez: haz clic en **F2**, escribe **SÍ** y pulsa Enter. Vuelve a hacer clic en F2 y haz **doble clic en el cuadrito** de la esquina de abajo a la derecha de la celda. El SÍ se copia hasta la última fila.
    Si alguna no te convence, borra su SÍ.
+   **Si las que proponen TERMINADO EN SIAO ya están liquidadas en SIA**, borra su SÍ (filtra PROPUESTO por TERMINADO EN SIAO, selecciona la columna F y pulsa Supr). Esas se marcan después desde la hoja PENDIENTES SIA, con su fecha (ver Parte E, paso 17), sin exportar ni pegar en SIA.
 5. Guarda y cierra ese Excel.
 6. Pulsa **MARCAR LO APROBADO**. Te muestra «388 cambios». Pulsa **SÍ, ESCRIBIR** y espera unos minutos.
 7. Abre el Prototipo y comprueba que al final, después de Direccion, está **ETAPA DE CIERRE** con los valores puestos. Ciérralo.
