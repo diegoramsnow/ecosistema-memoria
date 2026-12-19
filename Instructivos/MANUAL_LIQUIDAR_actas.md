@@ -1,6 +1,6 @@
-# Cómo liquidar en SIA con LIQUIDAR 1.2.0
+# Cómo liquidar en SIA con LIQUIDAR 1.2.1
 
-Para Diego. Versión del 18 de diciembre de 2026.
+Para Diego. Versión del 19 de diciembre de 2026.
 
 **Qué hace LIQUIDAR:** te dice qué contratos están pendientes de liquidar en SIA y cuáles están pendientes de cerrar en SECOP. Lee el acta de liquidación de la carpeta de cada contrato y te propone la **fecha del acta** y el **valor ejecutado** (total menos saldo pendiente). Tú confirmas en un visor y él te arma el Excel para pegar con PEGADOR: fecha, valor y carpeta del acta. Cuando ya liquidaste o cerraste, lo anota en tu Prototipo, solo con tu SÍ.
 
@@ -26,7 +26,7 @@ Lo que tú escribas a mano en esa columna manda. LIQUIDAR solo avanza un paso a 
 
 Tu Prototipo todavía no tiene la columna ETAPA DE CIERRE. Se crea sola la primera vez que apruebes algo. LIQUIDAR ya calculó la etapa de 388 contratos según lo que hoy dicen ESTADO PLATAFORMA y la fecha de liquidación: 337 CERRADO EN SECOP, 49 TERMINADO EN SIAO y 2 LIQUIDADO EN SIAO.
 
-1. Cierra el Prototipo. Abre LIQUIDAR desde el Centro (el título debe decir **LIQUIDAR 1.2.0**).
+1. Cierra el Prototipo. Abre LIQUIDAR desde el Centro (el título debe decir **LIQUIDAR 1.2.1**).
 2. Pulsa **BUSCAR Y LEER ACTAS** y luego **REVISAR PROTOTIPO**. Se abre un Excel **REVISION_** con la fecha de hoy.
 3. Ve a la hoja **PONER AL DIA**. Revisa por encima la columna **PROPUESTO**.
 4. Para aprobarlas todas de una vez: haz clic en **F2**, escribe **SÍ** y pulsa Enter. Vuelve a hacer clic en F2 y haz **doble clic en el cuadrito** de la esquina de abajo a la derecha de la celda. El SÍ se copia hasta la última fila.
@@ -49,7 +49,7 @@ La hoja **Consulta** también te mostrará la nueva columna como una casilla má
 
 ## Parte B. Leer las actas
 
-5. Abre el **Centro Documental Pixel** desde la barra de tareas y pulsa **ABRIR** en **LIQUIDAR**. El título debe decir **LIQUIDAR 1.2.0**.
+5. Abre el **Centro Documental Pixel** desde la barra de tareas y pulsa **ABRIR** en **LIQUIDAR**. El título debe decir **LIQUIDAR 1.2.1**.
 6. Revisa las tres casillas: carpeta de contratos, Prototipo e Informe SIA extendido.
 7. Pulsa **BUSCAR Y LEER ACTAS**. Al lado verás algo como: «49 pendientes de liquidar en SIA · 0 listas · 49 para confirmar · 2 pendientes de cerrar en SECOP · 33 diferencias».
 
