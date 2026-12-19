@@ -121,6 +121,9 @@ Cada hilo lee este checklist y Estado.md al empezar y devuelve sus hallazgos aqu
 - ✅ LIQUIDAR 1.0.1 en el Centro (E14 Ev/27 + E14b; MIMI-OS main 84b68bd). Etapa cerrada 2026-12-14. Manual en Instructivos/. Falta medir tiempo en la tanda real de diciembre.
 - ✅ LIQUIDAR 1.1.0 (E18, Ev/29; MIMI-OS main aaadd2d): pendientes de SIA y SECOP, revisión y marcado del Prototipo. Manual 1.1.0 en Instructivos/. Falta la primera tanda real.
 - ✅ LIQUIDAR 1.2.0 (E19+E19b, Ev/29; MIMI-OS main d827b3a): columna ETAPA DE CIERRE, PONER AL DIA, carpeta en PARA SIA, cierre SECOP con SÍ. Manuales 1.2.0 en Instructivos/. Falta: primera puesta al día y tanda real con tiempo.
+- 🔶 E19c LIQUIDAR 1.2.1 (2026-12-19): centavos exactos y recorte del cuadro ESTADO FINANCIERO; núcleo 0.4.0 con 61
+  pruebas en Piloto-liquidar/; encargo en Encargos-Codex/E19c. Siguiente: Diego lo pega en Codex; Claude revisa el informe.
+- ✅ Autoanálisis 2026-12-19 (Evidencias/31): hecho, lo que falta en orden y qué sigue (incluye arranque de 2027).
 - ✅ Hoja Consulta (2026-12-18): consulta de contratos con casillas en el Prototipo 2026 (E20 de PROCESAR descartado por Diego). Respaldo e informe en Estado.md.
 - Preguntas abiertas de Estado.md (dos carpetas "Contratos 2026", terminados.xlsm, MINUTARIO).
 

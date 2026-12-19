@@ -9,7 +9,9 @@ from liquidar import (
     exportar_revision, leer_revision, pendientes_secop, revisar_carpetas, validar_cambios,
     CONFIRMAR, LISTO, Contrato, ValoresSia, buscar_actas, confirmar, exportar, fechas_en, formato_sia_fecha,
     formato_sia_valor, leer_acta, leer_informe_sia, leer_prototipo, normalizar_contrato, pendientes, proponer,
+    a_pesos, miles,
 )
+from decimal import Decimal
 
 HOY = date(2026, 12, 14)
 
@@ -327,3 +329,127 @@ def test_excel_revision_ida_y_vuelta(prototipo18):
         ("103-2026", COL_ETAPA, E_TERMINADO), ("100-2026", COL_FECHA_LIQ, date(2026, 3, 5)),
         ("101-2026", COL_PLATAFORMA, LIQUIDADO), ("103-2026", COL_PLATAFORMA, TERMINADO)}
     assert len(avisos) == 1 and "falta la fecha" in avisos[0]
+
+
+# ------------------------------------------------------------------ 0.4.0 (E19c): centavos y cuadro ESTADO FINANCIERO
+# Textos inventados con la forma que deja el OCR en las actas reales (Diego, 2026-12-18: CP-TC-015 y 270).
+
+ACTA_CUADRO_SALDO_EN_BLANCO = """FORMATO ACTA DE TERMINACION Y LIQUIDACION DE MUTUO ACUERDO VERSION: 05
+ACTA DE TERMINACION Y LIQUIDACION POR MUTUO ACUERDO
+En Giron, Santander, a los cinco (5) DIAS DE MARZO DEL 2026, se reunieron:
+7. Que, con base en la documentacion financiera y soportes aportados, se obtiene el siguiente balance financiero
+CONTRATO  |($17.500.000) MESES O
+VALOR DEL CONTRATO $17.500.000 AAA 4
+VALOR EJECUTADO A IIA $15.000.000 E
+VALOR DE LA PRESENTE ACTA DE
+TERMINACION Y LIQUIDACION DE MUTUO $2.500.000
+ACUERDO
+sumas IGuALEs | 517.500.000 $17.500.000
+Final presentada el dia 5 DE MARZO DEL 2026
+"""
+
+ACTA_CENTAVOS = """FORMATO ACTA DE TERMINACION Y LIQUIDACION
+3. ESTADO FINANCIERO DEL CONTRATO:
+VALOR DEL CONTRATO $60.000.000| |]
+VALOR EJECUTADO | $50.654.376.67
+VALOR DE LA PRESENTE ACTA DE
+- TERMINACION Y LIQUIDACION DE $9,343,615.82
+SALDO POR EJECUTAR: > 07
+SUMAS IGUALES $60.000.000 $60.000.000
+4. Que, de conformidad con el Estado Financiero, se establece que existe un saldo a favor de
+la CLINICA GIRON ESE, por valor de DOS MIL SIETE PESOS CON CINCUENTA Y UN
+: CENTAVOS ($2.007,51) MCTE del RP
+Para constancia se firma en el Municipio San Juan de Giron -Santander, a los 12 dias del mes de noviembre del 2026.
+"""
+
+
+@pytest.mark.parametrize("texto, esperado", [
+    ("1.234.567,89", Decimal("1234567.89")),
+    ("1234567,89", Decimal("1234567.89")),
+    ("1234567", Decimal("1234567.00")),
+    ("$ 1.234.567", Decimal("1234567.00")),
+    ("2.007", Decimal("2007.00")),            # punto de miles, no decimal
+    ("2.007,5", Decimal("2007.50")),
+    ("50.654.376.67", Decimal("50654376.67")),  # así lo deja el OCR
+    ("9,343,615.82", Decimal("9343615.82")),
+    (2000000, Decimal("2000000.00")),
+    (59997992.49, Decimal("59997992.49")),     # número de Excel con centavos
+    ("", None), (None, None), ("abc", None),
+])
+def test_a_pesos(texto, esperado):
+    assert a_pesos(texto) == esperado
+
+
+def test_miles_muestra_centavos_solo_si_hay():
+    assert miles(Decimal("1234567.00")) == "1.234.567"
+    assert miles(Decimal("2007.51")) == "2.007,51"
+    assert miles(2000000) == "2.000.000"
+    assert miles(None) == ""
+
+
+def test_formato_sia_con_centavos():
+    assert formato_sia_valor(Decimal("59997992.49")) == "5999799249"
+    assert formato_sia_valor("1.234.567,89") == "123456789"
+    assert formato_sia_valor(2000000) == "200000000"
+
+
+def test_cp_tc_015_saldo_con_centavos():
+    r = leer_acta(ACTA_CENTAVOS, None, HOY)
+    assert r.saldo == Decimal("2007.51")                       # antes: 200751 (se perdía la coma)
+    assert r.ejecutado_acta == Decimal("50654376.67") and r.presente_acta == Decimal("9343615.82")
+    p = proponer("CP-TC-015-2026", ACTA_CENTAVOS, ValoresSia(Decimal("60000000"), 0, 0, None), hoy=HOY)
+    assert p.saldo == Decimal("2007.51") and p.ejecutado == Decimal("59997992.49")
+    assert not any("no suma" in n for n in p.notas)            # 50.654.376,67 + 9.343.615,82 + 2.007,51 = 60.000.000
+    assert formato_sia_valor(p.ejecutado) == "5999799249"
+
+
+def test_cuadro_que_no_suma_avisa():
+    texto = ACTA_CENTAVOS.replace("$50.654.376.67", "$40.654.376.67")
+    p = proponer("CP-TC-015-2026", texto, ValoresSia(Decimal("60000000"), 0, 0, None), hoy=HOY)
+    assert any("no suma" in n for n in p.notas) and p.estado == CONFIRMAR
+
+
+def test_270_saldo_en_blanco_es_cero_si_el_cuadro_suma():
+    """Mutuo acuerdo: ejecutado 15.000.000 + esta acta 2.500.000 = total 17.500.000 -> saldo 0 (no 2.500.000)."""
+    r = leer_acta(ACTA_CUADRO_SALDO_EN_BLANCO, None, HOY)
+    assert r.saldo is None and r.ejecutado_acta == 15000000 and r.presente_acta == 2500000
+    p = proponer("270-2026", ACTA_CUADRO_SALDO_EN_BLANCO, ValoresSia(Decimal("17500000"), 0, 0, None), hoy=HOY)
+    assert p.saldo == 0 and p.ejecutado == 17500000
+    assert any("Saldo en blanco" in n for n in p.notas)
+    assert p.estado == CONFIRMAR                                # saldo no leído: Diego lo ve en el recorte
+
+
+def test_cuadro_que_suma_menos_avisa_sin_inventar_saldo():
+    p = proponer("270-2026", ACTA_CUADRO_SALDO_EN_BLANCO, ValoresSia(Decimal("20000000"), 0, 0, None), hoy=HOY)
+    assert p.saldo == 0 and any(n.startswith("Ojo:") for n in p.notas) and p.estado == CONFIRMAR
+
+
+def test_digito_suelto_del_ocr_no_se_pega_al_importe():
+    r = leer_acta("VALOR EJECUTADO $15.000.000 4\nVALOR DE LA PRESENTE ACTA DE\nTERMINACION $2.500.000\n", None, HOY)
+    assert r.ejecutado_acta == 15000000 and r.presente_acta == 2500000
+
+
+def test_confirmar_acepta_texto_con_centavos():
+    p = proponer("CP-TC-015-2026", ACTA_CENTAVOS, ValoresSia(Decimal("60000000"), 0, 0, None), hoy=HOY)
+    confirmar(p, saldo="2.007,51")
+    assert p.ejecutado == Decimal("59997992.49")
+
+
+def test_informe_sia_conserva_centavos(tmp_path):
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.append(["CODIGO CONTRATO", "VALOR INICIAL CONTRATO", "ADICIONES", "LIBERACIONES", "VALOR VIGENTE"])
+    ws.append(["CP-TC-015-2026", 59999999.99, 0.01, 0, 60000000])
+    wb.save(tmp_path / "sia.xlsx")
+    sia = leer_informe_sia(tmp_path / "sia.xlsx")
+    assert sia["CP-TC-015-2026"].inicial == Decimal("59999999.99") and sia["CP-TC-015-2026"].total == 60000000
+
+
+def test_exportar_con_centavos(tmp_path):
+    p = proponer("CP-TC-015-2026", ACTA_CENTAVOS, ValoresSia(Decimal("60000000"), 0, 0, None), hoy=HOY)
+    confirmar(p, fecha=date(2026, 11, 12))
+    salida = exportar([p], tmp_path / "LIQ.xlsx")
+    wb = openpyxl.load_workbook(salida)
+    assert list(wb["PARA SIA"].iter_rows(values_only=True))[1][:3] == ("CP-TC-015-2026", "2026/11/12", "5999799249")
+    fila = list(wb["CONTROL"].iter_rows(min_row=2))[0]
+    assert fila[5].value == pytest.approx(59997992.49) and fila[5].number_format == "#,##0.00"

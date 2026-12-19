@@ -10,14 +10,15 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 from datetime import date, datetime
+from decimal import Decimal
 from pathlib import Path
 
 import openpyxl
 from openpyxl.styles import Font, PatternFill
 
-from .lector import Lectura, leer_acta
+from .lector import CENTAVO, Lectura, a_pesos, leer_acta
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 LISTO, CONFIRMAR = "LISTO", "CONFIRMAR"
 
 
@@ -51,13 +52,9 @@ def _a_fecha(v) -> date | None:
     return None
 
 
-def _a_entero(v) -> int | None:
-    if v is None or v == "":
-        return None
-    if isinstance(v, (int, float)):
-        return int(round(v))
-    d = re.sub(r"[^\d]", "", re.split(r",\d{2}(?!\d)", str(v))[0])
-    return int(d) if d else None
+def _a_dinero(v) -> Decimal | None:
+    """Pesos con centavos exactos (0.4.0: antes se redondeaba a pesos enteros y se perdían los centavos)."""
+    return a_pesos(v)
 
 
 # ------------------------------------------------------------------ entradas
@@ -73,7 +70,7 @@ ETAPAS = (E_TERMINADO, E_LIQUIDADO, E_CERRADO)
 class Contrato:
     ref: str
     estado_plataforma: str = ""
-    valor_actual: int | None = None
+    valor_actual: Decimal | None = None
     terminacion: date | None = None
     estado_juridico: str = ""
     fecha_liquidacion: date | None = None     # FECHA APROBACION LIQUIDACION: con fecha = ya liquidado en SIA
@@ -147,7 +144,7 @@ def leer_prototipo(path) -> dict[str, Contrato]:
             ref = normalizar_contrato(v(f, ir))
             if not ref:
                 continue
-            out[ref] = Contrato(ref, _estado(v(f, ie)), _a_entero(v(f, iv)), _a_fecha(v(f, it)),
+            out[ref] = Contrato(ref, _estado(v(f, ie)), _a_dinero(v(f, iv)), _a_fecha(v(f, it)),
                                 _estado(v(f, ij)), _a_fecha(v(f, il)), n, str(v(f, ic) or "").strip(),
                                 normalizar_etapa(v(f, ig)))
         return out
@@ -162,13 +159,13 @@ def _estado(v) -> str:
 
 @dataclass
 class ValoresSia:
-    inicial: int = 0
-    adiciones: int = 0
-    liberaciones: int = 0
-    vigente: int | None = None
+    inicial: Decimal = Decimal("0.00")
+    adiciones: Decimal = Decimal("0.00")
+    liberaciones: Decimal = Decimal("0.00")
+    vigente: Decimal | None = None
 
     @property
-    def total(self) -> int:
+    def total(self) -> Decimal:
         """Valor total del contrato para la liquidación: inicial + adiciones (sin restar liberaciones)."""
         return self.inicial + self.adiciones
 
@@ -197,12 +194,12 @@ def leer_informe_sia(path) -> dict[str, ValoresSia]:
             raise ValueError("El informe de SIA no tiene la columna «VALOR INICIAL CONTRATO».")
 
         def g(f, k):
-            return _a_entero(f[k]) if k is not None and k < len(f) else None
+            return _a_dinero(f[k]) if k is not None and k < len(f) else None
         out = {}
         for f in filas:
             ref = normalizar_contrato(f[ic]) if ic < len(f) else None
             if ref and g(f, ii) is not None:
-                out[ref] = ValoresSia(g(f, ii) or 0, g(f, ia) or 0, g(f, il) or 0, g(f, iv))
+                out[ref] = ValoresSia(g(f, ii) or Decimal("0.00"), g(f, ia) or Decimal("0.00"), g(f, il) or Decimal("0.00"), g(f, iv))
         return out
     finally:
         wb.close()
@@ -486,9 +483,9 @@ class Propuesta:
     contrato: str
     acta: str = ""
     fecha: date | None = None
-    valor_total: int | None = None
-    saldo: int | None = None
-    ejecutado: int | None = None
+    valor_total: Decimal | None = None
+    saldo: Decimal | None = None
+    ejecutado: Decimal | None = None
     estado: str = CONFIRMAR
     notas: list[str] = field(default_factory=list)
     formato: str = ""
@@ -516,10 +513,26 @@ def proponer(contrato: str, texto_ocr: str | Lectura, sia: ValoresSia | None, co
         p.notas.append(f"El acta parece decir total {_miles(lec.valor_total)}; revisa.")
     # saldo por ejecutar: SOLO del acta. Lo liberado del informe de SIA no se usa (mezcla liberaciones de presupuesto,
     # RP menor que CDP, y en los pendientes aún es 0 porque se libera al liquidar; Diego, 2026-12-17).
+    total = p.valor_total
+    ej, pres = lec.ejecutado_acta, lec.presente_acta
+    resto = total - ej - pres if (total is not None and ej is not None and pres is not None) else None
     if lec.saldo is not None:
         p.saldo = lec.saldo
+        if resto is not None and resto != lec.saldo:
+            p.notas.append(f"El cuadro no suma: ejecutado {_miles(ej)} + esta acta {_miles(pres)} + saldo "
+                           f"{_miles(lec.saldo)} no da el total {_miles(total)}; revisa el recorte.")
+    elif resto is not None and resto == 0:
+        # Formato de mutuo acuerdo (GJC-FR-01): el renglón del saldo suele venir en blanco y el OCR no lo ve. Si el
+        # ejecutado más el valor de esta acta da el total, el saldo es 0 (Diego confirma en el recorte).
+        p.saldo = Decimal("0.00")
+        p.notas.append("Saldo en blanco: ejecutado + valor de esta acta = total, así que el saldo es 0. Confírmalo en el "
+                       "recorte.")
     elif lec.formato == "MUTUO ACUERDO":
-        p.saldo = 0
+        if resto is not None and 0 < resto < total:
+            # No se rellena solo: un importe mal leído por el OCR daría un saldo falso. Se avisa para mirar el cuadro.
+            p.notas.append(f"Ojo: ejecutado + valor de esta acta suman {_miles(ej + pres)}, menos que el total "
+                           f"{_miles(total)}. Si el acta trae saldo, escríbelo; revisa el cuadro.")
+        p.saldo = Decimal("0.00")
         p.notas.append("Saldo no leído; se propone 0 (mutuo acuerdo). Míralo en el recorte.")
     else:
         p.notas.append("Terminación anticipada: saldo no leído, escríbelo.")
@@ -542,16 +555,27 @@ def proponer(contrato: str, texto_ocr: str | Lectura, sia: ValoresSia | None, co
     return p
 
 
-def _miles(v: int) -> str:
-    return f"{v:,}".replace(",", ".")
+def _miles(v) -> str:
+    """1234567 -> «1.234.567»; 1234567.89 -> «1.234.567,89» (los ,00 no se muestran)."""
+    d = Decimal(v).quantize(CENTAVO)
+    entero, cent = divmod(abs(d), 1)
+    txt = f"{int(entero):,}".replace(",", ".")
+    if cent:
+        txt += "," + f"{cent:.2f}"[2:]
+    return ("-" if d < 0 else "") + txt
 
 
-def confirmar(p: Propuesta, fecha: date | None = None, saldo: int | None = None) -> Propuesta:
+def miles(v) -> str:
+    """Para la ventana: importe con punto de miles y coma decimal solo si hay centavos."""
+    return "" if v is None else _miles(v)
+
+
+def confirmar(p: Propuesta, fecha: date | None = None, saldo=None) -> Propuesta:
     """Lo que Diego escribe o acepta en el visor."""
     if fecha is not None:
         p.fecha = fecha
     if saldo is not None:
-        p.saldo = saldo
+        p.saldo = a_pesos(saldo)
     if p.saldo is not None and p.valor_total is not None:
         p.ejecutado = p.valor_total - p.saldo
     p.estado = LISTO if p.fecha and p.ejecutado is not None else CONFIRMAR
@@ -563,9 +587,9 @@ def formato_sia_fecha(f: date) -> str:
     return f.strftime("%Y/%m/%d")
 
 
-def formato_sia_valor(v: int) -> str:
-    """SIA guarda 2 decimales sin separador: 2.000.000 -> «200000000» (se ve 2.000.000,00)."""
-    return str(int(v) * 100)
+def formato_sia_valor(v) -> str:
+    """SIA guarda 2 decimales sin separador: 2.000.000 -> «200000000»; 59.997.992,49 -> «5999799249»."""
+    return str(int((a_pesos(v) * 100).to_integral_value()))
 
 
 def exportar(propuestas: list[Propuesta], destino: str | Path) -> Path:
@@ -594,7 +618,7 @@ def exportar(propuestas: list[Propuesta], destino: str | Path) -> Path:
     for fila in wc.iter_rows(min_row=2):
         fila[2].number_format = "YYYY/MM/DD"
         for k in (3, 4, 5):
-            fila[k].number_format = "#,##0"
+            fila[k].number_format = "#,##0.00"
     for w in (ws, wc):
         for col in w.columns:
             w.column_dimensions[col[0].column_letter].width = min(max(12, max(len(str(c.value or "")) for c in col) + 2), 60)
