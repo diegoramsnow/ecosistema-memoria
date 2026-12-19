@@ -1,6 +1,6 @@
 # Ya tengo egresos finales: cómo liquidarlos en SIA
 
-Para Diego · LIQUIDAR 1.2.0 · 18 de diciembre de 2026
+Para Diego · LIQUIDAR 1.2.1 · 19 de diciembre de 2026
 
 **Cuándo usar esta hoja:** cuando NOMBRES te deja egresos finales en la carpeta
 `Contratos 2026\Egresos en proceso\2026\EN PROCESO\SIAO\FINAL`.
@@ -35,7 +35,7 @@ Este informe le dice a LIQUIDAR el valor total de cada contrato.
 ## Paso 3. Abrir LIQUIDAR y leer las actas
 
 6. Abre el **Centro Documental Pixel** desde la barra de tareas.
-7. En la tarjeta **LIQUIDAR**, pulsa **ABRIR**. Arriba debe decir **LIQUIDAR 1.2.0**.
+7. En la tarjeta **LIQUIDAR**, pulsa **ABRIR**. Arriba debe decir **LIQUIDAR 1.2.1**.
 8. Pulsa **BUSCAR Y LEER ACTAS** y espera a que termine la barra.
 9. Al lado del botón vas a ver cuántos contratos hay **pendientes de liquidar en SIA**. Ahí deben estar los que acabas de marcar.
 
@@ -45,9 +45,10 @@ Este informe le dice a LIQUIDAR el valor total de cada contrato.
 
 El visor te muestra un contrato a la vez. A la izquierda ves pedazos del acta y a la derecha los datos.
 
-10. Mira el **saldo por ejecutar** en el pedazo del acta:
-    - si el acta dice 0 o CERO, deja **0**;
-    - si dice otro valor (terminación anticipada), escríbelo.
+10. Mira el **saldo por ejecutar** en el **cuadro ESTADO FINANCIERO** (sale primero, completo):
+    - si el acta dice 0 o CERO, o el renglón del saldo está en blanco, deja **0**;
+    - si dice otro valor (terminación anticipada), escríbelo. Si trae centavos, escríbelos con coma: **2.007,51**.
+    - Truco: valor ejecutado + valor de la presente acta + saldo siempre da el valor del contrato.
 11. Mira la **fecha del acta**, que casi siempre está en el sello:
     - si la casilla está vacía o la fecha no coincide, escríbela así: **2026/12/18**.
 12. El **valor ejecutado** se calcula solo.
